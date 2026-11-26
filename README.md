@@ -1,0 +1,67 @@
+# StockFlow
+
+StockFlow ist eine lokale Lagerverwaltung für einen kleinen Betrieb mit einem Lager. Produkte, Zugänge und Entnahmen werden in einer lokalen H2-Datenbank gespeichert. Jede erfolgreiche Bestandsänderung bleibt als Bewegung nachvollziehbar.
+
+## Voraussetzungen
+
+- Java 21 oder neuer (Java 21 ist das Projekt-Ziel)
+- Maven 3.9 oder der mitgelieferte Maven Wrapper
+
+Prüfe in PowerShell mit `java -version`, ob Java verfügbar ist. Falls Java über Android Studio installiert, aber nicht im PATH liegt, setze für das aktuelle Terminal:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+```
+
+## Starten
+
+Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Alternativ mit installiertem Maven:
+
+```powershell
+mvn spring-boot:run
+```
+
+Danach `http://localhost:8080` im Browser öffnen. Die Datenbank liegt im Ordner `data/stockflow`; Produkt- und Bewegungsdaten bleiben nach einem Neustart erhalten.
+
+## Funktionen
+
+- Produkte anlegen, bearbeiten und nach Artikelnummer oder Name suchen.
+- Zugänge und Entnahmen mit optionaler Notiz buchen.
+- Verfügbaren Bestand und chronologische Bewegungshistorie ansehen.
+- Produkte am oder unter ihrem Mindestbestand finden.
+- Produkte optional archivieren; ihre Bewegungshistorie bleibt lesbar.
+
+Der Bestand startet bei jedem neuen Produkt bei null. Ein vorhandener Anfangsbestand wird als Zugang gebucht. Entnahmen, die den vorhandenen Bestand überschreiten, werden abgewiesen.
+
+## Tests
+
+```powershell
+.\mvnw.cmd test
+```
+
+Die Tests verwenden eine separate In-Memory-H2-Datenbank. Die lokale Dateidatenbank wird dabei nicht verändert.
+
+`.\mvnw.cmd com.spotify.fmt:fmt-maven-plugin:2.29:format` formatiert den Java-Code. `.\mvnw.cmd verify` führt zusätzlich die Formatierungsprüfung nach Google Java Style aus.
+
+Die Ergebnisse automatisierter Tests, der Neustartprüfung und der NFR-01-Antwortzeitmessung stehen in [`docs/testing/test-report.md`](docs/testing/test-report.md). Die manuellen Akzeptanztests stehen in [`docs/testing/acceptance-tests.md`](docs/testing/acceptance-tests.md); ihre Durchführung durch eine Lagerperson ist noch offen. Die persönliche Projektreflexion wird in [`reflexion.md`](reflexion.md) festgehalten.
+
+## Projektstruktur
+
+- `src/main/java/.../domain`: Fachregeln und Domänenobjekte
+- `src/main/java/.../application`: Anwendungsfälle und Repository-Verträge
+- `src/main/java/.../persistence`: JPA-Adapter und H2-Persistenz
+- `src/main/java/.../web`: Spring-MVC-Controller und Formulare
+- `src/main/resources/templates`: Thymeleaf-Seiten
+- `src/test`: Unit- und Integrationstests
+- `docs`: Anforderungen, Architektur, Entwurf, Tests und Projektmanagement
+
+## KI-Nutzung
+
+Der Einsatz generativer KI ist in [`ki-nutzung.md`](ki-nutzung.md) festgehalten. Die Projektverantwortliche prüft und erklärt alle übernommenen Artefakte und Änderungen.

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' | StockFlow'">Produkt | StockFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container narrow">
+    <a class="back-link" th:href="${productId != null ? '/products/' + productId : '/products'}">← Zurück</a>
+    <section class="page-heading compact"><div><p class="eyebrow">PRODUKTSTAMMDATEN</p><h1 th:text="${pageTitle}"></h1>
+        <p class="muted">Der Bestand wird ausschließlich über Zugänge und Entnahmen verändert.</p></div></section>
+    <section class="panel form-panel">
+        <form method="post" th:action="${formAction}" th:object="${productForm}">
+            <div class="field"><label for="sku">Artikelnummer</label>
+                <input id="sku" type="text" th:field="*{sku}" autocomplete="off" maxlength="80" required>
+                <small>Wird für die Suche in Großbuchstaben gespeichert.</small>
+                <p class="field-error" th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}"></p></div>
+            <div class="field"><label for="name">Produktname</label>
+                <input id="name" type="text" th:field="*{name}" maxlength="160" required>
+                <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p></div>
+            <div class="field"><label for="minimumStock">Mindestbestand</label>
+                <input id="minimumStock" type="number" th:field="*{minimumStock}" min="0" step="1" required>
+                <small>Produkte am oder unter diesem Wert erscheinen in der Niedrigbestandsübersicht.</small>
+                <p class="field-error" th:if="${#fields.hasErrors('minimumStock')}" th:errors="*{minimumStock}"></p></div>
+            <div class="form-actions"><a class="button button-quiet" th:href="${productId != null ? '/products/' + productId : '/products'}">Abbrechen</a>
+                <button class="button" type="submit">Speichern</button></div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

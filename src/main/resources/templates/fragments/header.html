@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+    <div class="topbar">
+        <a class="brand" th:href="@{/products}"><span class="brand-mark">S</span><span>StockFlow</span></a>
+        <nav aria-label="Hauptnavigation">
+            <a th:href="@{/products}">Produkte</a>
+            <a th:href="@{/products/low-stock}">Niedrigbestand</a>
+            <a th:href="@{/products/archived}">Archiv</a>
+        </nav>
+        <a class="button button-small" th:href="@{/products/new}">+ Produkt</a>
+    </div>
+</header>
+</body>
+</html>

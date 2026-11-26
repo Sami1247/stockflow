@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Archiv | StockFlow</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container">
+    <section class="page-heading"><div><p class="eyebrow">INAKTIVE ARTIKEL</p><h1>Archiv</h1>
+        <p class="muted">Archivierte Produkte bleiben mit ihrer Historie lesbar.</p></div></section>
+    <section class="panel">
+        <div class="table-wrap" th:if="${!#lists.isEmpty(products)}">
+            <table><thead><tr><th>Artikelnummer</th><th>Produkt</th><th>Bestand beim Archivieren</th><th></th></tr></thead>
+                <tbody><tr th:each="product : ${products}">
+                    <td class="mono" th:text="${product.sku}"></td>
+                    <td th:text="${product.name}"></td>
+                    <td th:text="${product.currentStock}"></td>
+                    <td><a class="text-link" th:href="@{/products/{id}(id=${product.id})}">Historie ansehen →</a></td>
+                </tr></tbody>
+            </table>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(products)}"><div class="empty-icon">□</div>
+            <h2>Archiv ist leer</h2><p>Archivierte Produkte werden hier angezeigt.</p></div>
+    </section>
+</main>
+</body>
+</html>

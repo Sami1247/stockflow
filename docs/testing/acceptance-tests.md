@@ -1,0 +1,93 @@
+# StockFlow – Manuelle Akzeptanztests
+
+> Manuelle Akzeptanztests durch eine Lagerperson stehen noch aus. AT-08 wurde zusätzlich als lokaler Systemcheck über HTTP ausgeführt (siehe Ergebnis im Testbericht). Für eine manuelle Durchführung die lokale Weboberfläche mit einer frischen H2-Dateidatenbank verwenden.
+
+## AT-01 – Produkt mit Anfangsbestand null anlegen
+
+- **Bezieht sich auf:** REQ-01, REQ-02, US-01
+- **Vorbereitung:** Keine Produkte mit SKU `SKU-100` vorhanden.
+- **Eingaben:** SKU `SKU-100`, Name `Kupferkabel`, Mindestbestand `5`.
+- **Schritte:** Produkt anlegen und danach die Produktliste öffnen.
+- **Erwartetes Ergebnis:** Produkt wird gespeichert und angezeigt; aktueller Bestand ist `0`, Mindestbestand `5`.
+
+## AT-02 – Doppelte Artikelnummer ablehnen
+
+- **Bezieht sich auf:** REQ-01, US-01
+- **Vorbereitung:** Produkt `SKU-100` ist aktiv.
+- **Eingaben:** Neues Produkt mit SKU `SKU-100`, Name `Ersatzkabel`, Mindestbestand `2`.
+- **Schritte:** Zweites Produkt speichern.
+- **Erwartetes Ergebnis:** Speicherung wird mit verständlichem Hinweis auf die bereits verwendete SKU abgelehnt; Produktliste und vorhandener Bestand bleiben unverändert.
+
+## AT-03 – Zugang buchen und nachvollziehen
+
+- **Bezieht sich auf:** REQ-03, REQ-05, US-03
+- **Vorbereitung:** Produkt `SKU-100` hat Bestand `0`.
+- **Eingaben:** Zugang `12`, Notiz `Erstlieferung`.
+- **Schritte:** Zugang buchen; Produktliste und Produkthistorie öffnen.
+- **Erwartetes Ergebnis:** Bestand ist `12`. Die Historie zeigt Zugang, Menge `12`, vom System gesetzten Zeitpunkt, Notiz und resultierenden Bestand `12`.
+
+## AT-04 – Gültige Entnahme buchen
+
+- **Bezieht sich auf:** REQ-04, REQ-05, US-04
+- **Vorbereitung:** Produkt `SKU-100` hat Bestand `12`.
+- **Eingaben:** Entnahme `3`, Notiz `Materialausgabe`.
+- **Schritte:** Entnahme buchen; Bestand und Historie prüfen.
+- **Erwartetes Ergebnis:** Bestand ist `9`. Die Historie enthält eine Entnahme über `3` mit resultierendem Bestand `9`.
+
+## AT-05 – Entnahme über Bestand ablehnen
+
+- **Bezieht sich auf:** REQ-04, NFR-02, US-04
+- **Vorbereitung:** Produkt `SKU-100` hat Bestand `9`; Anzahl vorhandener Bewegungen notieren.
+- **Eingaben:** Entnahme `10`.
+- **Schritte:** Entnahme speichern; Bestand und Historie erneut prüfen.
+- **Erwartetes Ergebnis:** Das System lehnt die Entnahme ab und zeigt den verfügbaren Bestand `9`; Bestand bleibt `9`, die Historie erhält keinen neuen Eintrag.
+
+## AT-06 – Niedrigbestandsgrenze prüfen
+
+- **Bezieht sich auf:** REQ-06, US-05
+- **Vorbereitung:** Produkt A hat Mindestbestand `9` und Bestand `9`; Produkt B hat Mindestbestand `9` und Bestand `10`.
+- **Schritte:** Niedrigbestandsübersicht öffnen.
+- **Erwartetes Ergebnis:** Produkt A erscheint; Produkt B erscheint nicht.
+
+## AT-07 – Teiltextsuche ohne Beachtung der Groß-/Kleinschreibung
+
+- **Bezieht sich auf:** REQ-02, US-02
+- **Vorbereitung:** Aktive Produkte `Kupferkabel` und `Kabelbinder` sind vorhanden.
+- **Eingaben:** Suchtext `KABEL`.
+- **Schritte:** Suchtext in der Produktliste eingeben.
+- **Erwartetes Ergebnis:** Beide passenden aktiven Produkte werden angezeigt; Produkte ohne Teiltreffer fehlen.
+
+## AT-08 – Daten nach Neustart erhalten
+
+- **Bezieht sich auf:** NFR-03, US-03, US-04
+- **Vorbereitung:** `SKU-100` hat einen gespeicherten Bestand und mindestens eine Bewegung.
+- **Schritte:** Anwendung ordnungsgemäß beenden, erneut starten und Produkt sowie Historie öffnen.
+- **Erwartetes Ergebnis:** Bestand und alle zuvor gespeicherten Bewegungen sind unverändert vorhanden.
+- **Systemcheck:** Am 26.11.2026 über die lokale HTTP-Oberfläche mit separater H2-Dateidatenbank ausgeführt. Produktname, Bestand `7` und Bewegungsnotiz waren nach geordnetem Neustart sichtbar.
+- **Manuelle Abnahme:** Noch ausstehend.
+
+## AT-09 – Archivierung erhält Historie (optional, Could)
+
+- **Bezieht sich auf:** REQ-07, US-06
+- **Vorbereitung:** `SKU-100` hat Bestand und mindestens eine Bewegung.
+- **Schritte:** Produkt archivieren; aktive Liste und Historie öffnen.
+- **Erwartetes Ergebnis:** Produkt ist nicht in der aktiven Liste; Historie bleibt lesbar; SKU kann nicht erneut vergeben werden.
+- **Status:** Archivierung ist implementiert; manueller Akzeptanztest steht noch aus.
+
+## AT-10 – Produktdaten bearbeiten, ohne Bestand und Historie zu ändern
+
+- **Bezieht sich auf:** REQ-01, REQ-05
+- **Vorbereitung:** `SKU-100` hat Bestand `12` und mindestens eine gespeicherte Bewegung.
+- **Eingaben:** Name `Kupferkabel fein`, Mindestbestand `6`.
+- **Schritte:** Produktdaten bearbeiten und danach Bestand sowie Produkthistorie öffnen.
+- **Erwartetes Ergebnis:** Name und Mindestbestand sind aktualisiert; Bestand bleibt `12`; die vorhandenen Bewegungen sind unverändert.
+- **Status:** Geplant, noch nicht manuell ausgeführt.
+
+## AT-11 – Ungültige Zugangseingabe ablehnen
+
+- **Bezieht sich auf:** REQ-03, NFR-02, NFR-04
+- **Vorbereitung:** `SKU-100` hat einen bekannten Bestand und eine bekannte Anzahl von Bewegungen.
+- **Eingaben:** Zugang mit Menge `0`.
+- **Schritte:** Zugang speichern und Bestand sowie Historie erneut prüfen.
+- **Erwartetes Ergebnis:** Eine konkrete Fehlermeldung erscheint; Bestand und Historie bleiben unverändert.
+- **Status:** Geplant, noch nicht manuell ausgeführt.

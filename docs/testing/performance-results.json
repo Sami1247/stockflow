@@ -1,0 +1,26 @@
+[
+  {
+    "Operation": "Liste",
+    "Samples": 100,
+    "P95ms": 153.9,
+    "AverageMs": 111.1,
+    "MaxMs": 173.4,
+    "Under1s": 100
+  },
+  {
+    "Operation": "Suche",
+    "Samples": 100,
+    "P95ms": 21.4,
+    "AverageMs": 17.4,
+    "MaxMs": 23.7,
+    "Under1s": 100
+  },
+  {
+    "Operation": "Niedrigbestand",
+    "Samples": 100,
+    "P95ms": 35.1,
+    "AverageMs": 30.7,
+    "MaxMs": 37.6,
+    "Under1s": 100
+  }
+]

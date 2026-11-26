@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produkte | StockFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container">
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
+    <section class="page-heading">
+        <div><p class="eyebrow">LAGERÜBERSICHT</p><h1>Produkte</h1>
+            <p class="muted">Bestände prüfen, Artikel finden und Bewegungen nachvollziehen.</p></div>
+        <a class="button" th:href="@{/products/new}">Produkt anlegen</a>
+    </section>
+    <section class="panel">
+        <form class="search" method="get" th:action="@{/products}">
+            <label class="sr-only" for="q">Produkte suchen</label>
+            <input id="q" name="q" type="search" placeholder="Artikelnummer oder Name suchen" th:value="${query}">
+            <button class="button button-dark" type="submit">Suchen</button>
+            <a class="button button-quiet" th:if="${!#strings.isEmpty(query)}" th:href="@{/products}">Zurücksetzen</a>
+        </form>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(products)}">
+            <table>
+                <thead><tr><th>Artikelnummer</th><th>Produkt</th><th>Bestand</th><th>Mindestbestand</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="product : ${products}">
+                    <td class="mono" th:text="${product.sku}"></td>
+                    <td><a class="product-link" th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a></td>
+                    <td><span class="stock-value" th:text="${product.currentStock}"></span></td>
+                    <td th:text="${product.minimumStock}"></td>
+                    <td><a class="text-link" th:href="@{/products/{id}(id=${product.id})}">Details →</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(products)}">
+            <div class="empty-icon">⌕</div>
+            <h2 th:if="${#strings.isEmpty(query)}">Noch keine Produkte</h2>
+            <h2 th:unless="${#strings.isEmpty(query)}">Keine Treffer</h2>
+            <p th:if="${#strings.isEmpty(query)}">Lege den ersten Artikel an, um den Bestand zu verwalten.</p>
+            <p th:unless="${#strings.isEmpty(query)}">Versuche eine andere Artikelnummer oder einen anderen Namen.</p>
+            <a class="button" th:if="${#strings.isEmpty(query)}" th:href="@{/products/new}">Erstes Produkt anlegen</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
