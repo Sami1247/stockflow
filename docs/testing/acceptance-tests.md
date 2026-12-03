@@ -8,7 +8,7 @@
 - **Vorbereitung:** Keine Produkte mit SKU `SKU-100` vorhanden.
 - **Eingaben:** SKU `SKU-100`, Name `Kupferkabel`, Mindestbestand `5`.
 - **Schritte:** Produkt anlegen und danach die Produktliste öffnen.
-- **Erwartetes Ergebnis:** Produkt wird gespeichert und angezeigt; aktueller Bestand ist `0`, Mindestbestand `5`.
+- **Erwartetes Ergebnis:** Produkt wird gespeichert und angezeigt; aktueller Bestand ist `0`, Mindestbestand `5`. Die Produktübersicht zeigt ein aktives Produkt, null verfügbare Einheiten und ein Produkt am oder unter Mindestbestand.
 
 ## AT-02 – Doppelte Artikelnummer ablehnen
 
@@ -55,7 +55,7 @@
 - **Vorbereitung:** Aktive Produkte `Kupferkabel` und `Kabelbinder` sind vorhanden.
 - **Eingaben:** Suchtext `KABEL`.
 - **Schritte:** Suchtext in der Produktliste eingeben.
-- **Erwartetes Ergebnis:** Beide passenden aktiven Produkte werden angezeigt; Produkte ohne Teiltreffer fehlen.
+- **Erwartetes Ergebnis:** Beide passenden aktiven Produkte werden angezeigt; Produkte ohne Teiltreffer fehlen. Die Lagerkennzahlen bleiben auf das gesamte aktive Sortiment bezogen und ändern sich durch die Suche nicht.
 
 ## AT-08 – Daten nach Neustart erhalten
 

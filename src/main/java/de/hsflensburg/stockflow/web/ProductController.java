@@ -34,7 +34,15 @@ public class ProductController {
 
   @GetMapping("/products")
   public String list(@RequestParam(required = false) String q, Model model) {
-    model.addAttribute("products", queries.listActive(q));
+    var activeProducts = queries.listActive(null);
+    var lowStockProducts = queries.lowStock();
+    model.addAttribute(
+        "products", q == null || q.isBlank() ? activeProducts : queries.listActive(q));
+    model.addAttribute("activeProductCount", activeProducts.size());
+    model.addAttribute(
+        "totalStockUnits",
+        activeProducts.stream().mapToLong(Product::currentStock).sum());
+    model.addAttribute("lowStockCount", lowStockProducts.size());
     model.addAttribute("query", q == null ? "" : q);
     return "products/list";
   }

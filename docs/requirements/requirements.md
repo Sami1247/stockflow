@@ -71,13 +71,14 @@ Die Lagerverantwortliche Person kann ein Produkt mit Artikelnummer, Name und Min
 
 ### REQ-02 – Produkte und aktuellen Bestand anzeigen und suchen (Must)
 
-Die Lagerverantwortliche Person kann eine Produktliste mit Artikelnummer, Name, aktuellem Bestand und Mindestbestand ansehen sowie nach Artikelnummer oder Name suchen.
+Die Lagerverantwortliche Person kann eine Produktübersicht mit Kennzahlen zum aktiven Sortiment und den verfügbaren Einheiten ansehen. Sie kann eine Produktliste mit Artikelnummer, Name, aktuellem Bestand und Mindestbestand ansehen sowie nach Artikelnummer oder Name suchen.
 
 **Akzeptanzkriterien**
 
 - **AC-REQ-02-01:** Für jedes aktive Produkt werden die vier genannten Angaben angezeigt.
 - **AC-REQ-02-02:** Die Suche findet aktive Produkte anhand eines beliebigen Teilstrings in Artikelnummer oder Name; Groß- und Kleinschreibung wird ignoriert.
 - **AC-REQ-02-03:** Bei keiner Übereinstimmung wird ein leerer Suchzustand statt einer Fehlermeldung angezeigt.
+- **AC-REQ-02-04:** Die Produktübersicht zeigt die Anzahl aktiver Produkte, die Summe ihrer verfügbaren Einheiten und die Anzahl aktiver Produkte am oder unter dem Mindestbestand. Diese Lagerkennzahlen bleiben auch bei einer gefilterten Produktsuche auf das gesamte aktive Sortiment bezogen.
 
 ### REQ-03 – Zugang erfassen (Must)
 

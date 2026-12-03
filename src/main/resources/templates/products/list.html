@@ -8,42 +8,95 @@
 </head>
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
-<main class="container">
+<main class="container inventory-page">
     <div th:replace="~{fragments/alerts :: alerts}"></div>
-    <section class="page-heading">
-        <div><p class="eyebrow">LAGERÜBERSICHT</p><h1>Produkte</h1>
-            <p class="muted">Bestände prüfen, Artikel finden und Bewegungen nachvollziehen.</p></div>
-        <a class="button" th:href="@{/products/new}">Produkt anlegen</a>
+
+    <section class="inventory-hero">
+        <div class="inventory-hero-copy">
+            <p class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> DEIN LAGER · LIVE-ÜBERSICHT</p>
+            <h1>Bestand im Blick.<br><span>Alles im Fluss.</span></h1>
+            <p>Produkte, Bewegungen und Nachbestellungen an einem Ort.<br class="desktop-break"> Damit du sofort weißt, was im Lager passiert.</p>
+            <a class="button hero-button" th:href="@{/products/new}"><span aria-hidden="true">＋</span> Produkt hinzufügen</a>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-box box-back"><span></span><i></i></div>
+            <div class="hero-box box-front"><span></span><i></i></div>
+            <div class="hero-spark spark-one">✳</div>
+            <div class="hero-spark spark-two">·</div>
+        </div>
     </section>
-    <section class="panel">
-        <form class="search" method="get" th:action="@{/products}">
-            <label class="sr-only" for="q">Produkte suchen</label>
-            <input id="q" name="q" type="search" placeholder="Artikelnummer oder Name suchen" th:value="${query}">
-            <button class="button button-dark" type="submit">Suchen</button>
-            <a class="button button-quiet" th:if="${!#strings.isEmpty(query)}" th:href="@{/products}">Zurücksetzen</a>
-        </form>
-        <div class="table-wrap" th:if="${!#lists.isEmpty(products)}">
-            <table>
-                <thead><tr><th>Artikelnummer</th><th>Produkt</th><th>Bestand</th><th>Mindestbestand</th><th></th></tr></thead>
-                <tbody>
-                <tr th:each="product : ${products}">
-                    <td class="mono" th:text="${product.sku}"></td>
-                    <td><a class="product-link" th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a></td>
-                    <td><span class="stock-value" th:text="${product.currentStock}"></span></td>
-                    <td th:text="${product.minimumStock}"></td>
-                    <td><a class="text-link" th:href="@{/products/{id}(id=${product.id})}">Details →</a></td>
-                </tr>
-                </tbody>
-            </table>
+
+    <section class="summary-grid" aria-label="Lagerkennzahlen">
+        <article class="summary-card">
+            <div class="summary-icon icon-products" aria-hidden="true">▤</div>
+            <div class="summary-copy"><p>Aktive Produkte</p><strong th:text="${activeProductCount}">0</strong><small>Artikel im Lager</small></div>
+            <span class="summary-accent accent-green" aria-hidden="true"></span>
+        </article>
+        <a class="summary-card summary-card-link" th:href="@{/products/low-stock}">
+            <div class="summary-icon icon-alert" aria-hidden="true">!</div>
+            <div class="summary-copy"><p>Niedrigbestand</p><strong th:text="${lowStockCount}">0</strong><small>Artikel brauchen Aufmerksamkeit</small></div>
+            <span class="summary-arrow" aria-hidden="true">↗</span>
+        </a>
+        <article class="summary-card">
+            <div class="summary-icon icon-units" aria-hidden="true">◫</div>
+            <div class="summary-copy"><p>Einheiten gesamt</p><strong th:text="${totalStockUnits}">0</strong><small>Stück verfügbar</small></div>
+            <span class="summary-accent accent-blue" aria-hidden="true"></span>
+        </article>
+    </section>
+
+    <section class="inventory-section">
+        <div class="section-intro">
+            <div><p class="eyebrow">INVENTAR</p><h2>Deine Produkte</h2><p class="muted">Finde Artikel und öffne ihre Bestandsdetails.</p></div>
+            <a class="button" th:href="@{/products/new}"><span aria-hidden="true">＋</span> Produkt anlegen</a>
         </div>
-        <div class="empty-state" th:if="${#lists.isEmpty(products)}">
-            <div class="empty-icon">⌕</div>
-            <h2 th:if="${#strings.isEmpty(query)}">Noch keine Produkte</h2>
-            <h2 th:unless="${#strings.isEmpty(query)}">Keine Treffer</h2>
-            <p th:if="${#strings.isEmpty(query)}">Lege den ersten Artikel an, um den Bestand zu verwalten.</p>
-            <p th:unless="${#strings.isEmpty(query)}">Versuche eine andere Artikelnummer oder einen anderen Namen.</p>
-            <a class="button" th:if="${#strings.isEmpty(query)}" th:href="@{/products/new}">Erstes Produkt anlegen</a>
-        </div>
+
+        <section class="panel inventory-panel">
+            <a class="stock-alert" th:if="${lowStockCount > 0}" th:href="@{/products/low-stock}">
+                <span class="stock-alert-icon" aria-hidden="true">!</span>
+                <span><strong th:text="${lowStockCount == 1 ? '1 Produkt braucht' : lowStockCount + ' Produkte brauchen'}"></strong> deine Aufmerksamkeit
+                    <small>Bestand prüfen und Nachbestellung planen</small></span>
+                <span class="stock-alert-link">Niedrigbestand ansehen <span aria-hidden="true">→</span></span>
+            </a>
+            <form class="search inventory-search" method="get" th:action="@{/products}">
+                <div class="search-field-wrap"><span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="q">Produkte suchen</label>
+                    <input id="q" name="q" type="search" placeholder="Artikelnummer oder Produktname suchen…" th:value="${query}"></div>
+                <button class="button button-dark" type="submit">Suchen</button>
+                <a class="button button-quiet" th:if="${!#strings.isEmpty(query)}" th:href="@{/products}">Zurücksetzen</a>
+            </form>
+            <div class="table-heading">
+                <div><h3 th:text="${#strings.isEmpty(query) ? 'Lagerbestand' : 'Suchergebnisse'}">Lagerbestand</h3>
+                    <p th:text="${#lists.size(products) + ' Artikel angezeigt'}">0 Artikel angezeigt</p></div>
+                <span class="table-count"><span class="table-count-dot"></span><span th:text="${#lists.size(products)}">0</span> in Ansicht</span>
+            </div>
+            <div class="table-wrap" th:if="${!#lists.isEmpty(products)}">
+                <table>
+                    <thead><tr><th>Artikelnummer</th><th>Produkt</th><th>Bestand</th><th>Mindestbestand</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="product : ${products}">
+                        <td><span class="sku-chip" th:text="${product.sku}"></span></td>
+                        <td><a class="product-link" th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a></td>
+                        <td><span th:class="${product.currentStock <= product.minimumStock ? 'stock-warning' : 'stock-value'}" th:text="${product.currentStock}"></span><span class="unit-label">Stk.</span></td>
+                        <td><span class="minimum-value" th:text="${product.minimumStock}"></span><span class="unit-label">Stk.</span></td>
+                        <td><span class="status-pill urgent" th:if="${product.currentStock == 0}"><span class="status-dot"></span>Nicht verfügbar</span>
+                            <span class="status-pill warning" th:if="${product.currentStock > 0 and product.currentStock <= product.minimumStock}"><span class="status-dot"></span>Nachbestellen</span>
+                            <span class="status-pill healthy" th:if="${product.currentStock > product.minimumStock}"><span class="status-dot"></span>Auf Lager</span></td>
+                        <td><a class="text-link row-link" th:href="@{/products/{id}(id=${product.id})}">Details <span aria-hidden="true">→</span></a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(products)}">
+                <div class="empty-visual" aria-hidden="true"><span>▤</span><i>＋</i></div>
+                <h2 th:if="${#strings.isEmpty(query)}">Dein Lager ist startklar</h2>
+                <h2 th:unless="${#strings.isEmpty(query)}">Keine Treffer gefunden</h2>
+                <p th:if="${#strings.isEmpty(query)}">Lege dein erstes Produkt an und beginne, den Bestand zu verwalten.</p>
+                <p th:unless="${#strings.isEmpty(query)}">Prüfe die Schreibweise oder suche nach einer anderen Artikelnummer.</p>
+                <a class="button" th:if="${#strings.isEmpty(query)}" th:href="@{/products/new}">Erstes Produkt anlegen <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+        <p class="inventory-footnote"><span aria-hidden="true">◉</span> Bestände werden automatisch aktualisiert, sobald du eine Bewegung buchst.</p>
     </section>
 </main>
 </body>
