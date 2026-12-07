@@ -18,7 +18,7 @@
             <form method="post" th:action="@{/products/{id}/archive(id=${product.id})}">
                 <button class="button button-quiet" type="submit">Archivieren</button></form></div>
     </section>
-    <section class="stock-hero panel" th:if="${product.active}">
+    <section id="stock-actions" class="stock-hero panel" th:if="${product.active}">
         <div><p class="eyebrow">AKTUELLER BESTAND</p><div class="big-stock" th:text="${product.currentStock}"></div>
             <p class="muted" th:text="${product.currentStock <= product.minimumStock ? 'Mindestbestand erreicht — Nachbestellung prüfen.' : 'Bestand liegt über dem Mindestbestand.'}"></p></div>
         <div class="stock-actions">
