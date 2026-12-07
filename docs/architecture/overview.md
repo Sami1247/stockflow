@@ -85,9 +85,9 @@ ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JP
 
 1. Die Präsentation sendet Produkt-ID und gezählten Bestand an den Use Case `ReconcileStockCount`.
 2. Die Anwendung lädt das Produkt samt aktuellem Bestand über die Repository-Schnittstelle.
-3. Die Domäne prüft, ob das Produkt aktiv ist und der gezählte Bestand nicht negativ ist.
+3. Die Anwendung stellt sicher, dass das Produkt aktiv ist; die Domäne weist einen negativen gezählten Bestand ab.
 4. Bei einer Abweichung erzeugt die Domäne eine Inventurkorrektur und aktualisiert die aktuelle Produktmenge; die Anwendung speichert beides innerhalb einer Transaktion. Ohne Abweichung wird keine Bewegung geschrieben.
-5. Die Anwendung gibt den aktualisierten Bestand und die neue Bewegung an die Präsentation zurück.
+5. Die Anwendung gibt den aktualisierten Bestand und, falls eine Korrektur nötig war, die neue Bewegung an die Präsentation zurück.
 6. Bei ungültiger Eingabe oder Speicherfehler wird kein erfolgreicher Zustand bestätigt; die Präsentation zeigt eine konkrete Meldung.
 
 ## Qualitätsanforderungen und architektonische Unterstützung
