@@ -61,19 +61,32 @@
             </a>
             <form class="search inventory-search" method="get" th:action="@{/products}">
                 <input type="hidden" name="filter" th:value="${selectedFilter}">
+                <input type="hidden" name="sort" th:value="${selectedSort}">
                 <div class="search-field-wrap"><span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="q">Produkte suchen</label>
                     <input id="q" name="q" type="search" placeholder="Artikelnummer oder Produktname suchen…" th:value="${query}"></div>
                 <button class="button button-dark" type="submit">Suchen</button>
-                <a class="button button-quiet" th:if="${!#strings.isEmpty(query)}" th:href="@{/products(filter=${selectedFilter})}">Zurücksetzen</a>
+                <a class="button button-quiet" th:if="${!#strings.isEmpty(query)}" th:href="@{/products(filter=${selectedFilter},sort=${selectedSort})}">Zurücksetzen</a>
+            </form>
+            <form class="sort-form" method="get" th:action="@{/products}">
+                <input type="hidden" name="filter" th:value="${selectedFilter}">
+                <input type="hidden" name="q" th:value="${query}">
+                <label for="sort">Sortieren nach</label>
+                <select id="sort" name="sort">
+                    <option value="name" th:selected="${selectedSort == 'name'}">Name A–Z</option>
+                    <option value="sku" th:selected="${selectedSort == 'sku'}">Artikelnummer</option>
+                    <option value="stock-asc" th:selected="${selectedSort == 'stock-asc'}">Bestand aufsteigend</option>
+                    <option value="stock-desc" th:selected="${selectedSort == 'stock-desc'}">Bestand absteigend</option>
+                </select>
+                <button class="button button-quiet" type="submit">Anwenden</button>
             </form>
             <nav class="filter-chips" aria-label="Produktfilter">
-                <a th:href="@{/products(filter='all',q=${query})}" th:classappend="${selectedFilter == 'all' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'all' ? 'page' : null}">
+                <a th:href="@{/products(filter='all',q=${query},sort=${selectedSort})}" th:classappend="${selectedFilter == 'all' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'all' ? 'page' : null}">
                     Alle <span th:text="${activeProductCount}">0</span>
                 </a>
-                <a th:href="@{/products(filter='low-stock',q=${query})}" th:classappend="${selectedFilter == 'low-stock' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'low-stock' ? 'page' : null}">
+                <a th:href="@{/products(filter='low-stock',q=${query},sort=${selectedSort})}" th:classappend="${selectedFilter == 'low-stock' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'low-stock' ? 'page' : null}">
                     Niedrigbestand <span th:text="${lowStockCount}">0</span>
                 </a>
-                <a th:href="@{/products(filter='out-of-stock',q=${query})}" th:classappend="${selectedFilter == 'out-of-stock' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'out-of-stock' ? 'page' : null}">
+                <a th:href="@{/products(filter='out-of-stock',q=${query},sort=${selectedSort})}" th:classappend="${selectedFilter == 'out-of-stock' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'out-of-stock' ? 'page' : null}">
                     Ausverkauft <span th:text="${outOfStockCount}">0</span>
                 </a>
             </nav>
@@ -122,18 +135,18 @@
         <section class="panel activity-panel" aria-label="Letzte Lagerbewegungen">
             <div class="activity-list" th:if="${!#lists.isEmpty(recentMovements)}">
                 <article class="activity-row" th:each="entry : ${recentMovements}">
-                    <span class="activity-icon" th:classappend="${entry.movement.type.name() == 'RECEIPT' ? ' activity-receipt' : ' activity-issue'}" aria-hidden="true"
-                          th:text="${entry.movement.type.name() == 'RECEIPT' ? '+' : '−'}">+</span>
+                    <span class="activity-icon" th:classappend="${entry.movement.type.name() == 'RECEIPT' or entry.movement.type.name() == 'COUNT_UP' ? ' activity-receipt' : ' activity-issue'}" aria-hidden="true"
+                          th:text="${entry.movement.type.name() == 'RECEIPT' or entry.movement.type.name() == 'COUNT_UP' ? '+' : '−'}">+</span>
                     <div class="activity-main">
                         <a class="activity-product" th:href="@{/products/{id}(id=${entry.product.id})}" th:text="${entry.product.name}">Produkt</a>
                         <div class="activity-meta"><span class="sku-chip" th:text="${entry.product.sku}">SKU</span>
                             <span class="activity-separator" aria-hidden="true">·</span>
-                            <span th:text="${entry.movement.note == null ? (entry.movement.type.name() == 'RECEIPT' ? 'Zugang gebucht' : 'Entnahme gebucht') : entry.movement.note}">Bewegungsnotiz</span>
+                            <span th:text="${entry.movement.note == null ? (entry.movement.type.name() == 'RECEIPT' ? 'Zugang gebucht' : (entry.movement.type.name() == 'ISSUE' ? 'Entnahme gebucht' : 'Inventurkorrektur')) : entry.movement.note}">Bewegungsnotiz</span>
                             <span class="status-pill archived-pill" th:if="${!entry.product.active}">Archiviert</span></div>
                     </div>
                     <div class="activity-result">
-                        <strong th:class="${entry.movement.type.name() == 'RECEIPT' ? 'activity-quantity positive' : 'activity-quantity negative'}"
-                                th:text="${entry.movement.type.name() == 'RECEIPT' ? '+' : '−'} + ${entry.movement.quantity} + ' Stk.'">+0 Stk.</strong>
+                        <strong th:class="${entry.movement.type.name() == 'RECEIPT' or entry.movement.type.name() == 'COUNT_UP' ? 'activity-quantity positive' : 'activity-quantity negative'}"
+                                th:text="${entry.movement.type.name() == 'RECEIPT' or entry.movement.type.name() == 'COUNT_UP' ? '+' : '−'} + ${entry.movement.quantity} + ' Stk.'">+0 Stk.</strong>
                         <small>Bestand danach: <span th:text="${entry.movement.balanceAfter}">0</span></small>
                     </div>
                     <time class="activity-time" th:datetime="${entry.movement.occurredAt}"
@@ -149,3 +162,4 @@
 </main>
 </body>
 </html>
+
