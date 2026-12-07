@@ -79,6 +79,7 @@ Die Lagerverantwortliche Person kann eine Produktübersicht mit Kennzahlen zum a
 - **AC-REQ-02-02:** Die Suche findet aktive Produkte anhand eines beliebigen Teilstrings in Artikelnummer oder Name; Groß- und Kleinschreibung wird ignoriert.
 - **AC-REQ-02-03:** Bei keiner Übereinstimmung wird ein leerer Suchzustand statt einer Fehlermeldung angezeigt.
 - **AC-REQ-02-04:** Die Produktübersicht zeigt die Anzahl aktiver Produkte, die Summe ihrer verfügbaren Einheiten und die Anzahl aktiver Produkte am oder unter dem Mindestbestand. Diese Lagerkennzahlen bleiben auch bei einer gefilterten Produktsuche auf das gesamte aktive Sortiment bezogen.
+- **AC-REQ-02-05:** Die Produktübersicht kann aktive Produkte nach allen Artikeln, Niedrigbestand und Bestand null filtern. Die Suche nach Artikelnummer oder Name kann mit jedem dieser Filter kombiniert werden.
 
 ### REQ-03 – Zugang erfassen (Must)
 

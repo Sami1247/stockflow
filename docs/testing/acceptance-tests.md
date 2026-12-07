@@ -42,12 +42,12 @@
 - **Schritte:** Entnahme speichern; Bestand und Historie erneut prüfen.
 - **Erwartetes Ergebnis:** Das System lehnt die Entnahme ab und zeigt den verfügbaren Bestand `9`; Bestand bleibt `9`, die Historie erhält keinen neuen Eintrag.
 
-## AT-06 – Niedrigbestandsgrenze prüfen
+## AT-06 – Niedrigbestand und Bestandsfilter prüfen
 
-- **Bezieht sich auf:** REQ-06, US-05
-- **Vorbereitung:** Produkt A hat Mindestbestand `9` und Bestand `9`; Produkt B hat Mindestbestand `9` und Bestand `10`.
-- **Schritte:** Niedrigbestandsübersicht öffnen.
-- **Erwartetes Ergebnis:** Produkt A erscheint; Produkt B erscheint nicht.
+- **Bezieht sich auf:** REQ-02, REQ-06, US-05
+- **Vorbereitung:** Produkt A hat Mindestbestand `9` und Bestand `9`; Produkt B hat Mindestbestand `9` und Bestand `10`; Produkt C hat Bestand `0`.
+- **Schritte:** In der Produktübersicht den Filter „Niedrigbestand“ und anschließend „Ausverkauft“ auswählen. Danach zusätzlich nach dem Namen von Produkt C suchen.
+- **Erwartetes Ergebnis:** „Niedrigbestand“ zeigt A und C, nicht B. „Ausverkauft“ zeigt nur C. Die kombinierte Suche findet C; die Lagerkennzahlen bleiben auf das gesamte aktive Sortiment bezogen.
 
 ## AT-07 – Teiltextsuche ohne Beachtung der Groß-/Kleinschreibung
 

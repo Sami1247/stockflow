@@ -60,13 +60,25 @@
                 <span class="stock-alert-link">Niedrigbestand ansehen <span aria-hidden="true">→</span></span>
             </a>
             <form class="search inventory-search" method="get" th:action="@{/products}">
+                <input type="hidden" name="filter" th:value="${selectedFilter}">
                 <div class="search-field-wrap"><span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="q">Produkte suchen</label>
                     <input id="q" name="q" type="search" placeholder="Artikelnummer oder Produktname suchen…" th:value="${query}"></div>
                 <button class="button button-dark" type="submit">Suchen</button>
-                <a class="button button-quiet" th:if="${!#strings.isEmpty(query)}" th:href="@{/products}">Zurücksetzen</a>
+                <a class="button button-quiet" th:if="${!#strings.isEmpty(query)}" th:href="@{/products(filter=${selectedFilter})}">Zurücksetzen</a>
             </form>
+            <nav class="filter-chips" aria-label="Produktfilter">
+                <a th:href="@{/products(filter='all',q=${query})}" th:classappend="${selectedFilter == 'all' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'all' ? 'page' : null}">
+                    Alle <span th:text="${activeProductCount}">0</span>
+                </a>
+                <a th:href="@{/products(filter='low-stock',q=${query})}" th:classappend="${selectedFilter == 'low-stock' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'low-stock' ? 'page' : null}">
+                    Niedrigbestand <span th:text="${lowStockCount}">0</span>
+                </a>
+                <a th:href="@{/products(filter='out-of-stock',q=${query})}" th:classappend="${selectedFilter == 'out-of-stock' ? ' selected' : ''}" th:attr="aria-current=${selectedFilter == 'out-of-stock' ? 'page' : null}">
+                    Ausverkauft <span th:text="${outOfStockCount}">0</span>
+                </a>
+            </nav>
             <div class="table-heading">
-                <div><h3 th:text="${#strings.isEmpty(query) ? 'Lagerbestand' : 'Suchergebnisse'}">Lagerbestand</h3>
+                <div><h3 th:text="${selectedFilter == 'low-stock' ? 'Niedrigbestand' : (selectedFilter == 'out-of-stock' ? 'Ausverkaufte Produkte' : (#strings.isEmpty(query) ? 'Lagerbestand' : 'Suchergebnisse'))}">Lagerbestand</h3>
                     <p th:text="${#lists.size(products) + ' Artikel angezeigt'}">0 Artikel angezeigt</p></div>
                 <span class="table-count"><span class="table-count-dot"></span><span th:text="${#lists.size(products)}">0</span> in Ansicht</span>
             </div>
@@ -89,11 +101,15 @@
             </div>
             <div class="empty-state" th:if="${#lists.isEmpty(products)}">
                 <div class="empty-visual" aria-hidden="true"><span>▤</span><i>＋</i></div>
-                <h2 th:if="${#strings.isEmpty(query)}">Dein Lager ist startklar</h2>
-                <h2 th:unless="${#strings.isEmpty(query)}">Keine Treffer gefunden</h2>
-                <p th:if="${#strings.isEmpty(query)}">Lege dein erstes Produkt an und beginne, den Bestand zu verwalten.</p>
-                <p th:unless="${#strings.isEmpty(query)}">Prüfe die Schreibweise oder suche nach einer anderen Artikelnummer.</p>
-                <a class="button" th:if="${#strings.isEmpty(query)}" th:href="@{/products/new}">Erstes Produkt anlegen <span aria-hidden="true">→</span></a>
+                <h2 th:if="${#strings.isEmpty(query) and selectedFilter == 'all'}">Dein Lager ist startklar</h2>
+                <h2 th:if="${!#strings.isEmpty(query)}">Keine Treffer gefunden</h2>
+                <h2 th:if="${#strings.isEmpty(query) and selectedFilter == 'low-stock'}">Alles im grünen Bereich</h2>
+                <h2 th:if="${#strings.isEmpty(query) and selectedFilter == 'out-of-stock'}">Keine Artikel ausverkauft</h2>
+                <p th:if="${#strings.isEmpty(query) and selectedFilter == 'all'}">Lege dein erstes Produkt an und beginne, den Bestand zu verwalten.</p>
+                <p th:if="${!#strings.isEmpty(query)}">Prüfe die Schreibweise oder wähle einen anderen Bestandsfilter.</p>
+                <p th:if="${#strings.isEmpty(query) and selectedFilter == 'low-stock'}">Kein aktives Produkt liegt am oder unter seinem Mindestbestand.</p>
+                <p th:if="${#strings.isEmpty(query) and selectedFilter == 'out-of-stock'}">Alle aktiven Produkte haben aktuell einen verfügbaren Bestand.</p>
+                <a class="button" th:if="${#strings.isEmpty(query) and selectedFilter == 'all'}" th:href="@{/products/new}">Erstes Produkt anlegen <span aria-hidden="true">→</span></a>
             </div>
         </section>
         <p class="inventory-footnote"><span aria-hidden="true">◉</span> Bestände werden automatisch aktualisiert, sobald du eine Bewegung buchst.</p>

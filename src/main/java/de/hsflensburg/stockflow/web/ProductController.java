@@ -33,17 +33,39 @@ public class ProductController {
   }
 
   @GetMapping("/products")
-  public String list(@RequestParam(required = false) String q, Model model) {
+  public String list(
+      @RequestParam(required = false) String q,
+      @RequestParam(defaultValue = "all") String filter,
+      Model model) {
     var activeProducts = queries.listActive(null);
     var lowStockProducts = queries.lowStock();
-    model.addAttribute(
-        "products", q == null || q.isBlank() ? activeProducts : queries.listActive(q));
+    var searchResults = q == null || q.isBlank() ? activeProducts : queries.listActive(q);
+    var outOfStockCount =
+        activeProducts.stream().filter(product -> product.currentStock() == 0).count();
+    var selectedFilter =
+        switch (filter) {
+          case "low-stock", "out-of-stock" -> filter;
+          default -> "all";
+        };
+    var visibleProducts =
+        switch (selectedFilter) {
+          case "low-stock" ->
+              searchResults.stream()
+                  .filter(product -> product.currentStock() <= product.minimumStock())
+                  .toList();
+          case "out-of-stock" ->
+              searchResults.stream().filter(product -> product.currentStock() == 0).toList();
+          default -> searchResults;
+        };
+    model.addAttribute("products", visibleProducts);
     model.addAttribute("activeProductCount", activeProducts.size());
     model.addAttribute(
         "totalStockUnits",
         activeProducts.stream().mapToLong(Product::currentStock).sum());
     model.addAttribute("lowStockCount", lowStockProducts.size());
+    model.addAttribute("outOfStockCount", outOfStockCount);
     model.addAttribute("query", q == null ? "" : q);
+    model.addAttribute("selectedFilter", selectedFilter);
     return "products/list";
   }
 
