@@ -32,14 +32,24 @@
                 <button class="button button-dark" type="submit">− Entnahme</button></form>
         </div>
     </section>
+    <section id="stocktake" class="section-heading" th:if="${product.active}"><div><p class="eyebrow">BESTAND ABGLEICHEN</p><h2>Inventur</h2></div></section>
+    <form class="movement-form stocktake-form" th:if="${product.active}" method="post"
+          th:action="@{/products/{id}/stocktakes(id=${product.id})}" th:object="${stocktakeForm}">
+        <p class="muted">Trage die tatsächlich gezählte Menge ein. Eine Abweichung wird als Inventurkorrektur in der Historie gespeichert.</p>
+        <label for="countedStock">Gezählter Bestand</label>
+        <input id="countedStock" type="number" th:field="*{countedStock}" min="0" step="1" placeholder="z. B. 12" required>
+        <label for="stocktakeNote">Notiz (optional)</label>
+        <input id="stocktakeNote" type="text" th:field="*{note}" maxlength="500" placeholder="z. B. Zählung im Regal A">
+        <button class="button button-dark" type="submit">Inventur abgleichen</button>
+    </form>
     <section class="section-heading"><div><p class="eyebrow">NACHVOLLZIEHBARKEIT</p><h2>Bewegungsverlauf</h2></div></section>
     <section class="panel">
         <div class="table-wrap" th:if="${!#lists.isEmpty(movements)}">
             <table><thead><tr><th>Typ</th><th>Menge</th><th>Datum und Uhrzeit</th><th>Notiz</th><th>Bestand danach</th></tr></thead>
                 <tbody><tr th:each="movement : ${movements}">
-                    <td><span class="movement-badge" th:classappend="${movement.type.name() == 'RECEIPT' ? ' receipt' : ' issue'}"
-                            th:text="${movement.type.name() == 'RECEIPT' ? 'Zugang' : 'Entnahme'}"></span></td>
-                    <td th:text="${movement.type.name() == 'RECEIPT' ? '+' : '−'} + ${movement.quantity}"></td>
+                    <td><span class="movement-badge" th:classappend="${movement.type.name() == 'RECEIPT' or movement.type.name() == 'COUNT_UP' ? ' receipt' : ' issue'}"
+                            th:text="${movement.type.name() == 'RECEIPT' ? 'Zugang' : (movement.type.name() == 'ISSUE' ? 'Entnahme' : 'Inventurkorrektur')}"></span></td>
+                    <td th:text="${movement.type.name() == 'RECEIPT' or movement.type.name() == 'COUNT_UP' ? '+' : '−'} + ${movement.quantity}"></td>
                     <td th:text="${#temporals.format(movement.occurredAt, 'dd.MM.yyyy HH:mm:ss')}"></td>
                     <td th:text="${movement.note == null ? '—' : movement.note}"></td>
                     <td th:text="${movement.balanceAfter}"></td>
@@ -52,3 +62,4 @@
 </main>
 </body>
 </html>
+
