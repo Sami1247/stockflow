@@ -72,6 +72,11 @@ class StockFlowTransactionTest {
         public List<de.hsflensburg.stockflow.domain.StockMovement> findByProduct(UUID productId) {
           return delegate.findByProduct(productId);
         }
+
+        @Override
+        public List<de.hsflensburg.stockflow.domain.StockMovement> findRecent(int limit) {
+          return delegate.findRecent(limit);
+        }
       };
     }
   }

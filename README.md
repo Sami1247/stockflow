@@ -39,6 +39,7 @@ Danach `http://localhost:8080` im Browser öffnen. Die Datenbank liegt im Ordner
 - Produkte optional archivieren; ihre Bewegungshistorie bleibt lesbar.
 - In der Lagerübersicht aktive Produkte, Niedrigbestände und verfügbare Einheiten zusammengefasst sehen.
 - Die Produktliste nach Niedrigbestand oder ausverkauften Artikeln filtern und die Filter mit der Suche kombinieren.
+- Die zuletzt gebuchten Lagerbewegungen direkt in der Produktübersicht nachvollziehen.
 
 Der Bestand startet bei jedem neuen Produkt bei null. Ein vorhandener Anfangsbestand wird als Zugang gebucht. Entnahmen, die den vorhandenen Bestand überschreiten, werden abgewiesen.
 

@@ -8,4 +8,6 @@ public interface StockMovementRepository {
   StockMovement save(StockMovement movement);
 
   List<StockMovement> findByProduct(UUID productId);
+
+  List<StockMovement> findRecent(int limit);
 }

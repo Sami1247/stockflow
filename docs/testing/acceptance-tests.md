@@ -23,8 +23,8 @@
 - **Bezieht sich auf:** REQ-03, REQ-05, US-03
 - **Vorbereitung:** Produkt `SKU-100` hat Bestand `0`.
 - **Eingaben:** Zugang `12`, Notiz `Erstlieferung`.
-- **Schritte:** Zugang buchen; Produktliste und Produkthistorie öffnen.
-- **Erwartetes Ergebnis:** Bestand ist `12`. Die Historie zeigt Zugang, Menge `12`, vom System gesetzten Zeitpunkt, Notiz und resultierenden Bestand `12`.
+- **Schritte:** Zugang buchen; Produktübersicht und Produkthistorie öffnen.
+- **Erwartetes Ergebnis:** Bestand ist `12`. Die Historie und die Übersicht „Letzte Bewegungen“ zeigen Zugang, Menge `12`, vom System gesetzten Zeitpunkt, Notiz und resultierenden Bestand `12`.
 
 ## AT-04 – Gültige Entnahme buchen
 
@@ -32,7 +32,7 @@
 - **Vorbereitung:** Produkt `SKU-100` hat Bestand `12`.
 - **Eingaben:** Entnahme `3`, Notiz `Materialausgabe`.
 - **Schritte:** Entnahme buchen; Bestand und Historie prüfen.
-- **Erwartetes Ergebnis:** Bestand ist `9`. Die Historie enthält eine Entnahme über `3` mit resultierendem Bestand `9`.
+- **Erwartetes Ergebnis:** Bestand ist `9`. Die Historie und die Übersicht „Letzte Bewegungen“ enthalten eine Entnahme über `3` mit resultierendem Bestand `9`.
 
 ## AT-05 – Entnahme über Bestand ablehnen
 

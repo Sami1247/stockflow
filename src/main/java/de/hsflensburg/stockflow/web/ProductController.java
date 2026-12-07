@@ -64,6 +64,7 @@ public class ProductController {
         activeProducts.stream().mapToLong(Product::currentStock).sum());
     model.addAttribute("lowStockCount", lowStockProducts.size());
     model.addAttribute("outOfStockCount", outOfStockCount);
+    model.addAttribute("recentMovements", queries.recentMovements(5));
     model.addAttribute("query", q == null ? "" : q);
     model.addAttribute("selectedFilter", selectedFilter);
     return "products/list";

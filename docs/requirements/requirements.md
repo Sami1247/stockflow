@@ -112,6 +112,7 @@ Die Lagerverantwortliche Person kann für ein Produkt alle erfassten Zugänge un
 - **AC-REQ-05-01:** Jede Bewegung zeigt Typ, Menge, Zeitpunkt, optionale Notiz und den danach gültigen Bestand.
 - **AC-REQ-05-02:** Neuere Bewegungen werden vor älteren angezeigt; bei gleichem Zeitpunkt entscheidet die Movement-ID als stabile sekundäre Sortierung.
 - **AC-REQ-05-03:** Der Verlauf enthält keine nicht erfolgreich gespeicherten Bewegungen.
+- **AC-REQ-05-04:** Die Produktübersicht zeigt die fünf zuletzt gespeicherten Bewegungen über alle Produkte hinweg mit Produkt, Bewegungsart, Menge, Zeitpunkt und resultierendem Bestand. Ein Eintrag führt zur Detailseite des Produkts.
 
 ### REQ-06 – Artikel mit niedrigem Bestand erkennen (Must)
 

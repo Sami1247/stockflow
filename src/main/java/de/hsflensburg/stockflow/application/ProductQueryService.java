@@ -42,4 +42,10 @@ public class ProductQueryService {
     product(id);
     return movements.findByProduct(id);
   }
+
+  public List<RecentStockMovement> recentMovements(int limit) {
+    return movements.findRecent(limit).stream()
+        .map(movement -> new RecentStockMovement(movement, product(movement.productId())))
+        .toList();
+  }
 }
