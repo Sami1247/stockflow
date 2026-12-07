@@ -123,6 +123,7 @@ Die Lagerverantwortliche Person kann eine Übersicht der Produkte ansehen, deren
 - **AC-REQ-06-01:** Die Übersicht enthält alle aktiven Produkte, für die `aktueller Bestand <= Mindestbestand` gilt.
 - **AC-REQ-06-02:** Produkte oberhalb ihres Mindestbestands erscheinen nicht in dieser Übersicht.
 - **AC-REQ-06-03:** Die Anzeige aktualisiert sich nach einem erfolgreich erfassten Zugang oder einer Entnahme.
+- **AC-REQ-06-04:** Für jedes Produkt in der Niedrigbestandsübersicht kann die Lagerverantwortliche Person direkt zur Zugangsbuchung dieses Produkts wechseln.
 
 ### REQ-07 – Produkt archivieren (Could)
 
