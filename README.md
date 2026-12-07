@@ -33,7 +33,9 @@ Danach `http://localhost:8080` im Browser öffnen. Die Datenbank liegt im Ordner
 ## Funktionen
 
 - Produkte anlegen, bearbeiten und nach Artikelnummer oder Name suchen.
+- Die Produktliste nach Name, Artikelnummer oder Bestand sortieren; Suche und Bestandsfilter bleiben erhalten.
 - Zugänge und Entnahmen mit optionaler Notiz buchen.
+- Inventurzählungen mit dem gespeicherten Bestand abgleichen; Abweichungen werden als eigene Bewegung protokolliert.
 - Verfügbaren Bestand und chronologische Bewegungshistorie ansehen.
 - Produkte am oder unter ihrem Mindestbestand finden.
 - Produkte optional archivieren; ihre Bewegungshistorie bleibt lesbar.
@@ -68,3 +70,4 @@ Die Ergebnisse automatisierter Tests, der Neustartprüfung und der NFR-01-Antwor
 ## KI-Nutzung
 
 Der Einsatz generativer KI ist in [`ki-nutzung.md`](ki-nutzung.md) festgehalten. Die Projektverantwortliche prüft und erklärt alle übernommenen Artefakte und Änderungen.
+
