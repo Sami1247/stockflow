@@ -11,13 +11,14 @@
         <p class="muted">Diese Produkte liegen am oder unter ihrem Mindestbestand.</p></div></section>
     <section class="panel">
         <div class="table-wrap" th:if="${!#lists.isEmpty(products)}">
-            <table><thead><tr><th>Artikelnummer</th><th>Produkt</th><th>Bestand</th><th>Mindestbestand</th><th></th></tr></thead>
+            <table><thead><tr><th>Artikelnummer</th><th>Produkt</th><th>Bestand</th><th>Mindestbestand</th><th></th><th>Aktion</th></tr></thead>
                 <tbody><tr th:each="product : ${products}">
                     <td class="mono" th:text="${product.sku}"></td>
                     <td><a class="product-link" th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a></td>
                     <td><span class="stock-warning" th:text="${product.currentStock}"></span></td>
                     <td th:text="${product.minimumStock}"></td>
                     <td><a class="text-link" th:href="@{/products/{id}(id=${product.id})}">Details →</a></td>
+                    <td><a class="button button-small" th:href="@{|/products/${product.id}#stock-actions|}">Zugang buchen</a></td>
                 </tr></tbody>
             </table>
         </div>
