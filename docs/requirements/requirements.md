@@ -114,7 +114,7 @@ Die Lagerverantwortliche Person kann für ein Produkt alle erfassten Zugänge, E
 - **AC-REQ-05-01:** Jede Bewegung zeigt Typ, Änderungsrichtung und -menge, Zeitpunkt, optionale Notiz und den danach gültigen Bestand.
 - **AC-REQ-05-02:** Neuere Bewegungen werden vor älteren angezeigt; bei gleichem Zeitpunkt entscheidet die Movement-ID als stabile sekundäre Sortierung.
 - **AC-REQ-05-03:** Der Verlauf enthält keine nicht erfolgreich gespeicherten Bewegungen.
-- **AC-REQ-05-04:** Die Produktübersicht zeigt die fünf zuletzt gespeicherten Bewegungen über alle Produkte hinweg mit Produkt, Bewegungsart, Menge, Zeitpunkt und resultierendem Bestand. Ein Eintrag führt zur Detailseite des Produkts.
+- **AC-REQ-05-04:** Die Produktübersicht zeigt die fünf zuletzt gespeicherten Bewegungen über alle Produkte hinweg mit Produkt, Bewegungsart, Richtung, Menge, Zeitpunkt und resultierendem Bestand. Ein Eintrag führt zur Detailseite des Produkts.
 
 ### REQ-06 – Artikel mit niedrigem Bestand erkennen (Must)
 
@@ -124,7 +124,7 @@ Die Lagerverantwortliche Person kann eine Übersicht der Produkte ansehen, deren
 
 - **AC-REQ-06-01:** Die Übersicht enthält alle aktiven Produkte, für die `aktueller Bestand <= Mindestbestand` gilt.
 - **AC-REQ-06-02:** Produkte oberhalb ihres Mindestbestands erscheinen nicht in dieser Übersicht.
-- **AC-REQ-06-03:** Die Anzeige aktualisiert sich nach einem erfolgreich erfassten Zugang oder einer Entnahme.
+- **AC-REQ-06-03:** Die Anzeige aktualisiert sich nach einem erfolgreich erfassten Zugang, einer Entnahme oder einer Inventurkorrektur.
 - **AC-REQ-06-04:** Für jedes Produkt in der Niedrigbestandsübersicht kann die Lagerverantwortliche Person direkt zur Zugangsbuchung dieses Produkts wechseln.
 
 ### REQ-07 – Produkt archivieren (Could)
