@@ -2,7 +2,7 @@
 
 - **Status:** Akzeptiert
 - **Datum:** 2026-11-02
-- **Bezieht sich auf:** REQ-01 bis REQ-07, NFR-03, NFR-05
+- **Bezieht sich auf:** REQ-01 bis REQ-08, NFR-03, NFR-05
 
 ## Kontext
 
@@ -10,7 +10,7 @@ Mehrere Lager, Lieferanten, Bestellungen und externe Systeme würden zusätzlich
 
 ## Entscheidung
 
-Der MVP verwaltet ein Lager ohne externe Systemintegration. Produktpflege, Bewegungen, Historie und Niedrigbestandsanzeige werden innerhalb derselben Anwendung ausgeführt. Lieferanten, Bestellprozess, Barcode-Scanner, Zahlungen und Buchhaltungsschnittstellen bleiben außerhalb des MVP.
+Der MVP verwaltet ein Lager ohne externe Systemintegration. Produktpflege, Bewegungen, Inventurabgleich, Historie und Niedrigbestandsanzeige werden innerhalb derselben Anwendung ausgeführt. Lieferanten, Bestellprozess, Barcode-Scanner, Zahlungen und Buchhaltungsschnittstellen bleiben außerhalb des MVP.
 
 ## Betrachtete Alternativen
 
@@ -23,3 +23,4 @@ Der MVP verwaltet ein Lager ohne externe Systemintegration. Produktpflege, Beweg
 - **Positiv:** Datenmodell und Use Cases bleiben überschaubar; Anforderungen lassen sich Ende-zu-Ende verfolgen und testen.
 - **Negativ:** Der MVP bildet nicht alle Abläufe einer realen Warenwirtschaft ab; spätere Erweiterungen können eine Überarbeitung des Modells erfordern.
 - **Erweiterungspfad:** Weitere Lager oder Lieferanten können als neue Anforderungen mit eigener Impact-Analyse aufgenommen werden.
+
