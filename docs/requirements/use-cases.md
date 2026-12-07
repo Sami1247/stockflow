@@ -12,6 +12,7 @@ Staff --> (Lagerentnahme buchen)
 Staff --> (Bewegungsverlauf ansehen)
 Staff --> (Niedrigbestand ansehen)
 Staff --> (Produkt archivieren)
+Staff --> (Inventur durchführen)
 ```
 
 ## UC-01 – Lagerzugang buchen
@@ -95,4 +96,32 @@ Staff --> (Produkt archivieren)
 ### Alternative
 
 - **2a – Kein aktives Produkt erfüllt die Regel:** Das System zeigt einen leeren Zustand mit verständlichem Hinweis.
+
+## UC-04 – Inventur durchführen
+
+| Feld | Beschreibung |
+|---|---|
+| Ziel | Gezählt und gespeichert vorhandene Menge abgleichen und eine Differenz nachvollziehbar korrigieren (REQ-05, REQ-08) |
+| Primärer Akteur | Lagerverantwortliche Person |
+| Auslöser | Eine physische Zählung eines Artikels wurde abgeschlossen. |
+| Vorbedingungen | Das Produkt ist vorhanden und aktiv. |
+| Nachbedingung bei Erfolg | Der gespeicherte Bestand entspricht dem gezählten Bestand; eine nötige Differenz ist als Inventurkorrektur in der Historie gespeichert. |
+| Nachbedingung bei Fehler | Bestand und Historie sind unverändert; der Grund der Ablehnung ist sichtbar. |
+| Priorität | Should |
+
+### Hauptablauf
+
+1. Die Nutzerin öffnet ein aktives Produkt und den Bereich „Inventur“.
+2. Sie trägt den gezählten Bestand als nicht-negative ganze Zahl ein und ergänzt bei Bedarf eine Notiz.
+3. Das System vergleicht den gezählten Wert mit dem gespeicherten Bestand.
+4. Bei einer Abweichung speichert das System die Differenz als Inventurkorrektur und aktualisiert den Produktbestand innerhalb derselben Transaktion.
+5. Das System bestätigt den Abgleich und zeigt die Korrektur im Bewegungsverlauf an.
+
+### Alternativen und Fehlerfälle
+
+- **2a – Bestand fehlt oder ist negativ:** Das System zeigt einen konkreten Hinweis; Bestand und Historie bleiben unverändert.
+- **3a – Gezählt und gespeichert stimmen überein:** Das System bestätigt die Übereinstimmung und erstellt keine unnötige Bewegung.
+- **3b – Produkt ist archiviert:** Das System weist die Inventur ab; Bestand und Historie bleiben unverändert.
+- **4a – Speichern schlägt fehl:** Bestand und Historie bleiben durch die gemeinsame Transaktion konsistent.
+
 
