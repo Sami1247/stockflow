@@ -33,11 +33,11 @@ erDiagram
 - Ein `Product` hat null oder mehrere `StockMovement`-Datensätze.
 - Jede `StockMovement` gehört genau zu einem `Product`.
 - `PRODUCT.sku` besitzt eine eindeutige Einschränkung. Die Eindeutigkeit gilt auch bei `active = false`.
-- `minimum_stock` und `current_stock` sind nicht negativ; `quantity` ist größer als null; `type` ist `RECEIPT` oder `ISSUE`.
+- `minimum_stock` und `current_stock` sind nicht negativ; `quantity` ist größer als null; `type` ist `RECEIPT`, `ISSUE`, `COUNT_UP` oder `COUNT_DOWN`.
 - `current_stock` wird bei der Anlage eines Produkts auf null gesetzt. `note` in `STOCK_MOVEMENT` darf leer sein; `occurred_at` und `balance_after` werden bei erfolgreicher Buchung gespeichert.
 - Produkte werden archiviert und nicht physisch gelöscht, damit die Bewegungshistorie erhalten bleibt.
 - Das Löschen eines Produkts mit Bewegungen wird durch Fremdschlüsselregeln verhindert.
-- Zugang/Entnahme, Aktualisierung von `current_stock` und Speicherung von `balance_after` erfolgen innerhalb einer Datenbanktransaktion.
+- Zugang, Entnahme und Inventurkorrektur, Aktualisierung von `current_stock` und Speicherung von `balance_after` erfolgen innerhalb einer Datenbanktransaktion. Eine Zählung ohne Abweichung erzeugt keine Bewegung.
 
 ## Indizes für den MVP
 
@@ -49,5 +49,6 @@ erDiagram
 
 ## Bestandsprojektion
 
-`PRODUCT.current_stock` ist die gespeicherte aktuelle Menge und wird ausschließlich durch erfolgreiche Lagerbewegungen aktualisiert. `STOCK_MOVEMENT` hält die dauerhafte Änderungsspur einschließlich `balance_after`. Beide Tabellen werden atomar aktualisiert. Direkte manuelle Änderungen an `current_stock` sind kein erlaubter Anwendungsfall.
+`PRODUCT.current_stock` ist die gespeicherte aktuelle Menge und wird ausschließlich durch erfolgreiche Lagerbewegungen aktualisiert. `STOCK_MOVEMENT` hält die dauerhafte Änderungsspur einschließlich `balance_after`. Inventurkorrekturen erfassen die positive Differenz als `COUNT_UP` oder `COUNT_DOWN`; dadurch bleibt die Bewegungsmenge positiv. Beide Tabellen werden atomar aktualisiert. Direkte manuelle Änderungen an `current_stock` sind kein erlaubter Anwendungsfall.
+
 
