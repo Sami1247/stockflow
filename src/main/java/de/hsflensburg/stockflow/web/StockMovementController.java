@@ -68,4 +68,32 @@ public class StockMovementController {
     }
     return "redirect:/products/" + id;
   }
+
+  @PostMapping("/products/{id}/stocktakes")
+  public String stocktake(
+      @PathVariable UUID id,
+      @Valid @ModelAttribute StocktakeForm form,
+      BindingResult result,
+      RedirectAttributes redirect) {
+    if (result.hasErrors()) {
+      redirect.addFlashAttribute(
+          "error",
+          result.getFieldError() == null
+              ? "Bitte prüfe den gezählten Bestand."
+              : result.getFieldError().getDefaultMessage());
+      return "redirect:/products/" + id + "#stocktake";
+    }
+    try {
+      var movement = movements.reconcileCount(id, form.getCountedStock(), form.getNote());
+      redirect.addFlashAttribute(
+          "success",
+          movement.isPresent()
+              ? "Inventur abgeschlossen. Die Bestandskorrektur wurde gespeichert."
+              : "Inventur abgeschlossen. Der gezählte Bestand stimmt bereits überein.");
+    } catch (StockFlowException exception) {
+      redirect.addFlashAttribute("error", exception.getMessage());
+    }
+    return "redirect:/products/" + id + "#stocktake";
+  }
 }
+
