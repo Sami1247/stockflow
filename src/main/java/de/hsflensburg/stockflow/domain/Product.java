@@ -53,6 +53,13 @@ public record Product(
         id, sku, name, minimumStock, currentStock - quantity, active, createdAt, now);
   }
 
+  public Product countStock(int countedStock, Instant now) {
+    if (countedStock < 0) {
+      throw new StockFlowException("Der gezählte Bestand darf nicht negativ sein.");
+    }
+    return new Product(id, sku, name, minimumStock, countedStock, active, createdAt, now);
+  }
+
   public Product archive(Instant now) {
     if (!active) {
       return this;
@@ -81,3 +88,4 @@ public record Product(
     }
   }
 }
+
