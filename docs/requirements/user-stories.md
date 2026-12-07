@@ -50,3 +50,12 @@ Akzeptanzkriterien sind im Given/When/Then-Format formuliert. Die REQ-IDs verbin
 - **AC-US06-01:** Gegeben, ein Produkt wird archiviert; wenn ich die aktive Produktliste öffne; dann erscheint es dort standardmäßig nicht mehr.
 - **AC-US06-02:** Gegeben, ein Produkt ist archiviert; wenn ich seine Historie öffne; dann sind die zuvor gespeicherten Bewegungen weiterhin lesbar.
 - **AC-US06-03:** Gegeben, eine Artikelnummer gehört zu einem archivierten Produkt; wenn ich sie einem neuen Produkt zuweisen möchte; dann wird die doppelte Artikelnummer abgewiesen.
+
+## US-07 – Inventur durchführen (REQ-08)
+
+**Als** lagerverantwortliche Person **möchte ich** den gezählten Bestand eines Produkts abgleichen, **damit** die Anwendung reale Abweichungen korrekt und nachvollziehbar übernimmt.
+
+- **AC-US07-01:** Gegeben, der gezählte Bestand weicht vom gespeicherten Bestand ab; wenn ich die Inventur speichere; dann entspricht der neue Bestand der Zählung und die Differenz erscheint als Inventurkorrektur in der Historie.
+- **AC-US07-02:** Gegeben, der gezählte Bestand stimmt bereits überein; wenn ich die Inventur abschließe; dann bleibt die Historie unverändert und die Übereinstimmung wird bestätigt.
+- **AC-US07-03:** Gegeben, ich gebe einen negativen Bestand ein oder das Produkt ist archiviert; wenn ich die Inventur speichere; dann wird sie abgewiesen und Bestand sowie Historie bleiben unverändert.
+
