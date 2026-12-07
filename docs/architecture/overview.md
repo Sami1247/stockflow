@@ -17,9 +17,9 @@ StockFlow wird als eine Anwendung mit klar getrennten Schichten entworfen. Die M
 
 | Schicht | Verantwortung | Beispiele |
 |---|---|---|
-| Präsentation | Eingaben entgegennehmen, Produkt- und Bewegungsdaten anzeigen, verständliche Fehler darstellen | Spring MVC mit Thymeleaf: Produktliste, Produktdetail, Zugang-/Entnahmeformular, Niedrigbestandsansicht |
-| Anwendung | Use Cases koordinieren und Grenzen für Transaktionen festlegen | `CreateProduct`, `BookStockReceipt`, `BookStockIssue`, `GetLowStockProducts` |
-| Domäne | Fachbegriffe, Regeln und Zustände modellieren; Bestandsregeln durchsetzen | `Product`, `StockMovement`, SKU-Eindeutigkeit, nicht-negativer Bestand |
+| Präsentation | Eingaben entgegennehmen, Produkt- und Bewegungsdaten anzeigen, verständliche Fehler darstellen | Spring MVC mit Thymeleaf: sortierbare Produktliste, Produktdetail, Zugang-/Entnahme-/Inventurformular, Niedrigbestandsansicht |
+| Anwendung | Use Cases koordinieren und Grenzen für Transaktionen festlegen | `CreateProduct`, `BookStockReceipt`, `BookStockIssue`, `ReconcileStockCount`, `GetLowStockProducts` |
+| Domäne | Fachbegriffe, Regeln und Zustände modellieren; Bestandsregeln durchsetzen | `Product`, `StockMovement`, SKU-Eindeutigkeit, nicht-negativer Bestand, Inventurkorrektur |
 | Persistenzadapter | Produkte und Bewegungen laden und speichern | Spring Data JPA-Implementierungen der Repository-Schnittstellen |
 | Persistenzspeicher | Daten nach Neustart erhalten | lokale, dateibasierte H2-Datenbank |
 
@@ -69,7 +69,7 @@ Adapter --> DB : Lese-/Schreiboperationen
 | Schnittstelle | Anbieter → Nutzer | Vertrag auf logischer Ebene |
 |---|---|---|
 | Produktverwaltung | Präsentation → Anwendung | Produkt anlegen, bearbeiten, archivieren, suchen; Eingaben werden validiert; Fehler werden fachlich verständlich zurückgegeben (REQ-01, REQ-02, REQ-07). |
-| Lagerbewegungsdienst | Präsentation → Anwendung | Zugang oder Entnahme anfordern; Erfolg liefert aktualisierten Bestand und Bewegung; Ablehnung ändert Bestand und Historie nicht (REQ-03 bis REQ-05). |
+| Lagerbewegungsdienst | Präsentation → Anwendung | Zugang, Entnahme oder Bestandsabgleich anfordern; Erfolg liefert aktualisierten Bestand und Bewegung (bei Abweichung); Ablehnung ändert Bestand und Historie nicht (REQ-03 bis REQ-05, REQ-08). |
 | Bestandsabfragen | Präsentation → Anwendung | Produktliste, Produktverlauf und Niedrigbestandsprodukte liefern (REQ-02, REQ-05, REQ-06). |
 | `ProductRepository` | Anwendung → Persistenzadapter | Produkt nach ID/SKU laden, speichern und suchen; SKU bleibt eindeutig. |
 | `StockMovementRepository` | Anwendung → Persistenzadapter | Bewegungen speichern und pro Produkt chronologisch lesen. |
@@ -81,12 +81,12 @@ Die Tabelle beschreibt fachliche Verträge, keine bereits festgelegten Programmi
 
 ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JPA mit einer dateibasierten H2-Datenbank und JUnit 5 fest. Die UI bleibt in derselben Webanwendung; es wird kein zusätzliches JavaScript-Frontend und kein separater API-Server eingeführt. Die Anwendungsschichten bleiben unabhängig von Thymeleaf und JPA.
 
-## Daten- und Kontrollfluss: Entnahme buchen
+## Daten- und Kontrollfluss: Inventur abgleichen
 
-1. Die Präsentation sendet Produkt-ID und Entnahmemenge an den Use Case `BookStockIssue`.
+1. Die Präsentation sendet Produkt-ID und gezählten Bestand an den Use Case `ReconcileStockCount`.
 2. Die Anwendung lädt das Produkt samt aktuellem Bestand über die Repository-Schnittstelle.
-3. Die Domäne prüft, ob das Produkt aktiv ist, die Menge positiv ist und der resultierende Bestand nicht negativ wird.
-4. Bei gültiger Eingabe erzeugt die Domäne eine Entnahmebewegung und aktualisiert die aktuelle Produktmenge; die Anwendung speichert beides innerhalb einer Transaktion.
+3. Die Domäne prüft, ob das Produkt aktiv ist und der gezählte Bestand nicht negativ ist.
+4. Bei einer Abweichung erzeugt die Domäne eine Inventurkorrektur und aktualisiert die aktuelle Produktmenge; die Anwendung speichert beides innerhalb einer Transaktion. Ohne Abweichung wird keine Bewegung geschrieben.
 5. Die Anwendung gibt den aktualisierten Bestand und die neue Bewegung an die Präsentation zurück.
 6. Bei ungültiger Eingabe oder Speicherfehler wird kein erfolgreicher Zustand bestätigt; die Präsentation zeigt eine konkrete Meldung.
 
@@ -109,3 +109,4 @@ ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JP
 ## Offene Architekturentscheidungen
 
 - Falls Hosting oder Mehrbenutzerbetrieb später in den Umfang kommt, PostgreSQL und passende Deployment-Optionen neu bewerten.
+
