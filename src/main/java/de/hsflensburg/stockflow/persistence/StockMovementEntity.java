@@ -68,3 +68,4 @@ class StockMovementEntity {
     return new StockMovement(id, productId, type, quantity, occurredAt, note, balanceAfter);
   }
 }
+
