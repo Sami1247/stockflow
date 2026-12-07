@@ -82,7 +82,7 @@ sequenceDiagram
     alt Bestand weicht ab
         Product-->>Service: Product mit gezähltem Bestand
         Service->>MR: save(COUNT_UP oder COUNT_DOWN, Differenz, balanceAfter)
-        Service->>PR: save(Product)
+        Service->>PR: save(Product mit neuem Bestand)
         Tx-->>Service: commit + Korrekturbewegung
         Service-->>UI: Korrektur gespeichert
     else Bestand stimmt überein
