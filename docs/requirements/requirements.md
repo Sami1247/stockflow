@@ -49,6 +49,7 @@ MoSCoW: **Must** ist nötig, damit der MVP seinen Kernnutzen erfüllt; **Should*
 | REQ-05 | Must | Die Historie erklärt Bestandsänderungen und ist Grundlage der Nachvollziehbarkeit. |
 | REQ-06 | Must | Die Erkennung knapper Artikel ist ein Kernnutzen gegenüber einer bloßen Produktliste. |
 | REQ-07 | Could | Archivieren hält die aktive Liste übersichtlich, ist aber für den ersten durchgängigen Warenfluss nicht zwingend. |
+| REQ-08 | Should | Ein gezählter Abgleich hilft, reale Zählabweichungen zu korrigieren, ohne die Änderungsspur zu verlieren. |
 | NFR-01 | Should | Eine schnelle Anzeige unterstützt die Bedienbarkeit; bei der MVP-Größe ist extreme Skalierbarkeit kein Ziel. |
 | NFR-02 | Must | Fehlerhafte Bestandswerte würden den Hauptnutzen des Systems untergraben. |
 | NFR-03 | Must | Ohne persistente Daten wären Produkte und Bewegungen nach einem Neustart verloren. |
@@ -80,6 +81,7 @@ Die Lagerverantwortliche Person kann eine Produktübersicht mit Kennzahlen zum a
 - **AC-REQ-02-03:** Bei keiner Übereinstimmung wird ein leerer Suchzustand statt einer Fehlermeldung angezeigt.
 - **AC-REQ-02-04:** Die Produktübersicht zeigt die Anzahl aktiver Produkte, die Summe ihrer verfügbaren Einheiten und die Anzahl aktiver Produkte am oder unter dem Mindestbestand. Diese Lagerkennzahlen bleiben auch bei einer gefilterten Produktsuche auf das gesamte aktive Sortiment bezogen.
 - **AC-REQ-02-05:** Die Produktübersicht kann aktive Produkte nach allen Artikeln, Niedrigbestand und Bestand null filtern. Die Suche nach Artikelnummer oder Name kann mit jedem dieser Filter kombiniert werden.
+- **AC-REQ-02-06:** Die Produktliste kann nach Name, Artikelnummer sowie Bestand auf- und absteigend sortiert werden. Suche und Bestandsfilter bleiben beim Sortieren erhalten.
 
 ### REQ-03 – Zugang erfassen (Must)
 
@@ -105,11 +107,11 @@ Die Lagerverantwortliche Person kann eine positive Entnahme für ein Produkt mit
 
 ### REQ-05 – Bewegungsverlauf ansehen (Must)
 
-Die Lagerverantwortliche Person kann für ein Produkt alle erfassten Zugänge und Entnahmen chronologisch ansehen.
+Die Lagerverantwortliche Person kann für ein Produkt alle erfassten Zugänge, Entnahmen und Inventurkorrekturen chronologisch ansehen.
 
 **Akzeptanzkriterien**
 
-- **AC-REQ-05-01:** Jede Bewegung zeigt Typ, Menge, Zeitpunkt, optionale Notiz und den danach gültigen Bestand.
+- **AC-REQ-05-01:** Jede Bewegung zeigt Typ, Änderungsrichtung und -menge, Zeitpunkt, optionale Notiz und den danach gültigen Bestand.
 - **AC-REQ-05-02:** Neuere Bewegungen werden vor älteren angezeigt; bei gleichem Zeitpunkt entscheidet die Movement-ID als stabile sekundäre Sortierung.
 - **AC-REQ-05-03:** Der Verlauf enthält keine nicht erfolgreich gespeicherten Bewegungen.
 - **AC-REQ-05-04:** Die Produktübersicht zeigt die fünf zuletzt gespeicherten Bewegungen über alle Produkte hinweg mit Produkt, Bewegungsart, Menge, Zeitpunkt und resultierendem Bestand. Ein Eintrag führt zur Detailseite des Produkts.
@@ -134,6 +136,18 @@ Die Lagerverantwortliche Person kann ein nicht mehr verwendetes Produkt archivie
 - **AC-REQ-07-01:** Archivierte Produkte erscheinen standardmäßig nicht in der aktiven Produktliste.
 - **AC-REQ-07-02:** Ihre bisherige Historie bleibt lesbar.
 - **AC-REQ-07-03:** Eine archivierte Produktnummer kann nicht erneut für ein anderes Produkt verwendet werden.
+
+### REQ-08 – Gezählten Bestand abgleichen (Should)
+
+Die Lagerverantwortliche Person kann den tatsächlich gezählten Bestand eines aktiven Produkts erfassen. Eine Abweichung wird als Inventurkorrektur mit Menge, Zeitpunkt, optionaler Notiz und resultierendem Bestand gespeichert.
+
+**Akzeptanzkriterien**
+
+- **AC-REQ-08-01:** Der gezählte Bestand muss eine ganze Zahl größer oder gleich null sein.
+- **AC-REQ-08-02:** Bei einer Abweichung entspricht der neue Bestand genau dem gezählten Wert; die Differenz wird als Inventurkorrektur in derselben Transaktion mit dem Produkt gespeichert.
+- **AC-REQ-08-03:** Eine Erhöhung und eine Verringerung durch Inventur werden in der Historie eindeutig als Korrektur mit Richtung, Differenz, Zeitpunkt, optionaler Notiz und neuem Bestand angezeigt.
+- **AC-REQ-08-04:** Stimmt der gezählte Bestand bereits mit dem gespeicherten Bestand überein, bleibt die Historie unverändert und die Oberfläche bestätigt die Übereinstimmung.
+- **AC-REQ-08-05:** Archivierte Produkte können nicht inventarisiert werden.
 
 ## Qualitätsanforderungen
 
@@ -186,6 +200,7 @@ Die Bestandsregeln sind von Darstellung und Persistenz getrennt. Automatisierte 
 | REQ-05 | Bewegungsverlauf | chronologische Reihenfolge und gespeicherte Werte |
 | REQ-06 | Niedrigbestandsabfrage | Grenze gleich Mindestbestand und oberhalb der Grenze |
 | REQ-07 | Produktarchivierung | Archivstatus und Erhalt der Historie |
+| REQ-08 | Bestandsabgleich, Inventurkorrekturbewegung | Abweichung in beide Richtungen, Nullbestand, Übereinstimmung, Archivstatus |
 
 ## Validierung der Requirements
 
@@ -198,3 +213,4 @@ Vor der Umsetzung prüfen wir die Anforderungen anhand folgender Kriterien:
 - **Traceability:** REQ-IDs werden in Use Cases, User Stories, Architektur, Design, Code und Tests wiederverwendet.
 
 Die erste Validierung erfolgt als strukturierter Review der Dokumente und der beiden zentralen Abläufe UC-01 und UC-02. Annahmen über reale Arbeitsabläufe bleiben sichtbar, bis sie mit einer Zielperson geprüft werden können.
+
