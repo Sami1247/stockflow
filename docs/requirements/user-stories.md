@@ -18,6 +18,7 @@ Akzeptanzkriterien sind im Given/When/Then-Format formuliert. Die REQ-IDs verbin
 - **AC-US02-01:** Gegeben, Produkte sind vorhanden; wenn ich die Produktliste öffne; dann sehe ich Artikelnummer, Name, Bestand und Mindestbestand.
 - **AC-US02-02:** Gegeben, ein Produkt passt zu meiner Suche nach Artikelnummer oder Namensbestandteil; wenn ich den Suchbegriff eingebe; dann wird dieses Produkt unabhängig von Groß- und Kleinschreibung angezeigt.
 - **AC-US02-03:** Gegeben, kein Produkt passt; wenn ich danach suche; dann sehe ich einen leeren Zustand und keine irreführende Fehlermeldung.
+- **AC-US02-04:** Gegeben, ich habe eine Produktsuche oder einen Bestandsfilter gewählt; wenn ich die Sortierung ändere; dann bleiben Suche und Filter erhalten und die Treffer werden in der gewählten Reihenfolge angezeigt.
 
 ## US-03 – Wareneingang verbuchen (REQ-03, REQ-05)
 
