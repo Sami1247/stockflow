@@ -6,6 +6,7 @@ import de.hsflensburg.stockflow.domain.StockFlowException;
 import de.hsflensburg.stockflow.domain.StockMovement;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 
@@ -36,6 +37,35 @@ public class StockMovementService {
     return transactions.execute(() -> book(productId, quantity, note, MovementType.ISSUE));
   }
 
+  public Optional<StockMovement> reconcileCount(UUID productId, int countedStock, String note) {
+    return transactions.execute(
+        () -> {
+          Product existing =
+              products
+                  .findById(productId)
+                  .filter(Product::active)
+                  .orElseThrow(
+                      () -> new StockFlowException("Das aktive Produkt wurde nicht gefunden."));
+          if (countedStock < 0) {
+            throw new StockFlowException("Der gezählte Bestand darf nicht negativ sein.");
+          }
+          int difference = countedStock - existing.currentStock();
+          if (difference == 0) {
+            return Optional.empty();
+          }
+          Instant now = Instant.now(clock);
+          Product updated = existing.countStock(countedStock, now);
+          MovementType type = difference > 0 ? MovementType.COUNT_UP : MovementType.COUNT_DOWN;
+          String movementNote =
+              note == null || note.isBlank() ? "Inventur" : "Inventur: " + note.trim();
+          StockMovement movement =
+              StockMovement.create(
+                  productId, type, Math.abs(difference), now, movementNote, updated.currentStock());
+          products.save(updated);
+          return Optional.of(movements.save(movement));
+        });
+  }
+
   private StockMovement book(UUID productId, int quantity, String note, MovementType type) {
     Product existing =
         products
@@ -53,3 +83,4 @@ public class StockMovementService {
     return movements.save(movement);
   }
 }
+
