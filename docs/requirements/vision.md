@@ -12,15 +12,15 @@ StockFlow richtet sich an einen kleinen Betrieb mit einem Lager und wenigen Mita
 
 ## Nutzen
 
-StockFlow zeigt den aktuellen Bestand übersichtlich an und hält jede Bestandsänderung als nachvollziehbare Lagerbewegung fest. Ein neu angelegtes Produkt startet mit Bestand null; vorhandene Anfangsbestände werden als Zugang erfasst. Ein Mindestbestand hilft, knappe Artikel früh zu erkennen. Die Anwendung ersetzt im MVP keine Warenwirtschaft und führt keine Bestellungen bei Lieferanten aus.
+StockFlow zeigt den aktuellen Bestand übersichtlich an und hält jede Bestandsänderung als nachvollziehbare Lagerbewegung fest. Ein neu angelegtes Produkt startet mit Bestand null; vorhandene Anfangsbestände werden als Zugang erfasst. Inventurkorrekturen gleichen den gespeicherten Bestand mit einer tatsächlichen Zählung ab. Ein Mindestbestand hilft, knappe Artikel früh zu erkennen. Die Anwendung ersetzt im MVP keine Warenwirtschaft und führt keine Bestellungen bei Lieferanten aus.
 
 ## Produktziel
 
-Eine Mitarbeitende kann Produkte verwalten, Zugänge und Entnahmen erfassen, den Bestand prüfen und Artikel unterhalb ihres Mindestbestands erkennen. Der Bestand darf durch eine Entnahme nie negativ werden.
+Eine Mitarbeitende kann Produkte verwalten, Zugänge und Entnahmen erfassen, den Bestand sortieren und prüfen, Inventuren nachvollziehbar abgleichen und Artikel unterhalb ihres Mindestbestands erkennen. Der Bestand darf nie negativ werden.
 
 ## MVP-Grenze
 
-Enthalten sind ein Lager, eine Produktliste, positive Zugänge und Entnahmen, eine Bewegungshistorie und eine Mindestbestandsanzeige. Nicht Teil des MVP sind Benutzerkonten und Rollenrechte, mehrere Lager, Lieferanten- und Bestellverwaltung, Barcode-Scanner, Zahlungsabwicklung sowie externe Integrationen.
+Enthalten sind ein Lager, eine Produktliste mit Suche und Sortierung, positive Zugänge und Entnahmen, Inventurkorrekturen, eine Bewegungshistorie und eine Mindestbestandsanzeige. Nicht Teil des MVP sind Benutzerkonten und Rollenrechte, mehrere Lager, Lieferanten- und Bestellverwaltung, Barcode-Scanner, Zahlungsabwicklung sowie externe Integrationen.
 
 ## Erfolgskriterien
 
@@ -28,3 +28,4 @@ Enthalten sind ein Lager, eine Produktliste, positive Zugänge und Entnahmen, ei
 - Eine unzulässige Entnahme kann den Bestand nicht unter null setzen.
 - Produkte am oder unter dem Mindestbestand sind in einer eigenen Ansicht erkennbar.
 - Die zentralen Bestandsregeln sind durch automatisierte Tests abgedeckt.
+
