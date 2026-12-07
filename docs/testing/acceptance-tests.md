@@ -48,6 +48,8 @@
 - **Vorbereitung:** Produkt A hat Mindestbestand `9` und Bestand `9`; Produkt B hat Mindestbestand `9` und Bestand `10`; Produkt C hat Bestand `0`.
 - **Schritte:** In der Produktübersicht den Filter „Niedrigbestand“ und anschließend „Ausverkauft“ auswählen. Danach zusätzlich nach dem Namen von Produkt C suchen.
 - **Erwartetes Ergebnis:** „Niedrigbestand“ zeigt A und C, nicht B. „Ausverkauft“ zeigt nur C. Die kombinierte Suche findet C; die Lagerkennzahlen bleiben auf das gesamte aktive Sortiment bezogen.
+- **Zusatzschritt:** In der Niedrigbestandsansicht bei Produkt A „Zugang buchen“ auswählen.
+- **Zusatz-Ergebnis:** Die Detailseite von A öffnet sich direkt am Bereich zur Zugangsbuchung.
 
 ## AT-07 – Teiltextsuche ohne Beachtung der Groß-/Kleinschreibung
 
