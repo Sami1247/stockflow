@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import de.hsflensburg.stockflow.application.ProductQueryService;
 import de.hsflensburg.stockflow.application.ProductService;
 import de.hsflensburg.stockflow.application.StockMovementService;
+import de.hsflensburg.stockflow.domain.MovementType;
 import de.hsflensburg.stockflow.domain.Product;
 import de.hsflensburg.stockflow.domain.StockFlowException;
 import de.hsflensburg.stockflow.domain.StockMovement;
@@ -107,6 +108,51 @@ class StockFlowIntegrationTest {
   }
 
   @Test
+  void stocktakeReconciliationStoresIncreaseAndDecreaseAsMovements() {
+    Product product = products.createProduct("SKU-COUNT-1", "Inventurartikel", 2);
+    movements.bookReceipt(product.id(), 10, "Startbestand");
+
+    StockMovement increase =
+        movements.reconcileCount(product.id(), 13, "Zählung Regal A").orElseThrow();
+    StockMovement decrease =
+        movements.reconcileCount(product.id(), 9, "Zählung Regal A").orElseThrow();
+
+    assertEquals(9, queries.product(product.id()).currentStock());
+    assertEquals(MovementType.COUNT_UP, increase.type());
+    assertEquals(3, increase.quantity());
+    assertEquals(13, increase.balanceAfter());
+    assertEquals("Inventur: Zählung Regal A", increase.note());
+    assertEquals(MovementType.COUNT_DOWN, decrease.type());
+    assertEquals(4, decrease.quantity());
+    assertEquals(9, decrease.balanceAfter());
+    assertEquals(3, queries.history(product.id()).size());
+  }
+
+  @Test
+  void stocktakeWithoutDifferenceDoesNotCreateAMovement() {
+    Product product = products.createProduct("SKU-COUNT-2", "Stimmiger Artikel", 2);
+    movements.bookReceipt(product.id(), 5, null);
+
+    assertTrue(movements.reconcileCount(product.id(), 5, "Zählung").isEmpty());
+
+    assertEquals(5, queries.product(product.id()).currentStock());
+    assertEquals(1, queries.history(product.id()).size());
+  }
+
+  @Test
+  void invalidOrArchivedStocktakeDoesNotChangeStockOrHistory() {
+    Product product = products.createProduct("SKU-COUNT-3", "Geschützter Artikel", 1);
+    movements.bookReceipt(product.id(), 5, null);
+
+    assertThrows(StockFlowException.class, () -> movements.reconcileCount(product.id(), -1, null));
+    products.archiveProduct(product.id());
+    assertThrows(StockFlowException.class, () -> movements.reconcileCount(product.id(), 2, null));
+
+    assertEquals(5, queries.product(product.id()).currentStock());
+    assertEquals(1, queries.history(product.id()).size());
+  }
+
+  @Test
   @Transactional(propagation = Propagation.NOT_SUPPORTED)
   void historyCanBeReadAfterTheMovementTransactionHasEnded() {
     Product product = products.createProduct("SKU-DETACHED-HISTORY", "Historienprodukt", 2);
@@ -115,3 +161,4 @@ class StockFlowIntegrationTest {
     assertEquals("Nach Transaktion sichtbar", queries.history(product.id()).getFirst().note());
   }
 }
+
