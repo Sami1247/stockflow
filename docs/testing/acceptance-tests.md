@@ -93,3 +93,20 @@
 - **Schritte:** Zugang speichern und Bestand sowie Historie erneut prüfen.
 - **Erwartetes Ergebnis:** Eine konkrete Fehlermeldung erscheint; Bestand und Historie bleiben unverändert.
 - **Status:** Geplant, noch nicht manuell ausgeführt.
+
+## AT-12 – Suche, Filter und Sortierung kombinieren
+
+- **Bezieht sich auf:** REQ-02, US-02
+- **Vorbereitung:** Drei aktive Produkte mit „clamp“ im Namen liegen am oder unter ihrem Mindestbestand; ihre Bestände sind `2`, `2` und `4`. Ein viertes Produkt ohne „clamp“ liegt über seinem Mindestbestand.
+- **Schritte:** Nach `clamp` suchen, den Filter „Niedrigbestand“ auswählen und nacheinander nach Bestand aufsteigend, Bestand absteigend und Artikelnummer sortieren.
+- **Erwartetes Ergebnis:** Die drei passenden Produkte bleiben in der Liste, das vierte fehlt. Die Reihenfolge folgt der gewählten Sortierung; bei gleichem Bestand entscheidet der Produktname. Suchbegriff und Filter bleiben beim Wechsel der Sortierung erhalten.
+- **Status:** Geplant, noch nicht manuell ausgeführt.
+
+## AT-13 – Inventurkorrektur nachvollziehen
+
+- **Bezieht sich auf:** REQ-05, REQ-08, US-07
+- **Vorbereitung:** Ein aktives Produkt hat gespeicherten Bestand `8`.
+- **Schritte:** Inventur mit gezähltem Bestand `10` und Notiz `Zählung Regal A` abschließen. Danach eine zweite Zählung mit Bestand `6` und derselben Notiz abschließen. Zum Schluss erneut `6` zählen.
+- **Erwartetes Ergebnis:** Der Bestand wird zuerst auf `10`, danach auf `6` gesetzt. Die Historie zeigt eine Erhöhung um `2` und eine Verringerung um `4`, jeweils mit Notiz, Zeitpunkt und Bestand danach. Die dritte Zählung bestätigt die Übereinstimmung und fügt keine Bewegung hinzu.
+- **Status:** Geplant, noch nicht manuell ausgeführt.
+
