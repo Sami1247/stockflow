@@ -1,6 +1,6 @@
 # StockFlow – Manuelle Akzeptanztests
 
-> Manuelle Akzeptanztests durch eine Lagerperson stehen noch aus. AT-08 wurde zusätzlich als lokaler Systemcheck über HTTP ausgeführt (siehe Ergebnis im Testbericht). Für eine manuelle Durchführung die lokale Weboberfläche mit einer frischen H2-Dateidatenbank verwenden.
+> Die fachliche Abnahme durch eine Lagerperson steht noch aus. AT-08 wurde zusätzlich als lokaler Systemcheck über HTTP ausgeführt. AT-12 und AT-13 wurden am 08.12.2026 zusätzlich als UI-Systemdurchlauf in einer isolierten lokalen H2-Datenbank ausgeführt (siehe Testbericht); diese Prüfung ersetzt keine Abnahme durch eine Lagerperson.
 
 ## AT-01 – Produkt mit Anfangsbestand null anlegen
 
@@ -100,7 +100,8 @@
 - **Vorbereitung:** Drei aktive Produkte mit „clamp“ im Namen liegen am oder unter ihrem Mindestbestand; ihre Bestände sind `2`, `2` und `4`. Ein viertes Produkt ohne „clamp“ liegt über seinem Mindestbestand.
 - **Schritte:** Nach `clamp` suchen, den Filter „Niedrigbestand“ auswählen und nacheinander nach Bestand aufsteigend, Bestand absteigend und Artikelnummer sortieren.
 - **Erwartetes Ergebnis:** Die drei passenden Produkte bleiben in der Liste, das vierte fehlt. Die Reihenfolge folgt der gewählten Sortierung; bei gleichem Bestand entscheidet der Produktname. Suchbegriff und Filter bleiben beim Wechsel der Sortierung erhalten.
-- **Status:** Geplant, noch nicht manuell ausgeführt.
+- **Systemdurchlauf:** Am 08.12.2026 in der lokalen Weboberfläche mit separater H2-Datenbank ausgeführt; Ergebnis und Testdaten stehen im Testbericht.
+- **Fachliche Abnahme durch Lagerperson:** Ausstehend.
 
 ## AT-13 – Inventurkorrektur nachvollziehen
 
@@ -108,5 +109,6 @@
 - **Vorbereitung:** Ein aktives Produkt hat gespeicherten Bestand `8`.
 - **Schritte:** Inventur mit gezähltem Bestand `10` und Notiz `Zählung Regal A` abschließen. Danach eine zweite Zählung mit Bestand `6` und derselben Notiz abschließen. Zum Schluss erneut `6` zählen.
 - **Erwartetes Ergebnis:** Der Bestand wird zuerst auf `10`, danach auf `6` gesetzt. Die Historie zeigt eine Erhöhung um `2` und eine Verringerung um `4`, jeweils mit Notiz, Zeitpunkt und Bestand danach. Die dritte Zählung bestätigt die Übereinstimmung und fügt keine Bewegung hinzu.
-- **Status:** Geplant, noch nicht manuell ausgeführt.
+- **Systemdurchlauf:** Am 08.12.2026 in der lokalen Weboberfläche mit separater H2-Datenbank ausgeführt; Ergebnis und Testdaten stehen im Testbericht.
+- **Fachliche Abnahme durch Lagerperson:** Ausstehend.
 
