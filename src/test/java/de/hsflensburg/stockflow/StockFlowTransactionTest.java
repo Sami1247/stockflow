@@ -87,6 +87,11 @@ class StockFlowTransactionTest {
         }
 
         @Override
+        public List<de.hsflensburg.stockflow.domain.StockMovement> findAll() {
+          return delegate.findAll();
+        }
+
+        @Override
         public List<de.hsflensburg.stockflow.domain.StockMovement> findRecent(int limit) {
           return delegate.findRecent(limit);
         }

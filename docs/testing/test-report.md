@@ -99,5 +99,14 @@ Die beiden Abläufe wurden in der lokalen StockFlow-Weboberfläche mit einer sep
 ## Noch ausstehend
 
 - Fachliche Abnahme durch eine Lagerperson für AT-01 bis AT-13; die UI-Systemdurchläufe AT-08, AT-12 und AT-13 ersetzen diese nicht.
-- GitHub-Issue-Verweise ergänzen, sobald Remote-Repository und Issue-Board eingerichtet sind.
+- GitHub-Issue-Verweise ergänzen, sobald offene Fehler als Issues erfasst sind.
+
+## Automatisierter Maven-Testlauf – 08.12.2026
+
+- **Umgebung:** Java 25.0.3 (Projektziel Java 21), Maven Wrapper 3.9.11, isolierte In-Memory-H2-Testdatenbank.
+- **Ausführung:** `mvnw.cmd test` mit Mockito als Java-Agent, damit Mockito unter dem installierten JDK ohne Selbstanheften startet.
+- **Ergebnis:** 27 Tests, 0 Fehler, 0 Fehlschläge, 0 übersprungen; Build erfolgreich.
+- **Abdeckung:** `ProductTest` (7), `StockFlowHistoryOrderingTest` (1), `StockFlowIntegrationTest` (10), `StockFlowTransactionTest` (2), `StockFlowWebTest` (7).
+- **Hinweis:** Beim ersten Testkompilieren fehlte `findAll()` im Test-Repository-Stub. Der Stub wurde ergänzt; der anschließende vollständige Lauf war erfolgreich.
+- **CSV-Abnahme:** AT-14 und AT-15 sind manuelle Akzeptanztests und wurden in diesem Maven-Lauf nicht ausgeführt.
 
