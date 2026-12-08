@@ -51,6 +51,19 @@ class StockFlowTransactionTest {
     assertEquals(0, queries.history(product.id()).size());
   }
 
+  @Test
+  void failedStocktakeMovementSaveRollsBackTheCountedBalance() {
+    Product product = products.createProduct("SKU-TX-2", "Inventurtransaktion", 0);
+    movements.bookReceipt(product.id(), 8, "Startbestand");
+    FAIL_NEXT_SAVE.set(true);
+
+    assertThrows(
+        IllegalStateException.class, () -> movements.reconcileCount(product.id(), 3, "Zählung"));
+
+    assertEquals(8, queries.product(product.id()).currentStock());
+    assertEquals(1, queries.history(product.id()).size());
+  }
+
   @TestConfiguration(proxyBeanMethods = false)
   static class FailureConfiguration {
 
@@ -81,3 +94,4 @@ class StockFlowTransactionTest {
     }
   }
 }
+
