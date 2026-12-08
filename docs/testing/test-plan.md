@@ -1,10 +1,10 @@
 # StockFlow – Testplan
 
-> Stand 26.11.2026: Kernlogik, Persistenz und Weboberfläche sind implementiert. TC-01 bis TC-15 wurden ausgeführt; TC-11 und TC-13 sind als Systemprüfungen dokumentiert. Die manuelle Akzeptanz durch eine Person steht noch aus. Test-IDs bleiben projektweit eindeutig.
+> Stand 08.12.2026: TC-01 bis TC-15 wurden zuvor ausgeführt. Neue Prüffälle TC-16 bis TC-20 sichern Sortierung und Inventurkorrekturen ab; deren aktueller Lauf wird im Testbericht dokumentiert. Die manuelle Akzeptanz durch eine Person steht noch aus. Test-IDs bleiben projektweit eindeutig.
 
 ## Ziel und Umfang
 
-Der Testplan prüft, dass die Muss-Anforderungen von StockFlow erfüllt werden und dass die Bestandsregeln bei gültigen und ungültigen Eingaben konsistent bleiben. Der MVP umfasst Produktverwaltung, Zugang, Entnahme, Verlauf, Suche und Niedrigbestandsübersicht. Archivierung nach REQ-07 wird als optionale Erweiterung getrennt ausgewiesen.
+Der Testplan prüft, dass die Muss-Anforderungen von StockFlow erfüllt werden und dass Bestandsregeln bei gültigen und ungültigen Eingaben konsistent bleiben. Der MVP umfasst Produktverwaltung, Zugang, Entnahme, Inventurabgleich, Verlauf, Suche, Sortierung und Niedrigbestandsübersicht. Archivierung nach REQ-07 wird als optionale Erweiterung getrennt ausgewiesen.
 
 ## Teststufen
 
@@ -34,6 +34,11 @@ Der Testplan prüft, dass die Muss-Anforderungen von StockFlow erfüllt werden u
 | TC-13 | System/Performance | Produktliste, Suche und Niedrigbestandsabfrage mit 5.000 Produkten und 20.000 Bewegungen messen; je Operation 10 Aufwärm- und danach 100 Messanfragen ausführen | Mindestens 95 % der 100 Messungen je Operation liegen innerhalb 1 Sekunde; Rechner und Datensatz sind dokumentiert. | NFR-01 |
 | TC-14 | Integration | Zwei Bewegungen mit identischem Zeitstempel wiederholt aus der Historie lesen | Die Reihenfolge bleibt bei identischem Zeitstempel stabil und wird anhand der Movement-ID sekundär bestimmt. | REQ-05 |
 | TC-15 | Integration | Bewegungshistorie lesen, nachdem die Buchungstransaktion beendet ist | Verlauf und Bewegungsdaten sind ohne offene Persistenzsitzung verfügbar. | REQ-05, NFR-03, NFR-05 |
+| TC-16 | Web/Integration | Produktsuche und Niedrigbestandsfilter mit Name-, SKU- und Bestandsortierung kombinieren | Nur passende Niedrigbestandsprodukte erscheinen; Reihenfolge entspricht jeder gewählten Sortierung und Suche/Filter bleiben erhalten. | REQ-02 |
+| TC-17 | Integration | Gezählt höheren und danach niedrigeren Bestand abgleichen | Produktbestand entspricht jeweils der Zählung; Richtung, positive Differenz, Notiz und `balanceAfter` werden als `COUNT_UP`/`COUNT_DOWN` gespeichert. | REQ-05, REQ-08, NFR-02 |
+| TC-18 | Integration | Inventur ohne Abweichung abschließen | Bestand und Bewegungshistorie bleiben unverändert; der Use Case meldet keine Korrekturbewegung. | REQ-08 |
+| TC-19 | Web/Integration | Negativen gezählten Bestand und Inventur eines archivierten Produkts abweisen | Bestand und Historie bleiben unverändert; die Oberfläche leitet mit einer verständlichen Rückmeldung zurück. | REQ-08, NFR-02, NFR-04 |
+| TC-20 | Integration | Fehler beim Speichern einer Inventurkorrektur simulieren | Transaktion rollt die Bestandsänderung zurück; die Historie erhält keinen Teileintrag. | REQ-08, NFR-02 |
 
 ## Testdaten
 
@@ -52,3 +57,4 @@ Der Testplan prüft, dass die Muss-Anforderungen von StockFlow erfüllt werden u
 ## Testbericht
 
 Ausführungsdatum, Softwarestand, Testumgebung, Ergebnisse und offene Fälle stehen in `docs/testing/test-report.md`.
+
