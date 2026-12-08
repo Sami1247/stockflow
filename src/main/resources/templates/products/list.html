@@ -49,7 +49,11 @@
     <section class="inventory-section">
         <div class="section-intro">
             <div><p class="eyebrow">INVENTAR</p><h2>Deine Produkte</h2><p class="muted">Finde Artikel und öffne ihre Bestandsdetails.</p></div>
-            <a class="button" th:href="@{/products/new}"><span aria-hidden="true">＋</span> Produkt anlegen</a>
+            <div class="section-actions">
+                <a class="button button-quiet" th:href="@{/exports/products.csv}">Bestand als CSV</a>
+                <a class="button button-quiet" th:href="@{/exports/movements.csv}">Bewegungshistorie als CSV</a>
+                <a class="button" th:href="@{/products/new}"><span aria-hidden="true">＋</span> Produkt anlegen</a>
+            </div>
         </div>
 
         <section class="panel inventory-panel">

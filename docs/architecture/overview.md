@@ -17,8 +17,8 @@ StockFlow wird als eine Anwendung mit klar getrennten Schichten entworfen. Die M
 
 | Schicht | Verantwortung | Beispiele |
 |---|---|---|
-| Präsentation | Eingaben entgegennehmen, Produkt- und Bewegungsdaten anzeigen, verständliche Fehler darstellen | Spring MVC mit Thymeleaf: sortierbare Produktliste, Produktdetail, Zugang-/Entnahme-/Inventurformular, Niedrigbestandsansicht |
-| Anwendung | Use Cases koordinieren und Grenzen für Transaktionen festlegen | `CreateProduct`, `BookStockReceipt`, `BookStockIssue`, `ReconcileStockCount`, `GetLowStockProducts` |
+| Präsentation | Eingaben entgegennehmen, Produkt- und Bewegungsdaten anzeigen, verständliche Fehler darstellen und CSV-Dateien ausliefern | Spring MVC mit Thymeleaf: sortierbare Produktliste, Produktdetail, Zugang-/Entnahme-/Inventurformular, Niedrigbestandsansicht, CSV-Download |
+| Anwendung | Use Cases koordinieren, Abfragen und Exporte aufbereiten und Grenzen für Transaktionen festlegen | `CreateProduct`, `BookStockReceipt`, `BookStockIssue`, `ReconcileStockCount`, `GetLowStockProducts`, `CsvExportService` |
 | Domäne | Fachbegriffe, Regeln und Zustände modellieren; Bestandsregeln durchsetzen | `Product`, `StockMovement`, SKU-Eindeutigkeit, nicht-negativer Bestand, Inventurkorrektur |
 | Persistenzadapter | Produkte und Bewegungen laden und speichern | Spring Data JPA-Implementierungen der Repository-Schnittstellen |
 | Persistenzspeicher | Daten nach Neustart erhalten | lokale, dateibasierte H2-Datenbank |

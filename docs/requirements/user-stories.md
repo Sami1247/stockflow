@@ -59,4 +59,10 @@ Akzeptanzkriterien sind im Given/When/Then-Format formuliert. Die REQ-IDs verbin
 - **AC-US07-01:** Gegeben, der gezählte Bestand weicht vom gespeicherten Bestand ab; wenn ich die Inventur speichere; dann entspricht der neue Bestand der Zählung und die Differenz erscheint als Inventurkorrektur in der Historie.
 - **AC-US07-02:** Gegeben, der gezählte Bestand stimmt bereits überein; wenn ich die Inventur abschließe; dann bleibt die Historie unverändert und die Übereinstimmung wird bestätigt.
 - **AC-US07-03:** Gegeben, ich gebe einen negativen Bestand ein oder das Produkt ist archiviert; wenn ich die Inventur speichere; dann wird sie abgewiesen und Bestand sowie Historie bleiben unverändert.
+## US-08 – Lagerdaten sichern und weiterverwenden (REQ-09)
 
+**Als** lagerverantwortliche Person **möchte ich** Produktbestände und die Bewegungshistorie als CSV herunterladen, **damit** ich die Daten sichern oder in einer Tabellenkalkulation weiterverwenden kann.
+
+- **AC-US08-01:** Gegeben, aktive und archivierte Produkte sind vorhanden; wenn ich den Bestands-Export herunterlade; dann enthält die Datei alle Produkte samt Status und Bestandswerten.
+- **AC-US08-02:** Gegeben, Bewegungen sind für aktive und archivierte Produkte vorhanden; wenn ich den Historien-Export herunterlade; dann enthält die Datei alle Bewegungen mit Richtung, Zeit und Bestand danach.
+- **AC-US08-03:** Gegeben, ich exportiere Daten; dann bleiben Produktbestand und Historie unverändert und die Datei lässt sich in einer Tabellenkalkulation öffnen.

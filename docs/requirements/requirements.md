@@ -50,6 +50,7 @@ MoSCoW: **Must** ist nötig, damit der MVP seinen Kernnutzen erfüllt; **Should*
 | REQ-06 | Must | Die Erkennung knapper Artikel ist ein Kernnutzen gegenüber einer bloßen Produktliste. |
 | REQ-07 | Could | Archivieren hält die aktive Liste übersichtlich, ist aber für den ersten durchgängigen Warenfluss nicht zwingend. |
 | REQ-08 | Should | Ein gezählter Abgleich hilft, reale Zählabweichungen zu korrigieren, ohne die Änderungsspur zu verlieren. |
+| REQ-09 | Should | Ein einfacher Datei-Export sichert Bestände und macht Daten für Tabellenkalkulationen nutzbar. |
 | NFR-01 | Should | Eine schnelle Anzeige unterstützt die Bedienbarkeit; bei der MVP-Größe ist extreme Skalierbarkeit kein Ziel. |
 | NFR-02 | Must | Fehlerhafte Bestandswerte würden den Hauptnutzen des Systems untergraben. |
 | NFR-03 | Must | Ohne persistente Daten wären Produkte und Bewegungen nach einem Neustart verloren. |
@@ -149,6 +150,15 @@ Die Lagerverantwortliche Person kann den tatsächlich gezählten Bestand eines a
 - **AC-REQ-08-04:** Stimmt der gezählte Bestand bereits mit dem gespeicherten Bestand überein, bleibt die Historie unverändert und die Oberfläche bestätigt die Übereinstimmung.
 - **AC-REQ-08-05:** Archivierte Produkte können nicht inventarisiert werden.
 
+### REQ-09 – Bestände und Bewegungshistorie als CSV exportieren (Should)
+
+Die Lagerverantwortliche Person kann Daten lokal herunterladen, um Bestände zu sichern oder in einer Tabellenkalkulation weiterzuverwenden.
+
+- **AC-REQ-09-01:** Der Produkt-CSV-Export enthält alle aktiven und archivierten Produkte mit Artikelnummer, Name, aktuellem Bestand, Mindestbestand und Status.
+- **AC-REQ-09-02:** Der Bewegungs-CSV-Export enthält die vollständige Historie aktiver und archivierter Produkte mit Artikelnummer, Produktname, Bewegungsart, vorzeichenbehafteter Menge, UTC-Zeitpunkt, Notiz und Bestand danach.
+- **AC-REQ-09-03:** Beide Dateien sind UTF-8-kodiert, verwenden ein Semikolon als Trennzeichen und sind in Tabellenkalkulationen lesbar.
+- **AC-REQ-09-04:** Der Export verändert keine Produkt- oder Bewegungsdaten; Textwerte werden CSV-sicher maskiert und vor Tabellenformeln geschützt.
+- **Abgrenzung:** CSV-Import, Bestellungen, Lieferanten und externe Integrationen sind nicht Bestandteil dieser Anforderung.
 ## Qualitätsanforderungen
 
 ### NFR-01 – Antwortzeit (Should)
@@ -201,6 +211,7 @@ Die Bestandsregeln sind von Darstellung und Persistenz getrennt. Automatisierte 
 | REQ-06 | Niedrigbestandsabfrage | Grenze gleich Mindestbestand und oberhalb der Grenze |
 | REQ-07 | Produktarchivierung | Archivstatus und Erhalt der Historie |
 | REQ-08 | Bestandsabgleich, Inventurkorrekturbewegung | Abweichung in beide Richtungen, Nullbestand, Übereinstimmung, Archivstatus |
+| REQ-09 | CSV-Download für Produktbestand und Bewegungshistorie | Dateiinhalte, archivierte Produkte, UTF-8/Semikolon, unveränderte Daten |
 
 ## Validierung der Requirements
 

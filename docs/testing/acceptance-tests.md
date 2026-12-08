@@ -111,4 +111,20 @@
 - **Erwartetes Ergebnis:** Der Bestand wird zuerst auf `10`, danach auf `6` gesetzt. Die Historie zeigt eine Erhöhung um `2` und eine Verringerung um `4`, jeweils mit Notiz, Zeitpunkt und Bestand danach. Die dritte Zählung bestätigt die Übereinstimmung und fügt keine Bewegung hinzu.
 - **Systemdurchlauf:** Am 08.12.2026 in der lokalen Weboberfläche mit separater H2-Datenbank ausgeführt; Ergebnis und Testdaten stehen im Testbericht.
 - **Fachliche Abnahme durch Lagerperson:** Ausstehend.
+## AT-14 – Produktbestand als CSV sichern
 
+- **Bezieht sich auf:** REQ-09, US-08
+- **Vorbereitung:** Es gibt mindestens ein aktives und ein archiviertes Produkt mit unterschiedlichen Bestands- und Mindestbestandswerten.
+- **Schritte:** „Bestand als CSV“ herunterladen und Datei in einer Tabellenkalkulation öffnen.
+- **Erwartetes Ergebnis:** UTF-8-Datei mit Semikolon-Trennung und BOM; jede aktive und archivierte SKU erscheint genau einmal mit Name, aktuellem und Mindestbestand sowie Status. Der Export verändert keine Daten.
+- **Status:** Geplant, noch nicht manuell ausgeführt.
+- **Fachliche Abnahme durch Lagerperson:** Ausstehend.
+
+## AT-15 – Bewegungshistorie als CSV sichern
+
+- **Bezieht sich auf:** REQ-05, REQ-09, US-08
+- **Vorbereitung:** Aktive und archivierte Produkte besitzen Zugangs-, Entnahme- und, falls vorhanden, Inventurbewegungen; mindestens eine Notiz enthält ein Anführungszeichen oder Semikolon.
+- **Schritte:** „Bewegungshistorie als CSV“ herunterladen und Datei in einer Tabellenkalkulation öffnen.
+- **Erwartetes Ergebnis:** Jede gespeicherte Bewegung erscheint genau einmal, neueste zuerst, mit SKU, Produktname, Bewegungsart, vorzeichenbehafteter Menge, UTC-Zeitpunkt, korrekt maskierter Notiz und Bestand danach. Die Datei ist UTF-8 mit Semikolon-Trennung; gespeicherte Daten bleiben unverändert.
+- **Status:** Geplant, noch nicht manuell ausgeführt.
+- **Fachliche Abnahme durch Lagerperson:** Ausstehend.

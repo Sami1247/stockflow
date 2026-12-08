@@ -9,5 +9,7 @@ public interface StockMovementRepository {
 
   List<StockMovement> findByProduct(UUID productId);
 
+  List<StockMovement> findAll();
+
   List<StockMovement> findRecent(int limit);
 }

@@ -4,6 +4,7 @@ import de.hsflensburg.stockflow.domain.Product;
 import de.hsflensburg.stockflow.domain.StockFlowException;
 import de.hsflensburg.stockflow.domain.StockMovement;
 import java.util.List;
+import java.util.Comparator;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +31,16 @@ public class ProductQueryService {
 
   public List<Product> archived() {
     return products.findArchived();
+  }
+
+  public List<Product> allForExport() {
+    return java.util.stream.Stream.concat(products.findActive().stream(), products.findArchived().stream())
+        .sorted(Comparator.comparing(Product::sku))
+        .toList();
+  }
+
+  public List<StockMovement> allMovementsForExport() {
+    return movements.findAll();
   }
 
   public Product product(UUID id) {

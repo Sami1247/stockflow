@@ -33,6 +33,13 @@ class StockMovementRepositoryAdapter implements StockMovementRepository {
   }
 
   @Override
+  public List<StockMovement> findAll() {
+    return repository.findAllByOrderByOccurredAtDescIdDesc().stream()
+        .map(StockMovementEntity::toDomain)
+        .toList();
+  }
+
+  @Override
   public List<StockMovement> findRecent(int limit) {
     return repository.findAllByOrderByOccurredAtDescIdDesc(PageRequest.of(0, limit)).stream()
         .map(StockMovementEntity::toDomain)

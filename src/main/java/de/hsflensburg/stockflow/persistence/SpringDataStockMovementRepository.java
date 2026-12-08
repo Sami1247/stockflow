@@ -10,4 +10,6 @@ interface SpringDataStockMovementRepository extends JpaRepository<StockMovementE
   List<StockMovementEntity> findByProductIdOrderByOccurredAtDescIdDesc(UUID productId);
 
   List<StockMovementEntity> findAllByOrderByOccurredAtDescIdDesc(Pageable pageable);
+
+  List<StockMovementEntity> findAllByOrderByOccurredAtDescIdDesc();
 }

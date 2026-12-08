@@ -39,6 +39,8 @@ Der Testplan prüft, dass die Muss-Anforderungen von StockFlow erfüllt werden u
 | TC-18 | Integration | Inventur ohne Abweichung abschließen | Bestand und Bewegungshistorie bleiben unverändert; der Use Case meldet keine Korrekturbewegung. | REQ-08 |
 | TC-19 | Web/Integration | Negativen gezählten Bestand und Inventur eines archivierten Produkts abweisen | Bestand und Historie bleiben unverändert; die Oberfläche leitet mit einer verständlichen Rückmeldung zurück. | REQ-08, NFR-02, NFR-04 |
 | TC-20 | Integration | Fehler beim Speichern einer Inventurkorrektur simulieren | Transaktion rollt die Bestandsänderung zurück; die Historie erhält keinen Teileintrag. | REQ-08, NFR-02 |
+| TC-21 | Web/Integration | Produktbestand als CSV mit aktiven und archivierten Produkten exportieren | Alle Produkte erscheinen einmal mit vollständigen Feldern; UTF-8/BOM, Semikolon und Formelneutralisierung sind korrekt; Daten bleiben unverändert. | REQ-09 |
+| TC-22 | Web/Integration | Vollständige Bewegungs-CSV exportieren, einschließlich Sonderzeichen in Notizen | Alle Bewegungen aktiver und archivierter Produkte erscheinen neueste zuerst; CSV-Escaping, Bewegungsrichtung und Bestand danach sind korrekt. | REQ-05, REQ-09 |
 
 ## Testdaten
 

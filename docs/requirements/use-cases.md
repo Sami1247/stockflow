@@ -124,4 +124,24 @@ Staff --> (Inventur durchführen)
 - **3b – Produkt ist archiviert:** Das System weist die Inventur ab; Bestand und Historie bleiben unverändert.
 - **4a – Speichern schlägt fehl:** Bestand und Historie bleiben durch die gemeinsame Transaktion konsistent.
 
+## UC-05 – Lagerdaten als CSV exportieren
 
+| Feld | Beschreibung |
+|---|---|
+| Ziel | Bestandsdaten sichern und Bewegungshistorie weiterverwenden (REQ-09) |
+| Primärer Akteur | Lagerverantwortliche Person |
+| Auslöser | Die Person wählt einen der CSV-Downloads in der Produktübersicht. |
+| Vorbedingungen | Die Anwendung ist gestartet; Produktdaten können auch leer sein. |
+| Nachbedingung bei Erfolg | Eine CSV-Datei mit den vollständigen angeforderten Daten wird heruntergeladen; gespeicherte Daten bleiben unverändert. |
+| Priorität | Should |
+
+### Hauptablauf
+
+1. Die Person wählt „Bestand als CSV“ oder „Bewegungshistorie als CSV“.
+2. Die Anwendung liest alle aktiven und archivierten Produkte beziehungsweise alle Bewegungen.
+3. Die Anwendung erzeugt eine UTF-8-CSV-Datei mit Semikolon-Trennzeichen und liefert sie als Download.
+
+### Alternativen und Fehlerfälle
+
+- **2a – Keine Daten vorhanden:** Die Datei enthält die Spaltenüberschrift und keine Datensätze.
+- **3a – Text enthält Trennzeichen oder Anführungszeichen:** CSV-Escaping erhält den ursprünglichen Zellinhalt; Tabellenformeln aus Textfeldern werden neutralisiert.
