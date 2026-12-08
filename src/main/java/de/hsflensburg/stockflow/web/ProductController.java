@@ -80,8 +80,7 @@ public class ProductController {
     model.addAttribute("products", visibleProducts);
     model.addAttribute("activeProductCount", activeProducts.size());
     model.addAttribute(
-        "totalStockUnits",
-        activeProducts.stream().mapToLong(Product::currentStock).sum());
+        "totalStockUnits", activeProducts.stream().mapToLong(Product::currentStock).sum());
     model.addAttribute("lowStockCount", lowStockProducts.size());
     model.addAttribute("outOfStockCount", outOfStockCount);
     model.addAttribute("recentMovements", queries.recentMovements(5));
