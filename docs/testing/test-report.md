@@ -73,8 +73,30 @@ Der vollständige Befehl `mvnw.cmd -q verify` lief erfolgreich. **20 Tests besta
 
 **Bewertung:** NFR-01 ist für diese lokale Umgebung und diesen Datensatz erfüllt. Die Messung ist ein einzelner Lauf und keine Aussage über andere Rechner oder gehosteten Mehrbenutzerbetrieb.
 
+## UI-Systemdurchläufe AT-12 und AT-13 – 08.12.2026
+
+Die beiden Abläufe wurden in der lokalen StockFlow-Weboberfläche mit einer separaten H2-Dateidatenbank unter `target/manual-acceptance-2026-12-08/db/stockflow` durchgespielt. Das ist ein beobachteter Systemcheck durch Codex, keine fachliche Abnahme durch eine Lagerperson.
+
+### AT-12 – Suche, Niedrigbestandsfilter und Sortierung
+
+- **Testdaten:** `AT12-CLAMP-A` (Bestand 2, Minimum 4), `AT12-CLAMP-B` (2, Minimum 2), `AT12-CLAMP-C` (4, Minimum 4) sowie `AT13-COUNT` (6, Minimum 3).
+- **Ablauf/Ergebnis:** Suche `clamp` ergab genau die drei Clamp-Artikel. Der Filter „Niedrigbestand“ zeigte weiterhin genau diese drei; `AT13-COUNT` blieb ausgeschlossen.
+- **Sortierung aufsteigend:** Clamp A (2), Clamp B (2), Clamp C (4). Bei gleichem Bestand wurde nach Produktname sortiert.
+- **Sortierung absteigend:** Clamp C (4), Clamp A (2), Clamp B (2). Der Gleichstand blieb nach Produktname sortiert.
+- **Sortierung nach Artikelnummer:** Clamp A, Clamp B, Clamp C.
+- **Query-String:** Suche `q=clamp` und Filter `filter=low-stock` blieben bei allen drei Sortierungen erhalten. **Systemergebnis: bestanden.**
+- **Fachliche Abnahme durch Lagerperson:** Ausstehend.
+
+### AT-13 – Inventurkorrektur nach oben, nach unten und ohne Abweichung
+
+- **Testdaten:** Neues Produkt `AT13-COUNT`; der Ausgangsbestand `8` wurde über einen Zugang von 8 Stück hergestellt.
+- **Zählung 10:** Bestand wurde von 8 auf 10 gesetzt. Die Historie zeigte `Inventurkorrektur +2`, Notiz `Inventur: Zählung Regal A`, Zeitpunkt `08.12.2026 13:20:39`, Bestand danach 10.
+- **Zählung 6:** Bestand wurde von 10 auf 6 gesetzt. Die Historie zeigte `Inventurkorrektur −4`, dieselbe Notiz, Zeitpunkt `08.12.2026 13:21:05`, Bestand danach 6.
+- **Zählung 6 erneut:** Oberfläche meldete „Der gezählte Bestand stimmt bereits überein.“ Bestand blieb 6; die Historie blieb bei den zwei Korrekturen (zusätzlich zum vorbereitenden Zugang) unverändert. **Systemergebnis: bestanden.**
+- **Fachliche Abnahme durch Lagerperson:** Ausstehend.
+
 ## Noch ausstehend
 
-- Manuelle Akzeptanztests AT-01 bis AT-07 und AT-09 bis AT-13 mit einer Person durchführen. AT-08 ist als Systemcheck ausgeführt; die manuelle Abnahme steht ebenfalls noch aus.
+- Fachliche Abnahme durch eine Lagerperson für AT-01 bis AT-13; die UI-Systemdurchläufe AT-08, AT-12 und AT-13 ersetzen diese nicht.
 - GitHub-Issue-Verweise ergänzen, sobald Remote-Repository und Issue-Board eingerichtet sind.
 
