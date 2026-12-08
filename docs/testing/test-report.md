@@ -93,6 +93,7 @@ Die beiden Abläufe wurden in der lokalen StockFlow-Weboberfläche mit einer sep
 - **Zählung 10:** Bestand wurde von 8 auf 10 gesetzt. Die Historie zeigte `Inventurkorrektur +2`, Notiz `Inventur: Zählung Regal A`, Zeitpunkt `08.12.2026 13:20:39`, Bestand danach 10.
 - **Zählung 6:** Bestand wurde von 10 auf 6 gesetzt. Die Historie zeigte `Inventurkorrektur −4`, dieselbe Notiz, Zeitpunkt `08.12.2026 13:21:05`, Bestand danach 6.
 - **Zählung 6 erneut:** Oberfläche meldete „Der gezählte Bestand stimmt bereits überein.“ Bestand blieb 6; die Historie blieb bei den zwei Korrekturen (zusätzlich zum vorbereitenden Zugang) unverändert. **Systemergebnis: bestanden.**
+- **Vorbereitung der fachlichen Nachprüfung:** Danach wurde `AT13-COUNT` mit einem getrennt gekennzeichneten Zugang `+2` (`Vorbereitung Lagerabnahme AT-13`) auf Ausgangsbestand `8` zurückgestellt. Dieser Vorbereitungszugang gehört nicht zum oben ausgewerteten Systemdurchlauf; die laufende lokale Testinstanz ist damit für eine erneute Durchführung bereit.
 - **Fachliche Abnahme durch Lagerperson:** Ausstehend.
 
 ## Noch ausstehend
