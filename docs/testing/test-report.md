@@ -20,6 +20,33 @@
 
 Nach diesem Lauf waren Neustart-Persistenz, die NFR-01-Messung sowie manuelle Akzeptanztests noch offen.
 
+## Automatisierter Lauf 3 – 08.12.2026
+
+| Feld | Ergebnis |
+|---|---|
+| Softwarestand | `0.1.0-SNAPSHOT` mit Sortierung und Inventurabgleich |
+| Java-Laufzeit | OpenJDK 25.0.3; Quellcodeziel Java 21 |
+| Spring Boot | 4.1.3 |
+| Build | Maven Wrapper 3.9.11 |
+| Testdatenbank | H2 In-Memory, separates Testprofil |
+| Ergebnis | `mvnw.cmd test`: 27 Tests, 27 bestanden, 0 fehlgeschlagen, 0 übersprungen |
+| Formatprüfung | `fmt:check`: 30 Java-Dateien verarbeitet, 0 nicht konform |
+
+### Abdeckung
+
+- Sortierung nach Bestand auf- und absteigend sowie nach Artikelnummer, kombiniert mit Suche und Niedrigbestandsfilter.
+- Inventurkorrektur nach oben und unten mit Prüfung von Richtung, Differenz, Notiz und resultierendem Bestand.
+- Inventur ohne Abweichung, negativer Zählwert und archiviertes Produkt.
+- Webdarstellung und gültiges Absenden einer Inventurkorrektur.
+- Transaktionsrollback bei einem simulierten Fehler beim Speichern der Inventurbewegung.
+- Veraltete Leerzustands-Erwartung im Webtest an den aktuellen Text „Dein Lager ist startklar“ angepasst.
+
+Der Testlauf brauchte in dieser Java-25-Umgebung den bereits lokal vorhandenen Mockito-Core-Agenten, damit Surefire ihn nicht dynamisch an die Test-JVM anhängen muss.
+
+### Paketierung
+
+Der vollständige Maven-Aufruf `mvnw.cmd verify` führte die Tests erfolgreich aus, brach danach aber bei der JAR-Erstellung ab: `target/stockflow-0.1.0-SNAPSHOT.jar` ist in dieser OneDrive-Arbeitskopie als schreibgeschützter Reparse-Point eingebunden. Der separate Testlauf und die separate Formatprüfung waren erfolgreich; das JAR wurde in diesem Lauf nicht neu erstellt.
+
 ## Automatisierter Lauf 2 – 26.11.2026
 
 Der vollständige Befehl `mvnw.cmd -q verify` lief erfolgreich. **20 Tests bestanden, 0 fehlgeschlagen, 0 übersprungen.** Zusätzlich waren alle 28 Java-Dateien formatkonform. Ein zusätzlicher Integrationstest prüft, dass die Bewegungshistorie nach Ende der Buchungstransaktion gelesen werden kann.
@@ -48,5 +75,6 @@ Der vollständige Befehl `mvnw.cmd -q verify` lief erfolgreich. **20 Tests besta
 
 ## Noch ausstehend
 
-- Manuelle Akzeptanztests AT-01 bis AT-07 und AT-09 bis AT-11 mit einer Person durchführen. AT-08 ist als Systemcheck ausgeführt; die manuelle Abnahme steht ebenfalls noch aus.
+- Manuelle Akzeptanztests AT-01 bis AT-07 und AT-09 bis AT-13 mit einer Person durchführen. AT-08 ist als Systemcheck ausgeführt; die manuelle Abnahme steht ebenfalls noch aus.
 - GitHub-Issue-Verweise ergänzen, sobald Remote-Repository und Issue-Board eingerichtet sind.
+
