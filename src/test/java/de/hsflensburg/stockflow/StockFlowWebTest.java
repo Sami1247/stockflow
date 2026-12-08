@@ -1,9 +1,13 @@
 package de.hsflensburg.stockflow;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -38,7 +42,7 @@ class StockFlowWebTest {
     mockMvc
         .perform(get("/products"))
         .andExpect(status().isOk())
-        .andExpect(content().string(containsString("Noch keine Produkte")));
+        .andExpect(content().string(containsString("Dein Lager ist startklar")));
 
     mockMvc
         .perform(get("/products/new"))
@@ -64,6 +68,7 @@ class StockFlowWebTest {
         .perform(get("/products/" + product.id()))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("Bewegungsverlauf")))
+        .andExpect(content().string(containsString("Inventur abgleichen")))
         .andExpect(content().string(containsString("Webtest Zugang")));
   }
 
@@ -90,4 +95,118 @@ class StockFlowWebTest {
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("Niedrigbestand")));
   }
+
+  @Test
+  void sortingCanBeCombinedWithSearchAndLowStockFilter() throws Exception {
+    Product alpha = products.createProduct("SKU-Z", "Alpha clamp", 5);
+    Product beta = products.createProduct("SKU-M", "Beta clamp", 5);
+    Product zeta = products.createProduct("SKU-A", "Zeta clamp", 5);
+    Product other = products.createProduct("SKU-OTHER", "Gamma cable", 0);
+    movements.bookReceipt(alpha.id(), 2, null);
+    movements.bookReceipt(beta.id(), 2, null);
+    movements.bookReceipt(zeta.id(), 4, null);
+    movements.bookReceipt(other.id(), 8, null);
+
+    String descending =
+        mockMvc
+            .perform(
+                get("/products")
+                    .param("q", "clamp")
+                    .param("filter", "low-stock")
+                    .param("sort", "stock-desc"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    assertProductOrder(descending, "Zeta clamp", "Alpha clamp", "Beta clamp");
+    String productRows =
+        descending.substring(descending.indexOf("<tbody>"), descending.indexOf("</tbody>"));
+    assertFalse(productRows.contains("Gamma cable"));
+    assertTrue(descending.contains("<input type=\"hidden\" name=\"q\" value=\"clamp\">"));
+    assertTrue(descending.contains("<input type=\"hidden\" name=\"filter\" value=\"low-stock\">"));
+
+    String ascending =
+        mockMvc
+            .perform(
+                get("/products")
+                    .param("q", "clamp")
+                    .param("filter", "low-stock")
+                    .param("sort", "stock-asc"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    assertProductOrder(ascending, "Alpha clamp", "Beta clamp", "Zeta clamp");
+
+    String bySku =
+        mockMvc
+            .perform(
+                get("/products")
+                    .param("q", "clamp")
+                    .param("filter", "low-stock")
+                    .param("sort", "sku"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    assertProductOrder(bySku, "Zeta clamp", "Beta clamp", "Alpha clamp");
+  }
+
+  @Test
+  void negativeStocktakeIsRejectedAndArchivedProductCannotBeCounted() throws Exception {
+    Product product = products.createProduct("SKU-WEB-COUNT", "Inventur-Webtest", 1);
+    movements.bookReceipt(product.id(), 5, "Startbestand");
+
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/stocktakes")
+                .param("countedStock", "-1")
+                .param("note", "Ungültige Zählung"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id() + "#stocktake"));
+    assertEquals(5, queries.product(product.id()).currentStock());
+    assertEquals(1, queries.history(product.id()).size());
+
+    products.archiveProduct(product.id());
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/stocktakes")
+                .param("countedStock", "2")
+                .param("note", "Archivierter Artikel"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id() + "#stocktake"));
+    assertEquals(5, queries.product(product.id()).currentStock());
+    assertEquals(1, queries.history(product.id()).size());
+  }
+
+  @Test
+  void validStocktakeIsVisibleInTheProductHistory() throws Exception {
+    Product product = products.createProduct("SKU-WEB-COUNT-2", "Inventuranzeige", 1);
+    movements.bookReceipt(product.id(), 5, "Startbestand");
+
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/stocktakes")
+                .param("countedStock", "2")
+                .param("note", "Zählung Lagerfach B"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id() + "#stocktake"));
+
+    mockMvc
+        .perform(get("/products/" + product.id()))
+        .andExpect(status().isOk())
+        .andExpect(content().string(containsString("Inventurkorrektur")))
+        .andExpect(content().string(containsString("Inventur: Zählung Lagerfach B")))
+        .andExpect(content().string(containsString("−3")));
+  }
+
+  private static void assertProductOrder(String page, String... names) {
+    int previousPosition = -1;
+    for (String name : names) {
+      int position = page.indexOf(name);
+      assertTrue(position > previousPosition, name + " is out of order");
+      previousPosition = position;
+    }
+  }
 }
+
