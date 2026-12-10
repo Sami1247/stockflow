@@ -78,8 +78,9 @@ sequenceDiagram
     Service->>Tx: execute(transaction)
     Tx->>PR: findById(productId)
     PR-->>Tx: aktives Product(currentStock)
-    Tx->>Product: countStock(gezählter Bestand, now)
+    Service->>Service: Differenz = gezählter Bestand - currentStock
     alt Bestand weicht ab
+        Tx->>Product: countStock(gezählter Bestand, now)
         Product-->>Tx: aktualisiertes Product
         Tx->>PR: save(Product mit neuem Bestand)
         Tx->>MR: save(COUNT_UP oder COUNT_DOWN, positive Differenz, balanceAfter)

@@ -1,6 +1,6 @@
 # StockFlow – Architekturentwurf
 
-> Entwurf 0.4. ADR-01 bis ADR-04 sind akzeptiert. Deployment über den lokalen MVP-Betrieb hinaus bleibt offen.
+> Entwurf 0.5, Abgleich vom 10.12.2026. ADR-01 bis ADR-04 sind akzeptiert. Deployment über den lokalen MVP-Betrieb hinaus bleibt offen.
 
 ## Architekturziele
 
@@ -11,27 +11,27 @@
 
 ## Gewählter Stil: modularer Monolith mit Schichten
 
-StockFlow wird als eine Anwendung mit klar getrennten Schichten entworfen. Die Module liegen in einem gemeinsamen Projekt und werden als eine Einheit gestartet und veröffentlicht. Fachregeln liegen im Domain-Modul; UI und Datenzugriff greifen nicht direkt auf interne Details der jeweils anderen Schichten zu.
+StockFlow wird als eine Anwendung mit klar getrennten Schichten entworfen. Die logischen Bereiche sind Java-Pakete innerhalb eines Maven-Projekts; es gibt keine getrennten Maven- oder JPMS-Module. Die Anwendung wird als eine Einheit gestartet und veröffentlicht. Fachregeln liegen im Paket `domain`; UI und Datenzugriff greifen nicht direkt auf interne Details der jeweils anderen Schichten zu.
 
 ### Schichten
 
 | Schicht | Verantwortung | Beispiele |
 |---|---|---|
-| Präsentation | Eingaben entgegennehmen, Produkt- und Bewegungsdaten anzeigen, verständliche Fehler darstellen und CSV-Dateien ausliefern | Spring MVC mit Thymeleaf: sortierbare Produktliste, Produktdetail, Zugang-/Entnahme-/Inventurformular, Niedrigbestandsansicht, CSV-Download |
-| Anwendung | Use Cases koordinieren, Abfragen und Exporte aufbereiten und Grenzen für Transaktionen festlegen | `CreateProduct`, `BookStockReceipt`, `BookStockIssue`, `ReconcileStockCount`, `GetLowStockProducts`, `CsvExportService` |
-| Domäne | Fachbegriffe, Regeln und Zustände modellieren; Bestandsregeln durchsetzen | `Product`, `StockMovement`, SKU-Eindeutigkeit, nicht-negativer Bestand, Inventurkorrektur |
+| Präsentation (`web`) | Eingaben entgegennehmen, Produkt- und Bewegungsdaten anzeigen, verständliche Fehler darstellen und CSV-Dateien ausliefern | `ProductController`, `StockMovementController`, `CsvExportController`, `HelpController`; Thymeleaf-Ansichten |
+| Anwendung (`application`) | Produkt- und Lagerbewegungsabläufe koordinieren, Abfragen und Exporte aufbereiten sowie Transaktionen anfordern | `ProductService`, `ProductQueryService`, `StockMovementService`, `CsvExportService` |
+| Domäne (`domain`) | Fachbegriffe, unveränderliche Zustände und Bestandsregeln modellieren | `Product`, `StockMovement`, `MovementType`, `StockFlowException` |
 | Persistenzadapter | Produkte und Bewegungen laden und speichern | Spring Data JPA-Implementierungen der Repository-Schnittstellen |
 | Persistenzspeicher | Daten nach Neustart erhalten | lokale, dateibasierte H2-Datenbank |
 
-Die Abhängigkeiten zeigen nach innen: Präsentation ruft Anwendungsfälle auf; Anwendungsfälle koordinieren die Domäne und verwenden Repository-Schnittstellen; Persistenzadapter implementieren diese Schnittstellen. Die Domäne hängt nicht von UI oder Datenbankbibliotheken ab.
+Die Abhängigkeiten zeigen nach innen: Das Paket `web` ruft Anwendungsdienste auf; diese koordinieren die Domänenobjekte und verwenden Repository- sowie Transaktionsschnittstellen; `persistence` implementiert diese Schnittstellen. `domain` hängt nicht von UI- oder Datenbankbibliotheken ab.
 
 ## Komponentendiagramm
 
 ```mermaid
 flowchart LR
-    Staff["Lagerverantwortliche Person"] -->|Bedienung| UI["Präsentationsmodul\nProdukt-, Bewegungs- und Niedrigbestandsansichten"]
-    UI -->|Use-Case-Aufrufe / Eingaben| App["Anwendungsschicht\nProdukt- und Lagerbewegungsdienste"]
-    App -->|Fachoperationen| Domain["Domänenmodul\nProdukt, Lagerbewegung, Bestandsregeln"]
+    Staff["Lagerverantwortliche Person"] -->|Bedienung| UI["web-Paket\nProdukte, Bewegungen, Archiv, Hilfe, CSV"]
+    UI -->|Aufrufe| App["application-Paket\nProductService, ProductQueryService, StockMovementService, CsvExportService"]
+    App -->|Fachoperationen| Domain["domain-Paket\nProduct, StockMovement, MovementType"]
     App -->|ProductRepository / StockMovementRepository| Ports["Repository-Schnittstellen"]
     Adapters["Persistenzadapter"] -.->|implementiert| Ports
     Adapters -->|Lese-/Schreiboperationen| DB[("Persistenzspeicher")]
@@ -42,9 +42,9 @@ Formale UML-Komponentendiagramm-Quelle mit explizit benötigten und bereitgestel
 ```plantuml
 @startuml
 actor "Lagerverantwortliche Person" as Staff
-component "Präsentationsmodul" as UI
-component "Anwendungsschicht" as App
-component "Domänenmodul" as Domain
+component "web-Paket (Präsentation)" as UI
+component "application-Paket" as App
+component "domain-Paket" as Domain
 interface "ProductRepository" as ProductRepository
 interface "StockMovementRepository" as StockMovementRepository
 interface "TransactionRunner" as TransactionRunner
@@ -68,14 +68,16 @@ Adapter --> DB : Lese-/Schreiboperationen
 
 | Schnittstelle | Anbieter → Nutzer | Vertrag auf logischer Ebene |
 |---|---|---|
-| Produktverwaltung | Präsentation → Anwendung | Produkt anlegen, bearbeiten, archivieren, suchen; Eingaben werden validiert; Fehler werden fachlich verständlich zurückgegeben (REQ-01, REQ-02, REQ-07). |
-| Lagerbewegungsdienst | Präsentation → Anwendung | Zugang, Entnahme oder Bestandsabgleich anfordern; Erfolg liefert aktualisierten Bestand und Bewegung (bei Abweichung); Ablehnung ändert Bestand und Historie nicht (REQ-03 bis REQ-05, REQ-08). |
-| Bestandsabfragen | Präsentation → Anwendung | Produktliste, Produktverlauf, Niedrigbestandsprodukte und Exportdaten liefern (REQ-02, REQ-05, REQ-06, REQ-09). |
-| `ProductRepository` | Anwendung → Persistenzadapter | Produkt nach ID/SKU laden, speichern und suchen; SKU bleibt eindeutig. |
-| `StockMovementRepository` | Anwendung → Persistenzadapter | Bewegungen speichern und chronologisch pro Produkt, begrenzt auf aktuelle Einträge oder vollständig für CSV lesen. |
+| Produktverwaltung (`ProductService`) | Präsentation → Anwendung | `createProduct`, `updateProduct`, `archiveProduct`; Stammdatenvalidierung und SKU-Eindeutigkeit (REQ-01, REQ-07). |
+| Lagerbewegungsdienst (`StockMovementService`) | Präsentation → Anwendung | `bookReceipt`, `bookIssue`, `reconcileCount`; Erfolg liefert die gespeicherte Bewegung, bei Inventur ohne Abweichung ein leeres `Optional`; Ablehnung verändert Bestand und Historie nicht (REQ-03 bis REQ-05, REQ-08). |
+| Bestandsabfragen (`ProductQueryService`) | Präsentation → Anwendung | `listActive`, `lowStock`, `archived`, `product`, `history`, `recentMovements`; liefert Produkt- und Verlaufsdaten (REQ-02, REQ-05, REQ-06). |
+| Produktübersicht (`ProductController.list`) | Anwendung → Präsentation | Ruft aktive Produkte, Niedrigbestandsdaten und fünf aktuelle Bewegungen ab; wendet Filter und Sortierung nach Name, Bestand oder Artikelnummer an (REQ-02, REQ-05, REQ-06). |
+| CSV-Export (`CsvExportController` / `CsvExportService`) | Präsentation → Anwendung | `products` und `movements` liefern vollständige CSV-Downloads, ohne gespeicherte Daten zu verändern (REQ-09). |
+| `ProductRepository` | Anwendung → Persistenzadapter | `findById`, `findBySkuOwner`, `existsBySku`, aktive/archivierte Produkte, Suche, Niedrigbestand und `save`; SKU bleibt auch bei archivierten Produkten eindeutig. |
+| `StockMovementRepository` | Anwendung → Persistenzadapter | `save`, `findByProduct` (Zeitpunkt und ID absteigend), `findRecent(limit)` und `findAll` (vollständig, neueste zuerst). |
 | Transaktionsgrenze | Anwendung → Persistenzadapter | Eine Bewegung und die aktuelle Produktmenge werden atomar gespeichert; Bestand und Historie dürfen bei Fehler nicht teilweise geändert werden (NFR-02). |
 
-Die Tabelle beschreibt fachliche Verträge, keine bereits festgelegten Programmiersprachen- oder HTTP-Signaturen.
+Die Tabelle nennt implementierte Repository-Verträge und ordnet sie fachlich ein. Die HTTP-Routen und MVC-Methoden gehören zur Präsentationsschicht und sind keine öffentlichen REST-API-Verträge.
 
 ## Technologiezuordnung
 
@@ -83,11 +85,11 @@ ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JP
 
 ## Daten- und Kontrollfluss: Inventur abgleichen
 
-1. Die Präsentation sendet Produkt-ID und gezählten Bestand an den Use Case `ReconcileStockCount`.
-2. Die Anwendung lädt das Produkt samt aktuellem Bestand über die Repository-Schnittstelle.
-3. Die Anwendung stellt sicher, dass das Produkt aktiv ist; die Domäne weist einen negativen gezählten Bestand ab.
-4. Bei einer Abweichung erzeugt die Domäne eine Inventurkorrektur und aktualisiert die aktuelle Produktmenge; die Anwendung speichert beides innerhalb einer Transaktion. Ohne Abweichung wird keine Bewegung geschrieben.
-5. Die Anwendung gibt den aktualisierten Bestand und, falls eine Korrektur nötig war, die neue Bewegung an die Präsentation zurück.
+1. `StockMovementController.stocktake` erhält Produkt-ID, gezählten Bestand und Notiz; `StocktakeForm` validiert die Formulareingabe.
+2. Der Controller ruft `StockMovementService.reconcileCount` auf; der Dienst startet `TransactionRunner.execute` und lädt das Produkt mit `ProductRepository.findById`.
+3. Der Dienst weist archivierte Produkte und negative Zählwerte ab und vergleicht den gezählten mit dem gespeicherten Bestand.
+4. Bei einer Abweichung erzeugt `Product.countStock` ein aktualisiertes Produkt. `StockMovementService` erzeugt die passende Bewegung und speichert erst das Produkt, dann die Bewegung innerhalb derselben Transaktion. Ohne Abweichung speichert der Dienst nichts.
+5. Der Dienst gibt `Optional<StockMovement>` zurück; der Controller meldet die Korrektur oder die Übereinstimmung an die Präsentation.
 6. Bei ungültiger Eingabe oder Speicherfehler wird kein erfolgreicher Zustand bestätigt; die Präsentation zeigt eine konkrete Meldung.
 
 ## Qualitätsanforderungen und architektonische Unterstützung
@@ -98,7 +100,7 @@ ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JP
 | NFR-02 Bestandsintegrität | Eine zentrale Domänenregel plus atomare Speicherung verhindern negative oder teilweise gebuchte Bestände. | Datenbanktransaktionen und Fehlerbehandlung müssen korrekt umgesetzt werden. |
 | NFR-03 Datenpersistenz | Persistenz ist hinter Repository-Schnittstellen gekapselt und wird nicht durch flüchtigen UI-Zustand ersetzt. | Backup und Mehrbenutzerbetrieb sind nicht Teil des MVP. |
 | NFR-04 verständliche Fehler | Domänen-/Anwendungsfehler werden an der Präsentationsgrenze in feldbezogene Rückmeldungen der Thymeleaf-Formulare umgesetzt. | Manuelle Abnahme der Fehlerhinweise steht noch aus. |
-| NFR-05 Änderbarkeit und Testbarkeit | Module und Repository-Schnittstellen trennen Fachlogik von Darstellung und Speichertechnik. | Bei einer sehr kleinen App entsteht etwas Strukturaufwand; zusätzliche Schichten ohne konkreten Zweck werden vermieden. |
+| NFR-05 Änderbarkeit und Testbarkeit | Paketgrenzen und Repository-Schnittstellen trennen Fachlogik von Darstellung und Speichertechnik. | Bei einer sehr kleinen App entsteht etwas Strukturaufwand; zusätzliche Schichten ohne konkreten Zweck werden vermieden. |
 
 ## Betrachtete Alternativen
 

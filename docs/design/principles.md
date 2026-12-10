@@ -6,7 +6,7 @@ Produktverwaltung und Lagerbewegungen haben getrennte Anwendungsdienste. Jede Kl
 
 ## Separation of Concerns und Information Hiding
 
-Die Präsentation kennt nur Anwendungsfälle und deren Ein-/Ausgaben. Sie greift nicht direkt auf Tabellen oder interne Bestandsregeln zu. Die Domäne verbirgt ihre Zustandsänderungen hinter Methoden wie `increaseStock` und `decreaseStock`, statt öffentlich beschreibbare Bestandsfelder bereitzustellen.
+Die Präsentation kennt nur die Anwendungsdienste und deren Ein- und Ausgaben. Sie greift nicht direkt auf Tabellen oder interne Bestandsregeln zu. `Product` ist ein unveränderlicher Java-Record: `receive`, `issue`, `countStock` und `archive` liefern jeweils ein aktualisiertes `Product` zurück, statt Bestandsfelder öffentlich veränderbar zu machen.
 
 ## SOLID: SRP, ISP und DIP
 
