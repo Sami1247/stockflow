@@ -55,6 +55,8 @@ Der Bestand startet bei jedem neuen Produkt bei null. Ein vorhandener Anfangsbes
 
 Die Tests verwenden eine separate In-Memory-H2-Datenbank. Die lokale Dateidatenbank wird dabei nicht verändert.
 
+Der Maven-Surefire-Testlauf startet Mockito als Java-Agent. Das sorgt auch unter neueren JDK-Versionen für einen stabilen Teststart.
+
 `.\mvnw.cmd com.spotify.fmt:fmt-maven-plugin:2.29:format` formatiert den Java-Code. `.\mvnw.cmd verify` führt zusätzlich die Formatierungsprüfung nach Google Java Style aus.
 
 Die Ergebnisse automatisierter Tests, der Neustartprüfung und der NFR-01-Antwortzeitmessung stehen in [`docs/testing/test-report.md`](docs/testing/test-report.md). Die manuellen Akzeptanztests stehen in [`docs/testing/acceptance-tests.md`](docs/testing/acceptance-tests.md); ihre Durchführung durch eine Lagerperson ist noch offen. Die persönliche Projektreflexion wird in [`reflexion.md`](reflexion.md) festgehalten.

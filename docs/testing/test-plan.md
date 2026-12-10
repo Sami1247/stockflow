@@ -1,6 +1,6 @@
 # StockFlow – Testplan
 
-> Stand 08.12.2026: TC-01 bis TC-15 wurden zuvor ausgeführt. Neue Prüffälle TC-16 bis TC-20 sichern Sortierung und Inventurkorrekturen ab; deren aktueller Lauf wird im Testbericht dokumentiert. Die manuelle Akzeptanz durch eine Person steht noch aus. Test-IDs bleiben projektweit eindeutig.
+> Stand 10.12.2026: TC-01 bis TC-20 wurden im letzten dokumentierten Lauf am 08.12.2026 automatisiert ausgeführt. Automatisierte Prüffälle TC-21 und TC-22 für CSV-Exporte sind ergänzt, aber noch nicht ausgeführt. Manuelle Akzeptanz durch eine Lagerperson steht noch aus. Test-IDs bleiben projektweit eindeutig.
 
 ## Ziel und Umfang
 

@@ -1,25 +1,28 @@
 # StockFlow – UML-Klassendiagramm
 
-> Entwurf 0.1. Das Modell zeigt fachlich relevante Klassen und Schnittstellen, noch keine Framework- oder Datenbanktypen.
+> Entwurf 0.2. Das Modell zeigt die fachlichen Klassen und tatsächlich implementierten Anwendungs- und Repository-Verträge; Framework- und Datenbanktypen bleiben ausgeblendet.
 
 ```mermaid
 classDiagram
     class Product {
-        +ProductId id
+        +UUID id
         +String sku
         +String name
         +int minimumStock
         +int currentStock
         +bool active
-        +increaseStock(quantity) int
-        +decreaseStock(quantity) int
-        +countStock(countedStock) Product
-        +archive() void
+        +Instant createdAt
+        +Instant updatedAt
+        +updateDetails(sku, name, minimumStock, now) Product
+        +receive(quantity, now) Product
+        +issue(quantity, now) Product
+        +countStock(countedStock, now) Product
+        +archive(now) Product
     }
 
     class StockMovement {
-        +MovementId id
-        +ProductId productId
+        +UUID id
+        +UUID productId
         +MovementType type
         +int quantity
         +Instant occurredAt
@@ -36,33 +39,50 @@ classDiagram
     }
 
     class ProductService {
-        +createProduct(data) Product
-        +updateProduct(id, data) Product
-        +searchProducts(query) Product[*]
-        +archiveProduct(id) void
+        +createProduct(sku, name, minimumStock) Product
+        +updateProduct(id, sku, name, minimumStock) Product
+        +archiveProduct(id) Product
+    }
+
+    class ProductQueryService {
+        +listActive(query) Product[*]
+        +lowStock() Product[*]
+        +archived() Product[*]
+        +product(id) Product
+        +history(id) StockMovement[*]
+        +allForExport() Product[*]
+        +allMovementsForExport() StockMovement[*]
     }
 
     class StockMovementService {
         +bookReceipt(productId, quantity, note) StockMovement
         +bookIssue(productId, quantity, note) StockMovement
         +reconcileCount(productId, countedStock, note) Optional~StockMovement~
-        +getHistory(productId) StockMovement[*]
-        +getLowStockProducts() Product[*]
+    }
+
+    class CsvExportService {
+        +products() byte[]
+        +movements() byte[]
     }
 
     class ProductRepository {
         <<interface>>
-        +findById(id) Product
-        +findBySku(sku) Product
-        +search(query) Product[*]
+        +findById(id) Optional~Product~
+        +existsBySku(sku) bool
+        +findBySkuOwner(sku) Optional~UUID~
+        +findActive() Product[*]
+        +findArchived() Product[*]
+        +searchActive(query) Product[*]
         +findLowStock() Product[*]
-        +save(product) void
+        +save(product) Product
     }
 
     class StockMovementRepository {
         <<interface>>
-        +save(movement) void
+        +save(movement) StockMovement
         +findByProduct(productId) StockMovement[*]
+        +findRecent(limit) StockMovement[*]
+        +findAll() StockMovement[*]
     }
 
     class TransactionRunner {
@@ -73,9 +93,12 @@ classDiagram
     Product "1" <-- "0..*" StockMovement : records
     StockMovement --> MovementType
     ProductService --> ProductRepository : uses
+    ProductQueryService --> ProductRepository : reads
+    ProductQueryService --> StockMovementRepository : reads
     StockMovementService --> ProductRepository : uses
     StockMovementService --> StockMovementRepository : uses
     StockMovementService --> TransactionRunner : uses
+    CsvExportService --> ProductQueryService : reads
 ```
 
 ## Verantwortlichkeiten und Regeln

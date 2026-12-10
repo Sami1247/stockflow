@@ -70,9 +70,9 @@ Adapter --> DB : Lese-/Schreiboperationen
 |---|---|---|
 | Produktverwaltung | Präsentation → Anwendung | Produkt anlegen, bearbeiten, archivieren, suchen; Eingaben werden validiert; Fehler werden fachlich verständlich zurückgegeben (REQ-01, REQ-02, REQ-07). |
 | Lagerbewegungsdienst | Präsentation → Anwendung | Zugang, Entnahme oder Bestandsabgleich anfordern; Erfolg liefert aktualisierten Bestand und Bewegung (bei Abweichung); Ablehnung ändert Bestand und Historie nicht (REQ-03 bis REQ-05, REQ-08). |
-| Bestandsabfragen | Präsentation → Anwendung | Produktliste, Produktverlauf und Niedrigbestandsprodukte liefern (REQ-02, REQ-05, REQ-06). |
+| Bestandsabfragen | Präsentation → Anwendung | Produktliste, Produktverlauf, Niedrigbestandsprodukte und Exportdaten liefern (REQ-02, REQ-05, REQ-06, REQ-09). |
 | `ProductRepository` | Anwendung → Persistenzadapter | Produkt nach ID/SKU laden, speichern und suchen; SKU bleibt eindeutig. |
-| `StockMovementRepository` | Anwendung → Persistenzadapter | Bewegungen speichern und pro Produkt chronologisch lesen. |
+| `StockMovementRepository` | Anwendung → Persistenzadapter | Bewegungen speichern und chronologisch pro Produkt, begrenzt auf aktuelle Einträge oder vollständig für CSV lesen. |
 | Transaktionsgrenze | Anwendung → Persistenzadapter | Eine Bewegung und die aktuelle Produktmenge werden atomar gespeichert; Bestand und Historie dürfen bei Fehler nicht teilweise geändert werden (NFR-02). |
 
 Die Tabelle beschreibt fachliche Verträge, keine bereits festgelegten Programmiersprachen- oder HTTP-Signaturen.
