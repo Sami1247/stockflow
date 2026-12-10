@@ -110,3 +110,12 @@ Die beiden Abläufe wurden in der lokalen StockFlow-Weboberfläche mit einer sep
 - **Hinweis:** Beim ersten Testkompilieren fehlte `findAll()` im Test-Repository-Stub. Der Stub wurde ergänzt; der anschließende vollständige Lauf war erfolgreich.
 - **CSV-Abnahme:** AT-14 und AT-15 sind manuelle Akzeptanztests und wurden in diesem Maven-Lauf nicht ausgeführt.
 
+## GitHub-Actions-Lauf – 10.12.2026
+
+- **Branch/Commit:** `codex/github-actions-ci`, `ce699b6` (Ausgangsstand `c7c5cab`).
+- **Umgebung:** GitHub-hosted Ubuntu Runner, Temurin Java 21.0.13, Maven Wrapper 3.9.11, isolierte H2-Testdatenbank.
+- **Ergebnis Tests:** 27 Tests, 0 Fehler, 0 Fehlschläge, 0 übersprungen.
+- **Ergebnis `verify`:** Fehlgeschlagen bei `fmt:check`. Der Formatter meldete 11 nicht konforme Java-Dateien; das ist als offener GitHub-[Issue #5](https://github.com/Sami1247/stockflow/issues/5) erfasst.
+- **Abgrenzung:** Dieser CI-Lauf enthält noch nicht die neuen CSV-Regressionstests TC-21 und TC-22 aus dem separaten PR #2.
+- **Lauf:** [GitHub Actions Run 1](https://github.com/Sami1247/stockflow/actions/runs/48548056509).
+
