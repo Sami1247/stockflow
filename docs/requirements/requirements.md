@@ -16,6 +16,7 @@ Im MVP gibt es eine Nutzerrolle ohne Anmeldung oder unterschiedliche Berechtigun
 
 - Das System verwaltet genau einen Standort und ein Lager.
 - Die Webanwendung wird im MVP lokal auf einem Rechner von einer Person im Browser verwendet.
+- Das fachliche Beispielszenario ist die fiktive FjordRad Fahrradwerkstatt in Flensburg, die Ersatzteile an einem Standort verwaltet; es besteht kein realer Auftraggeber.
 - Der Bestand wird ausschließlich durch protokollierte Lagerbewegungen verändert.
 - Ein neu angelegtes Produkt beginnt mit Bestand null. Ein vorhandener Anfangsbestand wird als Zugang nach REQ-03 erfasst.
 - Ein Artikel wird über eine eindeutige Artikelnummer (SKU) identifiziert.
@@ -27,14 +28,14 @@ Im MVP gibt es eine Nutzerrolle ohne Anmeldung oder unterschiedliche Berechtigun
 
 | Facette | Für StockFlow relevanter Kontext |
 |---|---|
-| Objekte | Produkte, Artikelnummern (SKU), Bestandsmenge, Mindestbestand und Lagerbewegungen |
-| Nutzer | Eine lagerverantwortliche Person pflegt Artikel und verbucht Wareneingänge sowie Entnahmen; die Geschäftsleitung benötigt einen verlässlichen Überblick |
+| Objekte | Fahrrad-Ersatzteile wie Schläuche, Bremsbeläge und Ketten, Artikelnummern (SKU), Bestandsmenge, Mindestbestand und Lagerbewegungen |
+| Nutzer | Eine lagerverantwortliche Person der FjordRad Fahrradwerkstatt pflegt Ersatzteile und verbucht Wareneingänge sowie Entnahmen; die Geschäftsleitung benötigt einen verlässlichen Überblick |
 | IT-Systeme | Für das MVP sind keine externen Systeme erforderlich. Zahlungs-, Lieferanten- und Buchhaltungssysteme sind ausgeschlossen. ADR-04 legt lokale dateibasierte H2-Persistenz fest. |
 | Entwicklung | Individuelles Semesterprojekt mit versionierten Markdown-Artefakten, Code und Tests im GitHub-Repository gemäß Aufgabenstellung |
 
 ### Quellen und Erhebung der Anforderungen
 
-Die Projektaufgabe ist die verbindliche Quelle für Abgabeform und Artefakte. Die Lagerverantwortliche Person ist die primäre Zielrolle; da kein realer Betrieb als Auftraggeber feststeht, beruhen die fachlichen Abläufe auf expliziten Annahmen über einen kleinen Betrieb mit einem Lager. Die Anforderungen wurden anhand einer strukturierten Durchsicht der Use Cases geprüft und mit automatisierten Tests sowie den dokumentierten Systemchecks gegen die Implementierung abgeglichen. Eine Validierung der Arbeitsabläufe durch eine reale Lagerperson steht noch aus.
+Die Projektaufgabe ist die verbindliche Quelle für Abgabeform und Artefakte. Die Lagerverantwortliche Person ist die primäre Zielrolle; da kein realer Betrieb als Auftraggeber feststeht, beruhen die fachlichen Abläufe auf dem fiktiven FjordRad-Szenario und expliziten Annahmen über eine kleine Fahrradwerkstatt mit einem Lager. Die Anforderungen wurden anhand einer strukturierten Durchsicht der Use Cases geprüft und mit automatisierten Tests sowie den dokumentierten Systemchecks gegen die Implementierung abgeglichen. Eine Validierung der Arbeitsabläufe durch eine reale Lagerperson steht noch aus.
 
 ## Priorisierung
 

@@ -20,6 +20,7 @@ StockFlow wird als eine Anwendung mit klar getrennten Schichten entworfen. Die l
 | Präsentation (`web`) | Eingaben entgegennehmen, Produkt- und Bewegungsdaten anzeigen, verständliche Fehler darstellen und CSV-Dateien ausliefern | `ProductController`, `StockMovementController`, `CsvExportController`, `HelpController`; Thymeleaf-Ansichten |
 | Anwendung (`application`) | Produkt- und Lagerbewegungsabläufe koordinieren, Abfragen und Exporte aufbereiten sowie Transaktionen anfordern | `ProductService`, `ProductQueryService`, `StockMovementService`, `CsvExportService` |
 | Domäne (`domain`) | Fachbegriffe, unveränderliche Zustände und Bestandsregeln modellieren | `Product`, `StockMovement`, `MovementType`, `StockFlowException` |
+| Konfiguration (`config`) | Zeitquelle bereitstellen und optional die lokale Demo initialisieren | `TimeConfiguration`, `DemoDataInitializer` |
 | Persistenzadapter | Produkte und Bewegungen laden und speichern | Spring Data JPA-Implementierungen der Repository-Schnittstellen |
 | Persistenzspeicher | Daten nach Neustart erhalten | lokale, dateibasierte H2-Datenbank |
 
@@ -81,7 +82,7 @@ Die Tabelle nennt implementierte Repository-Verträge und ordnet sie fachlich ei
 
 ## Technologiezuordnung
 
-ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JPA mit einer dateibasierten H2-Datenbank und JUnit 5 fest. Die UI bleibt in derselben Webanwendung; es wird kein zusätzliches JavaScript-Frontend und kein separater API-Server eingeführt. Die Anwendungsschichten bleiben unabhängig von Thymeleaf und JPA.
+ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JPA mit einer dateibasierten H2-Datenbank und JUnit 5 fest. Die UI bleibt in derselben Webanwendung; es wird kein zusätzliches JavaScript-Frontend und kein separater API-Server eingeführt. Die Anwendungsschichten bleiben unabhängig von Thymeleaf und JPA. Das optionale Profil `demo` verwendet die getrennte H2-Datei `data/stockflow-demo`; `DemoDataInitializer` legt darin über Produkt- und Bewegungsdienste einmalig das fiktive FjordRad-Sortiment an, falls die Datenbank noch leer ist. Die reguläre Datenbank bleibt davon getrennt.
 
 ## Daten- und Kontrollfluss: Inventur abgleichen
 

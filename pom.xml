@@ -15,7 +15,7 @@
     <artifactId>stockflow</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>StockFlow</name>
-    <description>Lokale Lagerverwaltung für einen kleinen Betrieb</description>
+    <description>Lokale Lagerverwaltung für die fiktive FjordRad Fahrradwerkstatt in Flensburg</description>
 
     <properties>
         <java.version>21</java.version>
