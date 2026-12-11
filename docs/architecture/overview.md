@@ -1,6 +1,6 @@
 # StockFlow – Architekturentwurf
 
-> Entwurf 0.6, Abgleich vom 11.12.2026. ADR-01 bis ADR-04 sind akzeptiert. Deployment über den lokalen MVP-Betrieb hinaus bleibt offen.
+> Entwurf 0.7, Abgleich vom 11.12.2026. ADR-01 bis ADR-04 sind akzeptiert. Deployment über den lokalen MVP-Betrieb hinaus bleibt offen.
 
 ## Architekturziele
 
@@ -88,6 +88,27 @@ Die Tabelle nennt implementierte Repository-Verträge und ordnet sie fachlich ei
 
 ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JPA mit einer dateibasierten H2-Datenbank und JUnit 5 fest. Die UI bleibt in derselben Webanwendung; es wird kein zusätzliches JavaScript-Frontend und kein separater API-Server eingeführt. Da das MVP kein Login hat und lokal als Einzelplatzanwendung läuft, bindet der HTTP-Server in beiden Profilen ausschließlich an `127.0.0.1`. Die Anwendungsschichten bleiben unabhängig von Thymeleaf und JPA. Das optionale Profil `demo` verwendet die getrennte H2-Datei `data/stockflow-demo`; `DemoDataInitializer` legt darin über Produkt- und Bewegungsdienste einmalig und atomar das fiktive FjordRad-Sortiment an, falls die Datenbank noch leer ist. Die reguläre Datenbank bleibt davon getrennt.
 
+## Laufzeit- und Bereitstellungssicht
+
+StockFlow wird für das MVP als ein lokaler Prozess gestartet. Die Lagerperson öffnet die Oberfläche in einem Browser auf demselben Rechner. Der eingebettete Webserver nimmt Verbindungen ausschließlich über `127.0.0.1` an; ein separater Web- oder Datenbankserver ist nicht erforderlich. Spring Boot verwendet standardmäßig Port `8080`; das Demo-Profil verwendet Port `8082`. Beide Profile speichern ihre Daten getrennt in einer dateibasierten H2-Datenbank im Arbeitsverzeichnis.
+
+```mermaid
+flowchart LR
+    Browser["Browser auf demselben Rechner\nhttp://127.0.0.1:8080 (Standard)\nhttp://127.0.0.1:8082 (Demo)"]
+    App["Spring-Boot-Anwendung\nSpring MVC / Thymeleaf\ngebundener Host: 127.0.0.1"]
+    H2[("Lokale H2-Datei\n./data/stockflow\noder ./data/stockflow-demo")]
+    Browser -->|HTTP lokal| App
+    App -->|JPA / JDBC| H2
+```
+
+### Betriebsgrenzen des MVP
+
+- **Backup und Wiederherstellung:** Es gibt keinen automatisierten Sicherungsplan oder Wiederherstellungsablauf. Die lokale Datenbankdatei muss für den MVP manuell gesichert werden.
+- **Datenbankmigrationen:** Es ist kein versioniertes Migrationstool wie Flyway oder Liquibase eingerichtet. Hibernate verwaltet das Schema derzeit mit `spring.jpa.hibernate.ddl-auto=update`; kontrollierte, nachvollziehbare Migrationen sind damit nicht Teil des MVP.
+- **Gleichzeitige Buchungen:** Die Anwendung ist für eine einzelne Lagerperson im lokalen Einzelplatzbetrieb ausgelegt. Transaktionen schützen eine einzelne Buchung vor Teilpersistenz, aber es gibt keine zusätzliche optimistische oder pessimistische Sperre gegen konkurrierende Bestandsänderungen. Gleichzeitige Buchungen sind daher nicht als sicher unterstützt.
+
+Diese Grenzen sind für den lokalen Ein-Personen-MVP akzeptiert. Vor einem produktiven oder Mehrbenutzerbetrieb müssen insbesondere Sicherung/Wiederherstellung, versionierte Migrationen und konkurrierende Bestandsänderungen neu bewertet und umgesetzt werden.
+
 ## Daten- und Kontrollfluss: Inventur abgleichen
 
 1. `StockMovementController.stocktake` erhält Produkt-ID, gezählten Bestand und Notiz; `StocktakeForm` validiert die Formulareingabe.
@@ -103,7 +124,7 @@ ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JP
 |---|---|---|
 | NFR-01 Antwortzeit | Produkt- und Niedrigbestandsabfragen sind gezielte Datenbankabfragen mit passenden Indizes; der definierte 5.000-/20.000-Datensatz wurde innerhalb des Antwortzeitziels gemessen. | Der Messwert gilt für die dokumentierte lokale Testumgebung; andere Hardware und Mehrbenutzerbetrieb sind nicht abgedeckt. |
 | NFR-02 Bestandsintegrität | Eine zentrale Domänenregel plus atomare Speicherung verhindern negative oder teilweise gebuchte Bestände. | Datenbanktransaktionen und Fehlerbehandlung müssen korrekt umgesetzt werden. |
-| NFR-03 Datenpersistenz | Persistenz ist hinter Repository-Schnittstellen gekapselt und wird nicht durch flüchtigen UI-Zustand ersetzt. | Backup und Mehrbenutzerbetrieb sind nicht Teil des MVP. |
+| NFR-03 Datenpersistenz | Persistenz ist hinter Repository-Schnittstellen gekapselt und wird nicht durch flüchtigen UI-Zustand ersetzt. | Automatisierte Backups und ein Wiederherstellungsablauf sind nicht Teil des MVP; siehe Betriebsgrenzen. |
 | NFR-04 verständliche Fehler | Domänen-/Anwendungsfehler werden an der Präsentationsgrenze in feldbezogene Rückmeldungen der Thymeleaf-Formulare umgesetzt. | Manuelle Abnahme der Fehlerhinweise steht noch aus. |
 | NFR-05 Änderbarkeit und Testbarkeit | Paketgrenzen und Repository-Schnittstellen trennen Fachlogik von Darstellung und Speichertechnik. | Bei einer sehr kleinen App entsteht etwas Strukturaufwand; zusätzliche Schichten ohne konkreten Zweck werden vermieden. |
 

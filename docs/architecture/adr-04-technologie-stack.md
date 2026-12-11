@@ -40,6 +40,9 @@ Produkte und Bewegungen erhalten eigene Domänen- und Anwendungsdienste. Control
 
 - Deployment über den lokalen Einzelplatzbetrieb hinaus wird nicht festgelegt.
 - Ein späterer Wechsel zu PostgreSQL wird erst bewertet, falls Hosting oder gleichzeitiger Mehrbenutzerbetrieb zum Projektumfang wird.
+- Automatisierte Backups und ein Wiederherstellungsablauf sind nicht Bestandteil des MVP.
+- Es gibt keine versionierten Datenbankmigrationen; Hibernate aktualisiert das Schema aktuell über `ddl-auto=update`.
+- Transaktionen verhindern Teilpersistenz einer Buchung, bieten aber keine zusätzliche Sperre gegen gleichzeitig ausgeführte Bestandsbuchungen. Die Anwendung unterstützt daher fachlich den Ein-Personenbetrieb.
 
 ## Quellen zur Technologieauswahl
 
