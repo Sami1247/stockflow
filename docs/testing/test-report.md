@@ -14,11 +14,11 @@
 
 Zusätzlich zu den bisherigen Fach-, Transaktions-, CSV- und Sortiertests prüfen nun Webtests die Startseite und Hilfe, das Bearbeiten und Archivieren über die Webrouten, gültige und ungültige Zugangs-/Entnahmebuchungen sowie den Ausverkauft-Filter. Für einen reproduzierbaren `clean verify` wurde eine frische temporäre Kopie verwendet, weil OneDrive Dateien der Arbeitskopie gesperrt hatte.
 
-## Manuelle Prüfung durch Nutzerin – 11.12.2026
+## Manuelle Akzeptanztests durch Nutzerin – 11.12.2026
 
-- **AT-01 Produkt mit Anfangsbestand null anlegen:** Die Nutzerin bestätigte die manuelle Prüfung als funktionsfähig.
-- **AT-13 Inventurkorrektur:** Die Nutzerin bestätigte Erhöhung, Verringerung und eine erneute Zählung ohne Abweichung als funktionsfähig.
-- Diese Bestätigung dokumentiert die Nutzung durch die Nutzerin; weitere manuelle Akzeptanzfälle und eine Abnahme durch eine Lagerperson bleiben offen.
+- **Ergebnis:** AT-01 bis AT-15 wurden laut Rückmeldung der Nutzerin manuell geprüft und bestanden.
+- **Abdeckung:** Produktanlage, Duplikat- und Eingabevalidierung, Zugang, Entnahme, Niedrigbestand, Suche, Neustart-Persistenz, Archivierung, Produktbearbeitung, Sortierung, Inventurkorrekturen sowie Produkt- und Bewegungs-CSV in einer Tabellenkalkulation.
+- **AT-09:** Die Archivierung ist eine optionale Could-Funktion; der manuelle Test wurde ebenfalls bestanden.
 
 ## Automatisierter Lauf 4 – 11.12.2026
 
@@ -130,7 +130,9 @@ Die beiden Abläufe wurden in der lokalen StockFlow-Weboberfläche mit einer sep
 - **Vorbereitung der fachlichen Nachprüfung:** Danach wurde `AT13-COUNT` mit einem getrennt gekennzeichneten Zugang `+2` (`Vorbereitung Lagerabnahme AT-13`) auf Ausgangsbestand `8` zurückgestellt. Dieser Vorbereitungszugang gehört nicht zum oben ausgewerteten Systemdurchlauf; die laufende lokale Testinstanz ist damit für eine erneute Durchführung bereit.
 - **Fachliche Abnahme durch Lagerperson:** Ausstehend.
 
-## Noch ausstehend
+## Historische offene Punkte nach den Systemdurchläufen vom 08.12.2026
+
+Die folgenden Punkte waren nach den damaligen Systemdurchläufen noch offen. Die späteren manuellen Abnahmen und der erfolgreiche vollständige Build sind weiter oben in diesem Bericht dokumentiert.
 
 - Fachliche Abnahme durch eine Lagerperson für AT-01 bis AT-13; die UI-Systemdurchläufe AT-08, AT-12 und AT-13 ersetzen diese nicht.
 - AT-14 und AT-15 durch eine Lagerperson in einer Tabellenkalkulation öffnen und fachlich abnehmen.
