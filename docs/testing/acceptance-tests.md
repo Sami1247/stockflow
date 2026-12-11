@@ -1,6 +1,6 @@
 # StockFlow – Manuelle Akzeptanztests
 
-> Die fachliche Abnahme durch eine Lagerperson steht noch aus. AT-08 wurde zusätzlich als lokaler Systemcheck über HTTP ausgeführt. AT-12 und AT-13 wurden am 08.12.2026 zusätzlich als UI-Systemdurchlauf in einer isolierten lokalen H2-Datenbank ausgeführt (siehe Testbericht); diese Prüfung ersetzt keine Abnahme durch eine Lagerperson.
+> AT-01 und AT-13 wurden am 11.12.2026 von der Nutzerin manuell geprüft und als funktionsfähig bestätigt. Eine separate fachliche Abnahme durch eine Lagerperson für AT-01 bis AT-15 steht noch aus. AT-08 wurde zusätzlich als lokaler Systemcheck über HTTP ausgeführt. AT-12 und AT-13 wurden am 08.12.2026 außerdem als UI-Systemdurchlauf in einer isolierten lokalen H2-Datenbank ausgeführt (siehe Testbericht).
 
 ## AT-01 – Produkt mit Anfangsbestand null anlegen
 
@@ -9,6 +9,7 @@
 - **Eingaben:** SKU `SKU-100`, Name `Kupferkabel`, Mindestbestand `5`.
 - **Schritte:** Produkt anlegen und danach die Produktliste öffnen.
 - **Erwartetes Ergebnis:** Produkt wird gespeichert und angezeigt; aktueller Bestand ist `0`, Mindestbestand `5`. Die Produktübersicht zeigt ein aktives Produkt, null verfügbare Einheiten und ein Produkt am oder unter Mindestbestand.
+- **Manuelle Prüfung durch Nutzerin (11.12.2026):** Bestanden; Anlage und Anzeige des Anfangsbestands wurden als funktionsfähig bestätigt.
 
 ## AT-02 – Doppelte Artikelnummer ablehnen
 
@@ -110,7 +111,7 @@
 - **Schritte:** Inventur mit gezähltem Bestand `10` und Notiz `Zählung Regal A` abschließen. Danach eine zweite Zählung mit Bestand `6` und derselben Notiz abschließen. Zum Schluss erneut `6` zählen.
 - **Erwartetes Ergebnis:** Der Bestand wird zuerst auf `10`, danach auf `6` gesetzt. Die Historie zeigt eine Erhöhung um `2` und eine Verringerung um `4`, jeweils mit Notiz, Zeitpunkt und Bestand danach. Die dritte Zählung bestätigt die Übereinstimmung und fügt keine Bewegung hinzu.
 - **Systemdurchlauf:** Am 08.12.2026 in der lokalen Weboberfläche mit separater H2-Datenbank ausgeführt; Ergebnis und Testdaten stehen im Testbericht.
-- **Fachliche Abnahme durch Lagerperson:** Ausstehend.
+- **Manuelle Prüfung durch Nutzerin (11.12.2026):** Bestanden; Inventurkorrekturen nach oben und unten sowie eine erneute Zählung ohne Abweichung wurden als funktionsfähig bestätigt.
 ## AT-14 – Produktbestand als CSV sichern
 
 - **Bezieht sich auf:** REQ-09, US-08

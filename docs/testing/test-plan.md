@@ -1,6 +1,6 @@
 # StockFlow – Testplan
 
-> Stand 11.12.2026: TC-01 bis TC-26 sind automatisiert ausgeführt. TC-23 bis TC-26 ergänzen die Webrouten für Startseite/Hilfe, Bearbeiten/Archivieren, Zugang/Entnahme und den Ausverkauft-Filter. Die manuelle Akzeptanz durch eine Lagerperson für AT-01 bis AT-15 steht noch aus. Test-IDs bleiben projektweit eindeutig.
+> Stand 11.12.2026: TC-01 bis TC-26 sind automatisiert ausgeführt. TC-23 bis TC-26 ergänzen die Webrouten für Startseite/Hilfe, Bearbeiten/Archivieren, Zugang/Entnahme und den Ausverkauft-Filter. AT-01 und AT-13 wurden manuell durch die Nutzerin geprüft; die separate fachliche Abnahme durch eine Lagerperson für AT-01 bis AT-15 steht noch aus. Test-IDs bleiben projektweit eindeutig.
 
 ## Ziel und Umfang
 

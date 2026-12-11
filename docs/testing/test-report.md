@@ -14,6 +14,12 @@
 
 Zusätzlich zu den bisherigen Fach-, Transaktions-, CSV- und Sortiertests prüfen nun Webtests die Startseite und Hilfe, das Bearbeiten und Archivieren über die Webrouten, gültige und ungültige Zugangs-/Entnahmebuchungen sowie den Ausverkauft-Filter. Für einen reproduzierbaren `clean verify` wurde eine frische temporäre Kopie verwendet, weil OneDrive Dateien der Arbeitskopie gesperrt hatte.
 
+## Manuelle Prüfung durch Nutzerin – 11.12.2026
+
+- **AT-01 Produkt mit Anfangsbestand null anlegen:** Die Nutzerin bestätigte die manuelle Prüfung als funktionsfähig.
+- **AT-13 Inventurkorrektur:** Die Nutzerin bestätigte Erhöhung, Verringerung und eine erneute Zählung ohne Abweichung als funktionsfähig.
+- Diese Bestätigung dokumentiert die Nutzung durch die Nutzerin; weitere manuelle Akzeptanzfälle und eine Abnahme durch eine Lagerperson bleiben offen.
+
 ## Automatisierter Lauf 4 – 11.12.2026
 
 | Feld | Ergebnis |
