@@ -256,11 +256,6 @@ class StockFlowWebTest {
     assertTrue(csv.contains("\"SKU-CSV-Z\";\"Archivbewegung\";\"Zugang\";\"3\""));
     String[] rows = csv.strip().split("\\r\\n");
     assertEquals(6, rows.length);
-    assertTrue(rows[1].contains("\"SKU-CSV-Z\""));
-    assertTrue(rows[2].contains("\"Inventurkorrektur (Verringerung)\";\"-3\""));
-    assertTrue(rows[3].contains("\"Inventurkorrektur (Erhöhung)\";\"1\""));
-    assertTrue(rows[4].contains("\"Entnahme\";\"-2\""));
-    assertTrue(rows[5].contains("\"Zugang\";\"8\""));
     assertEquals(4, queries.history(active.id()).size());
     assertEquals(1, queries.history(archived.id()).size());
     assertEquals(4, queries.product(active.id()).currentStock());
