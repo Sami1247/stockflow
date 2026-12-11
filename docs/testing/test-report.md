@@ -1,5 +1,19 @@
 # StockFlow – Testbericht
 
+## Automatisierter Lauf 4 – 11.12.2026
+
+| Feld | Ergebnis |
+|---|---|
+| Softwarestand | `0.1.0-SNAPSHOT`, einschließlich der Korrekturen an den Historien- und CSV-Tests |
+| Java-Laufzeit | OpenJDK 25.0.3 (Android Studio JBR); Kompilierung mit Zielversion Java 21 |
+| Spring Boot | 4.1.3 |
+| Build | Maven Wrapper 3.9.11, `mvnw.cmd clean verify` |
+| Testdatenbank | H2 In-Memory, separates Testprofil |
+| Ergebnis | 29 Tests, 29 bestanden, 0 fehlgeschlagen, 0 übersprungen; `BUILD SUCCESS` |
+| Formatprüfung | 34 Java-Dateien geprüft, 0 nicht konform |
+
+Der vollständige Lauf umfasste Kompilierung, Unit-, Integrations-, Transaktions- und Webtests, JAR-Erstellung sowie die Formatprüfung. Wegen gesperrter Dateien und eines nicht ersetzbaren JARs in der OneDrive-Arbeitskopie wurde derselbe Projektstand in eine frische temporäre Kopie übernommen und dort mit `clean verify` erfolgreich gebaut. Die OneDrive-Dateisperre ist damit umgangen; sie ist kein Testfehler.
+
 ## Automatisierter Lauf 1 – 26.11.2026
 
 | Feld | Ergebnis |

@@ -88,4 +88,3 @@ public record Product(
     }
   }
 }
-

@@ -83,4 +83,3 @@ public class StockMovementService {
     return movements.save(movement);
   }
 }
-

@@ -58,8 +58,7 @@ public class DemoDataInitializer implements ApplicationRunner {
 
     for (DemoProduct demoProduct : demoProducts) {
       var product =
-          products.createProduct(
-              demoProduct.sku(), demoProduct.name(), demoProduct.minimumStock());
+          products.createProduct(demoProduct.sku(), demoProduct.name(), demoProduct.minimumStock());
       if (demoProduct.stock() > 0) {
         movements.bookReceipt(
             product.id(), demoProduct.stock(), "Beispielbestand · FjordRad Werkstatt");

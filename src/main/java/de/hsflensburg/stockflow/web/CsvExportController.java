@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class CsvExportController {
 
-  private static final MediaType CSV_UTF8 = new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8);
+  private static final MediaType CSV_UTF8 =
+      new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8);
   private final CsvExportService exports;
 
   public CsvExportController(CsvExportService exports) {

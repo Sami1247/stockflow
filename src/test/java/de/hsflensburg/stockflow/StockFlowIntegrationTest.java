@@ -162,4 +162,3 @@ class StockFlowIntegrationTest {
     assertEquals("Nach Transaktion sichtbar", queries.history(product.id()).getFirst().note());
   }
 }
-
