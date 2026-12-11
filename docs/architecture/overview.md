@@ -82,7 +82,7 @@ Die Tabelle nennt implementierte Repository-Verträge und ordnet sie fachlich ei
 
 ## Technologiezuordnung
 
-ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JPA mit einer dateibasierten H2-Datenbank und JUnit 5 fest. Die UI bleibt in derselben Webanwendung; es wird kein zusätzliches JavaScript-Frontend und kein separater API-Server eingeführt. Die Anwendungsschichten bleiben unabhängig von Thymeleaf und JPA. Das optionale Profil `demo` verwendet die getrennte H2-Datei `data/stockflow-demo`; `DemoDataInitializer` legt darin über Produkt- und Bewegungsdienste einmalig das fiktive FjordRad-Sortiment an, falls die Datenbank noch leer ist. Die reguläre Datenbank bleibt davon getrennt.
+ADR-04 legt Java 21, Spring Boot 4.1.x, Spring MVC mit Thymeleaf, Spring Data JPA mit einer dateibasierten H2-Datenbank und JUnit 5 fest. Die UI bleibt in derselben Webanwendung; es wird kein zusätzliches JavaScript-Frontend und kein separater API-Server eingeführt. Da das MVP kein Login hat und lokal als Einzelplatzanwendung läuft, bindet der HTTP-Server in beiden Profilen ausschließlich an `127.0.0.1`. Die Anwendungsschichten bleiben unabhängig von Thymeleaf und JPA. Das optionale Profil `demo` verwendet die getrennte H2-Datei `data/stockflow-demo`; `DemoDataInitializer` legt darin über Produkt- und Bewegungsdienste einmalig das fiktive FjordRad-Sortiment an, falls die Datenbank noch leer ist. Die reguläre Datenbank bleibt davon getrennt.
 
 ## Daten- und Kontrollfluss: Inventur abgleichen
 

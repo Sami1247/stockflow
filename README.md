@@ -28,7 +28,7 @@ Alternativ mit installiertem Maven:
 mvn spring-boot:run
 ```
 
-Für die vorzeigbare Demo startest du in PowerShell mit `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"` und öffnest `http://localhost:8082/products`. Das Demo-Profil legt sieben plausible Fahrrad-Ersatzteile samt Beispielbeständen an und speichert sie in der separaten Datenbank `data/stockflow-demo`. Die normale Datenbank `data/stockflow` bleibt davon unberührt. Demo-Daten werden nur dann initial angelegt, wenn die Demo-Datenbank leer ist.
+Für die vorzeigbare Demo startest du in PowerShell mit `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"` und öffnest `http://localhost:8082/products`. Das Demo-Profil legt sieben plausible Fahrrad-Ersatzteile samt Beispielbeständen an und speichert sie in der separaten Datenbank `data/stockflow-demo`. Der Webserver ist in beiden Profilen auf `127.0.0.1` gebunden und nur vom lokalen Rechner erreichbar. Die normale Datenbank `data/stockflow` bleibt davon unberührt. Demo-Daten werden nur dann initial angelegt, wenn die Demo-Datenbank leer ist.
 
 ## Funktionen
 
