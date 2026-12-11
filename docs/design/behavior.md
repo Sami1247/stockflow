@@ -17,10 +17,10 @@ sequenceDiagram
     Service->>Tx: execute(transaction)
     Tx->>PR: findById(productId)
     PR-->>Tx: Product
-    Tx->>Product: increaseStock(Menge)
-    Product-->>Tx: balanceAfter
-    Tx->>MR: save(RECEIPT, Menge, balanceAfter)
+    Tx->>Product: receive(Menge, now)
+    Product-->>Tx: aktualisiertes Product
     Tx->>PR: save(Product mit aktuellem Bestand)
+    Tx->>MR: save(RECEIPT, Menge, balanceAfter)
     Tx-->>Service: commit + Bewegung
     Service-->>UI: Erfolg, neuer Bestand, Bewegung
     UI-->>User: Aktualisierten Bestand und Historie anzeigen
@@ -45,11 +45,11 @@ sequenceDiagram
     Service->>Tx: execute(transaction)
     Tx->>PR: findById(productId)
     PR-->>Tx: Product(currentStock)
-    Tx->>Product: decreaseStock(Menge)
+    Tx->>Product: issue(Menge, now)
     alt Menge gültig und nicht größer als Bestand
-        Product-->>Tx: balanceAfter
-        Tx->>MR: save(ISSUE, Menge, balanceAfter)
+        Product-->>Tx: aktualisiertes Product
         Tx->>PR: save(Product mit aktuellem Bestand)
+        Tx->>MR: save(ISSUE, Menge, balanceAfter)
         Tx-->>Service: commit + Bewegung
         Service-->>UI: Erfolg, neuer Bestand, Bewegung
         UI-->>User: Aktualisierten Bestand und Historie anzeigen
@@ -78,15 +78,20 @@ sequenceDiagram
     Service->>Tx: execute(transaction)
     Tx->>PR: findById(productId)
     PR-->>Tx: aktives Product(currentStock)
-    Service->>Product: countStock(gezählter Bestand)
+    Service->>Service: Differenz = gezählter Bestand - currentStock
     alt Bestand weicht ab
-        Product-->>Service: Product mit gezähltem Bestand
-        Service->>MR: save(COUNT_UP oder COUNT_DOWN, Differenz, balanceAfter)
-        Service->>PR: save(Product mit neuem Bestand)
+        Tx->>Product: countStock(gezählter Bestand, now)
+        Product-->>Tx: aktualisiertes Product
+        Tx->>PR: save(Product mit neuem Bestand)
+        Tx->>MR: save(COUNT_UP oder COUNT_DOWN, positive Differenz, balanceAfter)
         Tx-->>Service: commit + Korrekturbewegung
         Service-->>UI: Korrektur gespeichert
     else Bestand stimmt überein
+        Tx-->>Service: leeres Ergebnis, kein Speichern
         Service-->>UI: keine Bewegung erforderlich
+    else Produkt archiviert oder Zählung ungültig
+        Tx-->>Service: rollback, Fehlergrund
+        Service-->>UI: Ablehnung mit verständlicher Rückmeldung
     end
 ```
 

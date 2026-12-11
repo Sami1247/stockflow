@@ -1,25 +1,28 @@
 # StockFlow – UML-Klassendiagramm
 
-> Entwurf 0.1. Das Modell zeigt fachlich relevante Klassen und Schnittstellen, noch keine Framework- oder Datenbanktypen.
+> Entwurf 0.3, Abgleich vom 10.12.2026. Das Modell zeigt die fachlichen Klassen und tatsächlich implementierten Anwendungs- und Repository-Verträge; Framework- und Datenbanktypen bleiben ausgeblendet.
 
 ```mermaid
 classDiagram
     class Product {
-        +ProductId id
+        +UUID id
         +String sku
         +String name
         +int minimumStock
         +int currentStock
         +bool active
-        +increaseStock(quantity) int
-        +decreaseStock(quantity) int
-        +countStock(countedStock) Product
-        +archive() void
+        +Instant createdAt
+        +Instant updatedAt
+        +updateDetails(sku, name, minimumStock, now) Product
+        +receive(quantity, now) Product
+        +issue(quantity, now) Product
+        +countStock(countedStock, now) Product
+        +archive(now) Product
     }
 
     class StockMovement {
-        +MovementId id
-        +ProductId productId
+        +UUID id
+        +UUID productId
         +MovementType type
         +int quantity
         +Instant occurredAt
@@ -36,55 +39,88 @@ classDiagram
     }
 
     class ProductService {
-        +createProduct(data) Product
-        +updateProduct(id, data) Product
-        +searchProducts(query) Product[*]
-        +archiveProduct(id) void
+        +createProduct(sku, name, minimumStock) Product
+        +updateProduct(id, sku, name, minimumStock) Product
+        +archiveProduct(id) Product
+    }
+
+    class ProductQueryService {
+        +listActive(query) Product[*]
+        +lowStock() Product[*]
+        +archived() Product[*]
+        +product(id) Product
+        +history(id) StockMovement[*]
+        +recentMovements(limit) RecentStockMovement[*]
+        +allForExport() Product[*]
+        +allMovementsForExport() StockMovement[*]
+    }
+
+    class RecentStockMovement {
+        +StockMovement movement
+        +Product product
     }
 
     class StockMovementService {
         +bookReceipt(productId, quantity, note) StockMovement
         +bookIssue(productId, quantity, note) StockMovement
         +reconcileCount(productId, countedStock, note) Optional~StockMovement~
-        +getHistory(productId) StockMovement[*]
-        +getLowStockProducts() Product[*]
+    }
+
+    class CsvExportService {
+        +products() byte[]
+        +movements() byte[]
     }
 
     class ProductRepository {
         <<interface>>
-        +findById(id) Product
-        +findBySku(sku) Product
-        +search(query) Product[*]
+        +findById(id) Optional~Product~
+        +existsBySku(sku) bool
+        +findBySkuOwner(sku) Optional~UUID~
+        +findActive() Product[*]
+        +findArchived() Product[*]
+        +searchActive(query) Product[*]
         +findLowStock() Product[*]
-        +save(product) void
+        +save(product) Product
     }
 
     class StockMovementRepository {
         <<interface>>
-        +save(movement) void
+        +save(movement) StockMovement
         +findByProduct(productId) StockMovement[*]
+        +findRecent(limit) StockMovement[*]
+        +findAll() StockMovement[*]
     }
 
     class TransactionRunner {
         <<interface>>
-        +execute(work) Result
+        +execute(Supplier~T~ work) T
     }
 
     Product "1" <-- "0..*" StockMovement : records
     StockMovement --> MovementType
     ProductService --> ProductRepository : uses
+    ProductQueryService --> ProductRepository : reads
+    ProductQueryService --> StockMovementRepository : reads
+    ProductQueryService --> RecentStockMovement : creates
+    RecentStockMovement --> Product
+    RecentStockMovement --> StockMovement
     StockMovementService --> ProductRepository : uses
     StockMovementService --> StockMovementRepository : uses
     StockMovementService --> TransactionRunner : uses
+    CsvExportService --> ProductQueryService : reads
 ```
 
 ## Verantwortlichkeiten und Regeln
 
-- `Product` schützt seine eigenen Zustandsregeln: SKU und Name sind erforderlich, Mindestbestand und aktueller Bestand sind nicht negativ; `decreaseStock` weist Entnahmen über dem Bestand ab.
+- `Product` ist ein unveränderlicher Datensatz und schützt seine Zustandsregeln: SKU und Name sind erforderlich, Mindestbestand und aktueller Bestand sind nicht negativ. `receive`, `issue`, `countStock` und `archive` liefern jeweils ein neues `Product`; `issue` weist Entnahmen über dem Bestand ab.
+- `Product.create` und `StockMovement.create` sind statische Fabrikmethoden; das Diagramm konzentriert sich auf die Zustands- und Anwendungsoperationen.
 - Ein neu angelegtes `Product` erhält `currentStock = 0`. Ein Anfangsbestand wird als `StockMovement` vom Typ `RECEIPT` erfasst (AC-REQ-01-04, AC-US01-04).
 - `StockMovement` ist ein unveränderlicher Datensatz einer erfolgreichen Änderung. Änderungsmengen sind positiv; `balanceAfter` dokumentiert das Ergebnis genau dieser Bewegung.
 - `StockMovement.note` ist optional; `occurredAt` wird vom System bei der erfolgreichen Buchung gesetzt.
-- `StockMovementService` koordiniert das Laden des Produkts, die fachliche Änderung und das atomare Speichern von Produkt und Bewegung.
+- `ProductService` verwaltet Anlage, Stammdatenänderung und Archivierung. `StockMovementService` koordiniert Zugänge, Entnahmen und Inventurkorrekturen samt atomarem Speichern von Produkt und Bewegung.
+- `ProductQueryService` bündelt Produkt-, Verlaufs- und Exportabfragen; für die Startseitenliste verknüpft `recentMovements` eine Bewegung mit ihrem Produkt in `RecentStockMovement`.
+- `CsvExportService` erstellt die zwei CSV-Dateien aus den Abfragen von `ProductQueryService`; `CsvExportController` liefert sie als Downloads aus.
+- `StockMovementRepository.findByProduct`, `findRecent` und `findAll` liefern Bewegungen nach Zeitpunkt und ID absteigend sortiert; `findRecent` begrenzt zusätzlich die Anzahl.
 - Repository-Schnittstellen kapseln Persistenz. Die Domänenklassen kennen keine konkrete Datenbank.
 - `TransactionRunner` sorgt dafür, dass Produktmenge und Bewegung gemeinsam festgeschrieben oder gemeinsam zurückgerollt werden.
 - Es gibt im MVP keine `Warehouse`-Klasse, weil nur ein Lagerort verwaltet wird.

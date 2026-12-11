@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -15,6 +16,7 @@ import de.hsflensburg.stockflow.application.ProductQueryService;
 import de.hsflensburg.stockflow.application.ProductService;
 import de.hsflensburg.stockflow.application.StockMovementService;
 import de.hsflensburg.stockflow.domain.Product;
+import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -198,6 +200,71 @@ class StockFlowWebTest {
         .andExpect(content().string(containsString("Inventurkorrektur")))
         .andExpect(content().string(containsString("Inventur: Zählung Lagerfach B")))
         .andExpect(content().string(containsString("−3")));
+  }
+
+  @Test
+  void productCsvIncludesActiveAndArchivedProductsAndProtectsFormulaText() throws Exception {
+    Product active = products.createProduct("SKU-CSV-A", "=SUM(1;1)", 2);
+    Product archived = products.createProduct("SKU-CSV-B", "Archivierter Artikel", 1);
+    movements.bookReceipt(active.id(), 5, null);
+    products.archiveProduct(archived.id());
+
+    var response =
+        mockMvc
+            .perform(get("/exports/products.csv"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Content-Disposition", containsString("attachment")))
+            .andReturn()
+            .getResponse();
+    String csv = new String(response.getContentAsByteArray(), StandardCharsets.UTF_8);
+
+    assertTrue(csv.startsWith("\uFEFF\"Artikelnummer\";"));
+    assertTrue(csv.contains("\"'=SUM(1;1)\""));
+    assertTrue(csv.contains("\"SKU-CSV-A\";\"'=SUM(1;1)\";\"5\";\"2\";\"Aktiv\""));
+    assertTrue(csv.contains("\"SKU-CSV-B\";\"Archivierter Artikel\";\"0\";\"1\";\"Archiviert\""));
+    assertEquals(3, csv.strip().split("\\r\\n").length);
+    assertEquals(5, queries.product(active.id()).currentStock());
+    assertFalse(queries.product(archived.id()).active());
+  }
+
+  @Test
+  void movementCsvIncludesAllMovementTypesAndEscapesNotesWithoutChangingData() throws Exception {
+    Product active = products.createProduct("SKU-CSV-M", "Bewegungsartikel", 1);
+    Product archived = products.createProduct("SKU-CSV-Z", "Archivbewegung", 1);
+    movements.bookReceipt(active.id(), 8, "Karton; \"blau\"");
+    movements.bookIssue(active.id(), 2, "=1+1");
+    movements.reconcileCount(active.id(), 7, "Erhöhung");
+    movements.reconcileCount(active.id(), 4, "Verringerung");
+    movements.bookReceipt(archived.id(), 3, "Archivzugang");
+    products.archiveProduct(archived.id());
+
+    var response =
+        mockMvc
+            .perform(get("/exports/movements.csv"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Content-Disposition", containsString("attachment")))
+            .andReturn()
+            .getResponse();
+    String csv = new String(response.getContentAsByteArray(), StandardCharsets.UTF_8);
+
+    assertTrue(csv.startsWith("\uFEFF\"Artikelnummer\";"));
+    assertTrue(csv.contains("\"Karton; \"\"blau\"\"\""));
+    assertTrue(csv.contains("\"'=1+1\""));
+    assertTrue(csv.contains("\"Entnahme\";\"-2\""));
+    assertTrue(csv.contains("\"Inventurkorrektur (Erhöhung)\";\"1\""));
+    assertTrue(csv.contains("\"Inventurkorrektur (Verringerung)\";\"-3\""));
+    assertTrue(csv.contains("\"SKU-CSV-Z\";\"Archivbewegung\";\"Zugang\";\"3\""));
+    String[] rows = csv.strip().split("\\r\\n");
+    assertEquals(6, rows.length);
+    assertTrue(rows[1].contains("\"SKU-CSV-Z\""));
+    assertTrue(rows[2].contains("\"Inventurkorrektur (Verringerung)\";\"-3\""));
+    assertTrue(rows[3].contains("\"Inventurkorrektur (Erhöhung)\";\"1\""));
+    assertTrue(rows[4].contains("\"Entnahme\";\"-2\""));
+    assertTrue(rows[5].contains("\"Zugang\";\"8\""));
+    assertEquals(4, queries.history(active.id()).size());
+    assertEquals(1, queries.history(archived.id()).size());
+    assertEquals(4, queries.product(active.id()).currentStock());
+    assertEquals(3, queries.product(archived.id()).currentStock());
   }
 
   private static void assertProductOrder(String page, String... names) {

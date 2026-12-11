@@ -1,6 +1,6 @@
 # StockFlow – Testplan
 
-> Stand 08.12.2026: TC-01 bis TC-15 wurden zuvor ausgeführt. Neue Prüffälle TC-16 bis TC-20 sichern Sortierung und Inventurkorrekturen ab; deren aktueller Lauf wird im Testbericht dokumentiert. Die manuelle Akzeptanz durch eine Person steht noch aus. Test-IDs bleiben projektweit eindeutig.
+> Stand 10.12.2026: TC-01 bis TC-20 wurden am 08.12.2026 ausgeführt; TC-21 und TC-22 liefen am 10.12.2026 im sauberen Java-21-GitHub-Build erfolgreich. Die manuelle Akzeptanz durch eine Lagerperson für AT-01 bis AT-15 steht noch aus. Test-IDs bleiben projektweit eindeutig.
 
 ## Ziel und Umfang
 
