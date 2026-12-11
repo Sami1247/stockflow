@@ -59,7 +59,7 @@ Der Maven-Surefire-Testlauf startet Mockito als Java-Agent. Das sorgt auch unter
 
 `.\mvnw.cmd com.spotify.fmt:fmt-maven-plugin:2.29:format` formatiert den Java-Code. `.\mvnw.cmd verify` führt zusätzlich die Formatierungsprüfung nach Google Java Style aus.
 
-Die Ergebnisse automatisierter Tests, der Neustartprüfung und der NFR-01-Antwortzeitmessung stehen in [`docs/testing/test-report.md`](docs/testing/test-report.md). Die manuellen Akzeptanztests stehen in [`docs/testing/acceptance-tests.md`](docs/testing/acceptance-tests.md); ihre Durchführung durch eine Lagerperson ist noch offen. Die persönliche Projektreflexion wird in [`reflexion.md`](reflexion.md) festgehalten.
+Die Ergebnisse automatisierter Tests, der Neustartprüfung und der NFR-01-Antwortzeitmessung stehen in [`docs/testing/test-report.md`](docs/testing/test-report.md). Die manuellen Akzeptanztests AT-01 bis AT-15 wurden am 11.12.2026 von der Projektverantwortlichen geprüft und als bestanden dokumentiert; die Einzelergebnisse stehen in [`docs/testing/acceptance-tests.md`](docs/testing/acceptance-tests.md). Die persönliche Projektreflexion wird in [`reflexion.md`](reflexion.md) festgehalten.
 
 ## Projektstruktur
 
