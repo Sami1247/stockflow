@@ -1,5 +1,17 @@
 # StockFlow – Testbericht
 
+## Java-21-GitHub-Actions-Lauf auf dem konsolidierten Projektstand – 11.12.2026
+
+| Feld | Ergebnis |
+|---|---|
+| Commit | `135a88971e2c49f60e9b9ee704f79f3a22d89704` (GitHub-Mergeprüfung für PR #8, basierend auf dem zusammengeführten Projektstand) |
+| Umgebung | GitHub-hosted Ubuntu, Temurin Java 21 |
+| Build | Maven Wrapper, `bash ./mvnw --batch-mode verify` |
+| Tests | 33 bestanden, 0 fehlgeschlagen, 0 Fehler, 0 übersprungen |
+| Formatprüfung | 34 Java-Dateien, 0 nicht konform |
+| Paketierung | `BUILD SUCCESS` |
+| Lauf | [GitHub Actions Run 7](https://github.com/Sami1247/stockflow/actions/runs/48818761177) |
+
 ## Automatisierter Lauf 5 – 11.12.2026
 
 | Feld | Ergebnis |
