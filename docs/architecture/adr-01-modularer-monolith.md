@@ -10,7 +10,7 @@ StockFlow ist ein individuelles Semesterprojekt mit einem Lager, einer Nutzerrol
 
 ## Entscheidung
 
-Wir strukturieren StockFlow als modularen Monolithen mit Präsentations-, Anwendungs-, Domänen- und Persistenzgrenzen. Diese Module sind logische Java-Paketgrenzen (`web`, `application`, `domain`, `persistence`) innerhalb eines Maven-Projekts; getrennte Maven- oder JPMS-Module werden nicht verwendet. Die Pakete werden gemeinsam gestartet und als eine Einheit ausgeliefert. Fachregeln hängen nicht von UI- oder Persistenzimplementierungen ab.
+Wir strukturieren StockFlow als modularen Monolithen mit Präsentations-, Anwendungs-, Domänen- und Persistenzgrenzen. Diese Bereiche sind logische Java-Paketgrenzen (`web`, `application`, `domain`, `persistence`) innerhalb eines Maven-Projekts; getrennte Maven- oder JPMS-Module werden nicht verwendet. `config` ist ein ergänzendes technisches Paket für Zeitquelle und Demo-Initialisierung, keine zusätzliche Anwendungsschicht. Die Pakete werden gemeinsam gestartet und als eine Einheit ausgeliefert. Fachregeln hängen nicht von UI- oder Persistenzimplementierungen ab.
 
 ## Betrachtete Alternativen
 

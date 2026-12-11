@@ -10,7 +10,7 @@ StockFlow muss Zugänge und Entnahmen nachvollziehbar speichern. Eine direkte Ü
 
 ## Entscheidung
 
-Jede erfolgreiche Änderung wird als `StockMovement` mit Produkt, Typ, positiver Änderungsmenge, Zeitpunkt, optionaler Notiz und resultierender Bestandsmenge gespeichert. Dazu gehören Zugänge, Entnahmen und Inventurkorrekturen nach oben oder unten. Bei einer Inventur wird der gezählte Sollbestand mit dem aktuellen Bestand verglichen; nur eine tatsächliche Differenz erzeugt eine Korrekturbewegung. Der aktuelle Produktbestand und die Korrektur werden innerhalb derselben Transaktion gespeichert. Der gezählte Bestand muss nicht-negativ sein. Die Bewegungshistorie bleibt die nachvollziehbare Änderungsspur; die aktuelle Menge ist eine transaktional gepflegte Projektion.
+Jede erfolgreiche Bestandsänderung wird als `StockMovement` mit Produkt, Typ, positiver Änderungsmenge, Zeitpunkt, optionaler Notiz und resultierender Bestandsmenge gespeichert. Dazu gehören Zugänge, Entnahmen und Inventurkorrekturen nach oben oder unten. Änderungen an Produktstammdaten erzeugen keine Lagerbewegung. Bei einer Inventur wird der gezählte Sollbestand mit dem aktuellen Bestand verglichen; nur eine tatsächliche Differenz erzeugt eine Korrekturbewegung. Der aktuelle Produktbestand und die Korrektur werden innerhalb derselben Transaktion gespeichert. Der gezählte Bestand muss nicht-negativ sein. Die Bewegungshistorie bleibt die nachvollziehbare Änderungsspur; die aktuelle Menge ist eine transaktional gepflegte Projektion.
 
 ## Betrachtete Alternativen
 

@@ -3,6 +3,7 @@ package de.hsflensburg.stockflow.config;
 import de.hsflensburg.stockflow.application.ProductQueryService;
 import de.hsflensburg.stockflow.application.ProductService;
 import de.hsflensburg.stockflow.application.StockMovementService;
+import de.hsflensburg.stockflow.application.TransactionRunner;
 import java.util.List;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -18,16 +19,29 @@ public class DemoDataInitializer implements ApplicationRunner {
   private final ProductQueryService queries;
   private final ProductService products;
   private final StockMovementService movements;
+  private final TransactionRunner transactions;
 
   public DemoDataInitializer(
-      ProductQueryService queries, ProductService products, StockMovementService movements) {
+      ProductQueryService queries,
+      ProductService products,
+      StockMovementService movements,
+      TransactionRunner transactions) {
     this.queries = queries;
     this.products = products;
     this.movements = movements;
+    this.transactions = transactions;
   }
 
   @Override
   public void run(ApplicationArguments args) {
+    transactions.execute(
+        () -> {
+          initializeIfEmpty();
+          return null;
+        });
+  }
+
+  private void initializeIfEmpty() {
     if (!queries.listActive(null).isEmpty() || !queries.archived().isEmpty()) {
       return;
     }
