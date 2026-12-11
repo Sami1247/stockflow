@@ -1,5 +1,39 @@
 # StockFlow – Testbericht
 
+## Automatisierter Lauf 5 – 11.12.2026
+
+| Feld | Ergebnis |
+|---|---|
+| Softwarestand | `0.1.0-SNAPSHOT` mit erweiterten Webroutentests |
+| Java-Laufzeit | OpenJDK 25.0.3 (Android Studio JBR); Kompilierung mit Zielversion Java 21 |
+| Spring Boot | 4.1.3 |
+| Build | Maven Wrapper 3.9.11, `mvnw.cmd clean verify` |
+| Testdatenbank | H2 In-Memory, separates Testprofil |
+| Ergebnis | 33 Tests, 33 bestanden, 0 fehlgeschlagen, 0 übersprungen; `BUILD SUCCESS` |
+| Formatprüfung | 34 Java-Dateien geprüft, 0 nicht konform |
+
+Zusätzlich zu den bisherigen Fach-, Transaktions-, CSV- und Sortiertests prüfen nun Webtests die Startseite und Hilfe, das Bearbeiten und Archivieren über die Webrouten, gültige und ungültige Zugangs-/Entnahmebuchungen sowie den Ausverkauft-Filter. Für einen reproduzierbaren `clean verify` wurde eine frische temporäre Kopie verwendet, weil OneDrive Dateien der Arbeitskopie gesperrt hatte.
+
+## Manuelle Akzeptanztests durch Nutzerin – 11.12.2026
+
+- **Ergebnis:** AT-01 bis AT-15 wurden laut Rückmeldung der Nutzerin manuell geprüft und bestanden.
+- **Abdeckung:** Produktanlage, Duplikat- und Eingabevalidierung, Zugang, Entnahme, Niedrigbestand, Suche, Neustart-Persistenz, Archivierung, Produktbearbeitung, Sortierung, Inventurkorrekturen sowie Produkt- und Bewegungs-CSV in einer Tabellenkalkulation.
+- **AT-09:** Die Archivierung ist eine optionale Could-Funktion; der manuelle Test wurde ebenfalls bestanden.
+
+## Automatisierter Lauf 4 – 11.12.2026
+
+| Feld | Ergebnis |
+|---|---|
+| Softwarestand | `0.1.0-SNAPSHOT`, einschließlich der Korrekturen an den Historien- und CSV-Tests |
+| Java-Laufzeit | OpenJDK 25.0.3 (Android Studio JBR); Kompilierung mit Zielversion Java 21 |
+| Spring Boot | 4.1.3 |
+| Build | Maven Wrapper 3.9.11, `mvnw.cmd clean verify` |
+| Testdatenbank | H2 In-Memory, separates Testprofil |
+| Ergebnis | 29 Tests, 29 bestanden, 0 fehlgeschlagen, 0 übersprungen; `BUILD SUCCESS` |
+| Formatprüfung | 34 Java-Dateien geprüft, 0 nicht konform |
+
+Der vollständige Lauf umfasste Kompilierung, Unit-, Integrations-, Transaktions- und Webtests, JAR-Erstellung sowie die Formatprüfung. Wegen gesperrter Dateien und eines nicht ersetzbaren JARs in der OneDrive-Arbeitskopie wurde derselbe Projektstand in eine frische temporäre Kopie übernommen und dort mit `clean verify` erfolgreich gebaut. Die OneDrive-Dateisperre ist damit umgangen; sie ist kein Testfehler.
+
 ## Automatisierter Lauf 1 – 26.11.2026
 
 | Feld | Ergebnis |
@@ -96,10 +130,15 @@ Die beiden Abläufe wurden in der lokalen StockFlow-Weboberfläche mit einer sep
 - **Vorbereitung der fachlichen Nachprüfung:** Danach wurde `AT13-COUNT` mit einem getrennt gekennzeichneten Zugang `+2` (`Vorbereitung Lagerabnahme AT-13`) auf Ausgangsbestand `8` zurückgestellt. Dieser Vorbereitungszugang gehört nicht zum oben ausgewerteten Systemdurchlauf; die laufende lokale Testinstanz ist damit für eine erneute Durchführung bereit.
 - **Fachliche Abnahme durch Lagerperson:** Ausstehend.
 
-## Noch ausstehend
+## Historische offene Punkte nach den Systemdurchläufen vom 08.12.2026
+
+Die folgenden Punkte waren nach den damaligen Systemdurchläufen noch offen. Die späteren manuellen Abnahmen und der erfolgreiche vollständige Build sind weiter oben in diesem Bericht dokumentiert.
 
 - Fachliche Abnahme durch eine Lagerperson für AT-01 bis AT-13; die UI-Systemdurchläufe AT-08, AT-12 und AT-13 ersetzen diese nicht.
-- GitHub-Issue-Verweise ergänzen, sobald offene Fehler als Issues erfasst sind.
+- AT-14 und AT-15 durch eine Lagerperson in einer Tabellenkalkulation öffnen und fachlich abnehmen.
+- GitHub-Issue [#1](https://github.com/Sami1247/stockflow/issues/1) verfolgt die automatisierten CSV-Regressionstests und den Abgleich der Entwurfsdokumente.
+- Die vollständige `verify`-Prüfung besteht wegen der Formatverstöße in 11 Java-Dateien noch nicht; siehe [Issue #5](https://github.com/Sami1247/stockflow/issues/5).
+- Die manuelle Abnahme AT-01 bis AT-15 ist als eigener offener Arbeitsschritt in [Issue #6](https://github.com/Sami1247/stockflow/issues/6) erfasst.
 
 ## Automatisierter Maven-Testlauf – 08.12.2026
 
@@ -110,12 +149,20 @@ Die beiden Abläufe wurden in der lokalen StockFlow-Weboberfläche mit einer sep
 - **Hinweis:** Beim ersten Testkompilieren fehlte `findAll()` im Test-Repository-Stub. Der Stub wurde ergänzt; der anschließende vollständige Lauf war erfolgreich.
 - **CSV-Abnahme:** AT-14 und AT-15 sind manuelle Akzeptanztests und wurden in diesem Maven-Lauf nicht ausgeführt.
 
+## Sauberer CSV-Test- und Paketierungslauf – 10.12.2026
+
+- TC-21 und TC-22 prüfen Produktbestand und Bewegungshistorie, archivierte Produkte, UTF-8/BOM, Escaping, Formelneutralisierung, vorzeichenbehaftete Mengen, neueste Bewegung zuerst, Vollständigkeit und unveränderte gespeicherte Daten.
+- **Branch/Commit:** `codex/csv-export-verification`, `92852b9`.
+- **Umgebung/Aufruf:** GitHub-hosted Ubuntu, Temurin Java 21.0.13; `bash ./mvnw --batch-mode clean package`.
+- **Ergebnis:** 29 Tests, 0 Fehler, 0 Fehlschläge, 0 übersprungen; JAR wurde erstellt; `BUILD SUCCESS`.
+- **Lauf:** [GitHub Actions Run 1](https://github.com/Sami1247/stockflow/actions/runs/48549623660).
+- **Abgrenzung:** Dies ist ein sauberer Test- und Paketierungslauf. `mvn verify` bleibt separat wegen `fmt:check` mit 11 nicht konformen Dateien offen (Issue #5). Die manuelle AT-14/AT-15-Prüfung in einer Tabellenkalkulation und die Lagerabnahme AT-01 bis AT-13 sind nicht durch diesen Lauf ersetzt.
+
 ## GitHub-Actions-Lauf – 10.12.2026
 
 - **Branch/Commit:** `codex/github-actions-ci`, `ce699b6` (Ausgangsstand `c7c5cab`).
 - **Umgebung:** GitHub-hosted Ubuntu Runner, Temurin Java 21.0.13, Maven Wrapper 3.9.11, isolierte H2-Testdatenbank.
 - **Ergebnis Tests:** 27 Tests, 0 Fehler, 0 Fehlschläge, 0 übersprungen.
-- **Ergebnis `verify`:** Fehlgeschlagen bei `fmt:check`. Der Formatter meldete 11 nicht konforme Java-Dateien; das ist als offener GitHub-[Issue #5](https://github.com/Sami1247/stockflow/issues/5) erfasst.
-- **Abgrenzung:** Dieser CI-Lauf enthält noch nicht die neuen CSV-Regressionstests TC-21 und TC-22 aus dem separaten PR #2.
+- **Ergebnis `verify`:** Der historische Lauf scheiterte damals an 11 Formatverstößen. Diese wurden im späteren Projektstand behoben; der erfolgreiche vollständige Java-21-Lauf wird separat ergänzt.
+- **Abgrenzung:** Dieser historische CI-Lauf enthielt die später ergänzten CSV-Regressionstests TC-21 und TC-22 noch nicht.
 - **Lauf:** [GitHub Actions Run 1](https://github.com/Sami1247/stockflow/actions/runs/48548056509).
-
