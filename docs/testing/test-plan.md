@@ -1,6 +1,6 @@
 # StockFlow – Testplan
 
-> Stand 10.12.2026: TC-01 bis TC-20 wurden am 08.12.2026 ausgeführt; TC-21 und TC-22 liefen am 10.12.2026 im sauberen Java-21-GitHub-Build erfolgreich. Die manuelle Akzeptanz durch eine Lagerperson für AT-01 bis AT-15 steht noch aus. Test-IDs bleiben projektweit eindeutig.
+> Stand 11.12.2026: TC-01 bis TC-26 sind automatisiert ausgeführt. TC-23 bis TC-26 ergänzen die Webrouten für Startseite/Hilfe, Bearbeiten/Archivieren, Zugang/Entnahme und den Ausverkauft-Filter. Die manuelle Akzeptanz durch eine Lagerperson für AT-01 bis AT-15 steht noch aus. Test-IDs bleiben projektweit eindeutig.
 
 ## Ziel und Umfang
 
@@ -41,6 +41,10 @@ Der Testplan prüft, dass die Muss-Anforderungen von StockFlow erfüllt werden u
 | TC-20 | Integration | Fehler beim Speichern einer Inventurkorrektur simulieren | Transaktion rollt die Bestandsänderung zurück; die Historie erhält keinen Teileintrag. | REQ-08, NFR-02 |
 | TC-21 | Web/Integration | Produktbestand als CSV mit aktiven und archivierten Produkten exportieren | Alle Produkte erscheinen einmal mit vollständigen Feldern; UTF-8/BOM, Semikolon und Formelneutralisierung sind korrekt; Daten bleiben unverändert. | REQ-09 |
 | TC-22 | Web/Integration | Vollständige Bewegungs-CSV exportieren, einschließlich Sonderzeichen in Notizen | Alle Bewegungen aktiver und archivierter Produkte erscheinen neueste zuerst; CSV-Escaping, Bewegungsrichtung und Bestand danach sind korrekt. | REQ-05, REQ-09 |
+| TC-23 | Web | Startseite und Hilfe aufrufen | `/` leitet zur Produktübersicht weiter; `/help` rendert die StockFlow-Hilfe und FAQ. | NFR-04 |
+| TC-24 | Web/Integration | Produktdaten über das Bearbeitungsformular ändern und anschließend archivieren | Name und Mindestbestand ändern sich; Bestand und Historie bleiben erhalten; archivierter Status wird gesetzt. | REQ-01, REQ-05, REQ-07 |
+| TC-25 | Web/Integration | Zugang und Entnahme über die Formulare buchen sowie null und eine überhöhte Entnahme absenden | Gültige Buchungen ändern Bestand und Historie; ungültige Mengen ändern beides nicht. | REQ-03, REQ-04, REQ-05, NFR-02 |
+| TC-26 | Web | Ausverkauft-Filter anwenden | Produkte mit Bestand null erscheinen; Produkte mit verfügbarem Bestand fehlen. | REQ-02, REQ-06 |
 
 ## Testdaten
 

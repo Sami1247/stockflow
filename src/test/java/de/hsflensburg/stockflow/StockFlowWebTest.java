@@ -53,6 +53,21 @@ class StockFlowWebTest {
   }
 
   @Test
+  void homeAndHelpPagesAreReachable() throws Exception {
+    mockMvc
+        .perform(get("/"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products"));
+
+    mockMvc
+        .perform(get("/help"))
+        .andExpect(status().isOk())
+        .andExpect(content().string(containsString("StockFlow einfach erklärt.")))
+        .andExpect(
+            content().string(containsString("Bestellt StockFlow automatisch bei Lieferanten?")));
+  }
+
+  @Test
   void createProductAndRenderItsHistoryPage() throws Exception {
     mockMvc
         .perform(
@@ -80,6 +95,110 @@ class StockFlowWebTest {
         .perform(post("/products").param("sku", "").param("name", "").param("minimumStock", "-1"))
         .andExpect(status().isOk())
         .andExpect(content().string(containsString("Bitte gib eine Artikelnummer ein.")));
+  }
+
+  @Test
+  void productCanBeEditedAndArchivedThroughWebForms() throws Exception {
+    Product product = products.createProduct("SKU-WEB-EDIT", "Vorheriger Name", 2);
+    movements.bookReceipt(product.id(), 4, "Bestand behalten");
+
+    mockMvc
+        .perform(get("/products/" + product.id() + "/edit"))
+        .andExpect(status().isOk())
+        .andExpect(content().string(containsString("Produkt bearbeiten")))
+        .andExpect(content().string(containsString("Vorheriger Name")));
+
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/edit")
+                .param("sku", "SKU-WEB-EDIT")
+                .param("name", "Aktualisierter Name")
+                .param("minimumStock", "6"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id()));
+
+    assertEquals("Aktualisierter Name", queries.product(product.id()).name());
+    assertEquals(6, queries.product(product.id()).minimumStock());
+    assertEquals(4, queries.product(product.id()).currentStock());
+    assertEquals(1, queries.history(product.id()).size());
+
+    mockMvc
+        .perform(post("/products/" + product.id() + "/archive"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products"));
+
+    assertFalse(queries.product(product.id()).active());
+    assertEquals(4, queries.product(product.id()).currentStock());
+    assertEquals(1, queries.history(product.id()).size());
+  }
+
+  @Test
+  void receiptAndIssueFormsBookValidAmountsAndRejectInvalidAmounts() throws Exception {
+    Product product = products.createProduct("SKU-WEB-MOVES", "Formularartikel", 1);
+
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/receipts")
+                .param("quantity", "8")
+                .param("note", "Web-Zugang"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id()));
+
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/issues")
+                .param("quantity", "3")
+                .param("note", "Web-Ausgabe"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id()));
+
+    assertEquals(5, queries.product(product.id()).currentStock());
+    assertEquals(2, queries.history(product.id()).size());
+    assertTrue(
+        queries.history(product.id()).stream()
+            .anyMatch(movement -> "Web-Zugang".equals(movement.note())));
+    assertTrue(
+        queries.history(product.id()).stream()
+            .anyMatch(movement -> "Web-Ausgabe".equals(movement.note())));
+
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/issues")
+                .param("quantity", "0")
+                .param("note", "Ungültige Menge"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id()));
+
+    mockMvc
+        .perform(
+            post("/products/" + product.id() + "/issues")
+                .param("quantity", "6")
+                .param("note", "Mehr als Bestand"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/products/" + product.id()));
+
+    assertEquals(5, queries.product(product.id()).currentStock());
+    assertEquals(2, queries.history(product.id()).size());
+  }
+
+  @Test
+  void outOfStockFilterShowsOnlyProductsWithZeroStock() throws Exception {
+    Product empty = products.createProduct("SKU-WEB-EMPTY", "Leeres Regal", 2);
+    Product available = products.createProduct("SKU-WEB-AVAILABLE", "Artikel verfügbar", 0);
+    movements.bookReceipt(available.id(), 3, null);
+
+    String page =
+        mockMvc
+            .perform(get("/products").param("filter", "out-of-stock"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    String productRows = page.substring(page.indexOf("<tbody>"), page.indexOf("</tbody>"));
+
+    assertTrue(productRows.contains("Leeres Regal"));
+    assertFalse(productRows.contains("Artikel verfügbar"));
+    assertTrue(page.contains("Ausverkaufte Produkte"));
   }
 
   @Test

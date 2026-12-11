@@ -1,5 +1,19 @@
 # StockFlow – Testbericht
 
+## Automatisierter Lauf 5 – 11.12.2026
+
+| Feld | Ergebnis |
+|---|---|
+| Softwarestand | `0.1.0-SNAPSHOT` mit erweiterten Webroutentests |
+| Java-Laufzeit | OpenJDK 25.0.3 (Android Studio JBR); Kompilierung mit Zielversion Java 21 |
+| Spring Boot | 4.1.3 |
+| Build | Maven Wrapper 3.9.11, `mvnw.cmd clean verify` |
+| Testdatenbank | H2 In-Memory, separates Testprofil |
+| Ergebnis | 33 Tests, 33 bestanden, 0 fehlgeschlagen, 0 übersprungen; `BUILD SUCCESS` |
+| Formatprüfung | 34 Java-Dateien geprüft, 0 nicht konform |
+
+Zusätzlich zu den bisherigen Fach-, Transaktions-, CSV- und Sortiertests prüfen nun Webtests die Startseite und Hilfe, das Bearbeiten und Archivieren über die Webrouten, gültige und ungültige Zugangs-/Entnahmebuchungen sowie den Ausverkauft-Filter. Für einen reproduzierbaren `clean verify` wurde eine frische temporäre Kopie verwendet, weil OneDrive Dateien der Arbeitskopie gesperrt hatte.
+
 ## Automatisierter Lauf 4 – 11.12.2026
 
 | Feld | Ergebnis |
