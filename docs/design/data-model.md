@@ -1,6 +1,6 @@
 # StockFlow – Datenmodell
 
-> Relationales JPA-Datenmodell für die dateibasierte H2-Datenbank gemäß ADR-04. Das Schema wird über JPA-Entitäten verwaltet.
+> Relationales JPA-Datenmodell für die dateibasierte H2-Datenbank gemäß ADR-04. Die Datenbank erzwingt Primärschlüssel, SKU-Eindeutigkeit, Pflichtfelder und den Fremdschlüssel zur Bewegung. Bestandsinvarianten werden in der Domäne geprüft; für sie sind derzeit keine SQL-`CHECK`-Constraints definiert.
 
 ```mermaid
 erDiagram
@@ -33,7 +33,7 @@ erDiagram
 - Ein `Product` hat null oder mehrere `StockMovement`-Datensätze.
 - Jede `StockMovement` gehört genau zu einem `Product`.
 - `PRODUCT.sku` besitzt eine eindeutige Einschränkung. Die Eindeutigkeit gilt auch bei `active = false`.
-- `minimum_stock` und `current_stock` sind nicht negativ; `quantity` ist größer als null; `type` ist `RECEIPT`, `ISSUE`, `COUNT_UP` oder `COUNT_DOWN`.
+- **Anwendungsinvarianten:** `minimum_stock` und `current_stock` sind nicht negativ; `quantity` ist größer als null; `balance_after` ist nicht negativ; `type` ist einer der Werte `RECEIPT`, `ISSUE`, `COUNT_UP` oder `COUNT_DOWN`. `Product` und `StockMovement` prüfen diese Regeln vor dem Speichern; die Datenbank erzwingt sie nicht mit `CHECK`-Constraints.
 - `current_stock` wird bei der Anlage eines Produkts auf null gesetzt. `note` in `STOCK_MOVEMENT` darf leer sein; `occurred_at` und `balance_after` werden bei erfolgreicher Buchung gespeichert.
 - Produkte werden archiviert und nicht physisch gelöscht, damit die Bewegungshistorie erhalten bleibt.
 - Das Löschen eines Produkts mit Bewegungen wird durch Fremdschlüsselregeln verhindert.

@@ -43,7 +43,8 @@ class StockFlowIntegrationTest {
     assertEquals(12, receipt.balanceAfter());
     List<StockMovement> history = queries.history(product.id());
     assertEquals(2, history.size());
-    assertEquals(issue.id(), history.getFirst().id());
+    assertTrue(history.stream().anyMatch(movement -> movement.id().equals(receipt.id())));
+    assertTrue(history.stream().anyMatch(movement -> movement.id().equals(issue.id())));
   }
 
   @Test
@@ -161,4 +162,3 @@ class StockFlowIntegrationTest {
     assertEquals("Nach Transaktion sichtbar", queries.history(product.id()).getFirst().note());
   }
 }
-

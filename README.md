@@ -1,6 +1,6 @@
 # StockFlow
 
-StockFlow ist eine lokale Lagerverwaltung für einen kleinen Betrieb mit einem Lager. Produkte, Zugänge und Entnahmen werden in einer lokalen H2-Datenbank gespeichert. Jede erfolgreiche Bestandsänderung bleibt als Bewegung nachvollziehbar.
+StockFlow ist eine lokale Lagerverwaltung für die fiktive FjordRad Fahrradwerkstatt in Flensburg. Der MVP verwaltet Ersatzteile an einem Standort. Produkte, Zugänge und Entnahmen werden in einer lokalen H2-Datenbank gespeichert. Jede erfolgreiche Bestandsänderung bleibt als Bewegung nachvollziehbar.
 
 ## Voraussetzungen
 
@@ -28,7 +28,7 @@ Alternativ mit installiertem Maven:
 mvn spring-boot:run
 ```
 
-Danach `http://localhost:8080` im Browser öffnen. Die Datenbank liegt im Ordner `data/stockflow`; Produkt- und Bewegungsdaten bleiben nach einem Neustart erhalten.
+Für die vorzeigbare Demo startest du in PowerShell mit `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"` und öffnest `http://localhost:8082/products`. Das Demo-Profil legt sieben plausible Fahrrad-Ersatzteile samt Beispielbeständen an und speichert sie in der separaten Datenbank `data/stockflow-demo`. Der Webserver ist in beiden Profilen auf `127.0.0.1` gebunden und nur vom lokalen Rechner erreichbar. Die normale Datenbank `data/stockflow` bleibt davon unberührt. Demo-Daten werden nur dann initial angelegt, wenn die Demo-Datenbank leer ist.
 
 ## Funktionen
 
@@ -43,7 +43,7 @@ Danach `http://localhost:8080` im Browser öffnen. Die Datenbank liegt im Ordner
 - Die Produktliste nach Niedrigbestand oder ausverkauften Artikeln filtern und die Filter mit der Suche kombinieren.
 - Die zuletzt gebuchten Lagerbewegungen direkt in der Produktübersicht nachvollziehen.
 - Aktive und archivierte Produktbestände sowie die vollständige Bewegungshistorie als UTF-8-CSV mit Semikolon-Trennung herunterladen.
-- Eine FAQ zu den Lagerabläufen lesen und einen unverbindlichen Preisvorschlag für eine mögliche Online-Version ansehen (`/help`).
+- Eine Hilfe-Seite zu den Lagerabläufen lesen (`/help`).
 
 Der Bestand startet bei jedem neuen Produkt bei null. Ein vorhandener Anfangsbestand wird als Zugang gebucht. Entnahmen, die den vorhandenen Bestand überschreiten, werden abgewiesen.
 
@@ -59,7 +59,7 @@ Der Maven-Surefire-Testlauf startet Mockito als Java-Agent. Das sorgt auch unter
 
 `.\mvnw.cmd com.spotify.fmt:fmt-maven-plugin:2.29:format` formatiert den Java-Code. `.\mvnw.cmd verify` führt zusätzlich die Formatierungsprüfung nach Google Java Style aus.
 
-Die Ergebnisse automatisierter Tests, der Neustartprüfung und der NFR-01-Antwortzeitmessung stehen in [`docs/testing/test-report.md`](docs/testing/test-report.md). Die manuellen Akzeptanztests stehen in [`docs/testing/acceptance-tests.md`](docs/testing/acceptance-tests.md); ihre Durchführung durch eine Lagerperson ist noch offen. Die persönliche Projektreflexion wird in [`reflexion.md`](reflexion.md) festgehalten.
+Die Ergebnisse automatisierter Tests, der Neustartprüfung und der NFR-01-Antwortzeitmessung stehen in [`docs/testing/test-report.md`](docs/testing/test-report.md). Die manuellen Akzeptanztests AT-01 bis AT-15 wurden am 11.12.2026 von der Projektverantwortlichen geprüft und als bestanden dokumentiert; die Einzelergebnisse stehen in [`docs/testing/acceptance-tests.md`](docs/testing/acceptance-tests.md). Die persönliche Projektreflexion wird in [`reflexion.md`](reflexion.md) festgehalten.
 
 ## Projektstruktur
 

@@ -8,7 +8,7 @@ Kleine Betriebe erfassen ihren Bestand oft in Tabellen oder auf Papier. Dadurch 
 
 ## Zielgruppe
 
-StockFlow richtet sich an einen kleinen Betrieb mit einem Lager und wenigen Mitarbeitenden, zum Beispiel eine Werkstatt oder einen kleinen Einzelhändler. Die wichtigste Nutzerrolle ist die Person, die den Bestand pflegt.
+StockFlow richtet sich im Projektbeispiel an die fiktive FjordRad Fahrradwerkstatt in Flensburg. Die Werkstatt verwaltet Ersatzteile wie Fahrradschläuche, Bremsbeläge und Ketten in einem Lager. Die wichtigste Nutzerrolle ist die Person, die den Bestand pflegt. FjordRad ist ein plausibles Szenario für die Anforderungen und kein realer Auftraggeber.
 
 ## Nutzen
 
@@ -16,7 +16,7 @@ StockFlow zeigt den aktuellen Bestand übersichtlich an und hält jede Bestands�
 
 ## Produktziel
 
-Eine Mitarbeitende kann Produkte verwalten, Zugänge und Entnahmen erfassen, den Bestand sortieren und prüfen, Inventuren nachvollziehbar abgleichen und Artikel unterhalb ihres Mindestbestands erkennen. Der Bestand darf nie negativ werden.
+Eine Mitarbeitende der FjordRad Fahrradwerkstatt kann Ersatzteile verwalten, Zugänge und Entnahmen erfassen, den Bestand sortieren und prüfen, Inventuren nachvollziehbar abgleichen und Artikel unterhalb ihres Mindestbestands erkennen. Der Bestand darf nie negativ werden.
 
 ## MVP-Grenze
 

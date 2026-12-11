@@ -6,4 +6,3 @@ public enum MovementType {
   COUNT_UP,
   COUNT_DOWN
 }
-

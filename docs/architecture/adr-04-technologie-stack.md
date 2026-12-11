@@ -21,7 +21,7 @@ Wir verwenden folgenden Stack:
 - **Tests:** JUnit 5 über die Spring-Boot-Testabhängigkeiten.
 - **Build:** Maven mit Maven Wrapper.
 
-Produkte und Bewegungen erhalten eigene Domänen- und Anwendungsdienste. Controller/Page-Handler koordinieren nur HTTP-Anfragen und Darstellung; sie enthalten keine Bestandsregeln. JPA-Repositorys implementieren die fachlichen Repository-Schnittstellen. Eine dateibasierte Datenbank hält Daten über Neustarts hinweg, ohne dass für den lokalen Projektstart ein separater Datenbankserver nötig ist.
+Produkte und Bewegungen erhalten eigene Domänen- und Anwendungsdienste. Controller/Page-Handler koordinieren nur HTTP-Anfragen und Darstellung; sie enthalten keine Bestandsregeln. JPA-Repositorys implementieren die fachlichen Repository-Schnittstellen. Eine dateibasierte Datenbank hält Daten über Neustarts hinweg, ohne dass für den lokalen Projektstart ein separater Datenbankserver nötig ist. Da das MVP kein Login enthält, bindet die lokale Einzelplatzanwendung im Standard- und Demo-Profil an `127.0.0.1` (`server.address`); Zugriffe von anderen Rechnern sind nicht vorgesehen.
 
 ## Betrachtete Alternativen
 
@@ -40,6 +40,9 @@ Produkte und Bewegungen erhalten eigene Domänen- und Anwendungsdienste. Control
 
 - Deployment über den lokalen Einzelplatzbetrieb hinaus wird nicht festgelegt.
 - Ein späterer Wechsel zu PostgreSQL wird erst bewertet, falls Hosting oder gleichzeitiger Mehrbenutzerbetrieb zum Projektumfang wird.
+- Automatisierte Backups und ein Wiederherstellungsablauf sind nicht Bestandteil des MVP.
+- Es gibt keine versionierten Datenbankmigrationen; Hibernate aktualisiert das Schema aktuell über `ddl-auto=update`.
+- Transaktionen verhindern Teilpersistenz einer Buchung, bieten aber keine zusätzliche Sperre gegen gleichzeitig ausgeführte Bestandsbuchungen. Die Anwendung unterstützt daher fachlich den Ein-Personenbetrieb.
 
 ## Quellen zur Technologieauswahl
 
